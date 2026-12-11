@@ -8,7 +8,8 @@ form load a script.
   CRM, tag manager) and `src/content/stories.json`: one
   short extract per story. `sample` ones hold a place in words that say so ("goes here"): never make up a life for a real
   person or put a real face on an invented one;
-  they never show on a launched site or beside a real story.
+  they never show on a launched site or beside a real story. To add or
+  change a story, follow `.claude/skills/add-story/SKILL.md`.
 - **Every claim, price and promise comes from the client's Deliverables**
   (Offer Doc, Pipeline). Never invent a result, a number or a quote.
 - **Look:** `src/styles/theme.css` is the only file that names a colour or
