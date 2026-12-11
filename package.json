@@ -4,7 +4,9 @@
   "version": "0.0.1",
   "private": true,
   "packageManager": "pnpm@10.34.5",
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "dev": "astro dev",
     "check": "astro check && node scripts/check-source.mjs && node --test \"{src,scripts}/**/*.test.mjs\"",
@@ -14,7 +16,8 @@
     "deploy:preview": "pnpm build && wrangler versions upload",
     "brand": "node scripts/brand.mjs",
     "stories:pull": "node scripts/stories/pull.mjs",
-    "stories:import": "node scripts/stories/import.mjs"
+    "stories:import": "node scripts/stories/import.mjs",
+    "ui-web": "bash scripts/ui-web.sh"
   },
   "dependencies": {
     "@astrojs/preact": "^6.1.7",
@@ -23,7 +26,7 @@
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@fontsource-variable/montserrat": "^5.3.1",
     "@fontsource/montserrat": "^5.3.1",
-    "@unit0-org/ui-web": "github:unit0-org/ui-web#v0.1.0",
+    "@unit0-org/ui-web": "file:vendor/ui-web-v0.1.0.tgz",
     "astro": "^7.5.0",
     "preact": "^11.3.0"
   },
@@ -36,7 +39,17 @@
     "wrangler": "^4.173.1"
   },
   "pnpm": {
-    "onlyBuiltDependencies": ["esbuild", "workerd", "sharp"],
-    "peerDependencyRules": { "ignoreMissing": ["next", "react", "react-dom"] }
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "workerd",
+      "sharp"
+    ],
+    "peerDependencyRules": {
+      "ignoreMissing": [
+        "next",
+        "react",
+        "react-dom"
+      ]
+    }
   }
 }

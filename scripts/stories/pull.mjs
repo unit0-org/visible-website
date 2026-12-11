@@ -1,15 +1,16 @@
 // `pnpm stories:pull`: the Google Docs in the stories folder become
 // src/content/stories/*.md. Moving a doc out of the folder takes its story
-// down. Needs GOOGLE_SERVICE_ACCOUNT (the key's JSON) and STORIES_FOLDER_ID.
+// down. Runs in the Stories workflow, which hands it a
+// short-lived GOOGLE_ACCESS_TOKEN and the STORIES_FOLDER_ID.
 import { readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { missingFields, readBody, readTable, slugOf, toStoryFile } from './docToStory.mjs';
 import { openFolder } from './drive.mjs';
 
-const { GOOGLE_SERVICE_ACCOUNT, STORIES_FOLDER_ID } = process.env;
-if (!GOOGLE_SERVICE_ACCOUNT || !STORIES_FOLDER_ID) throw new Error('Set GOOGLE_SERVICE_ACCOUNT and STORIES_FOLDER_ID.');
+const { GOOGLE_ACCESS_TOKEN, STORIES_FOLDER_ID } = process.env;
+if (!GOOGLE_ACCESS_TOKEN || !STORIES_FOLDER_ID) throw new Error('Set GOOGLE_ACCESS_TOKEN and STORIES_FOLDER_ID.');
 
 const DIR = 'src/content/stories';
-const { files, read } = await openFolder(JSON.parse(GOOGLE_SERVICE_ACCOUNT), STORIES_FOLDER_ID);
+const { files, read } = await openFolder(GOOGLE_ACCESS_TOKEN, STORIES_FOLDER_ID);
 const kept = new Set();
 
 for (const { id, name } of files) {

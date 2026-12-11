@@ -11,6 +11,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  id-token: write
 
 jobs:
   pull:
@@ -22,9 +23,19 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      # No key: Google trusts this GitHub organization's client sites, and the
+      # reader sees only the folders shared with it.
+      - uses: google-github-actions/auth@v2
+        id: google
+        with:
+          workload_identity_provider: projects/551994562422/locations/global/workloadIdentityPools/client-sites/providers/github
+          service_account: client-sites@the-execution-lab-crm.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/drive.readonly
+          create_credentials_file: false
       - run: node scripts/stories/pull.mjs
         env:
-          GOOGLE_SERVICE_ACCOUNT: ${{ secrets.GOOGLE_SERVICE_ACCOUNT }}
+          GOOGLE_ACCESS_TOKEN: ${{ steps.google.outputs.access_token }}
           STORIES_FOLDER_ID: ${{ vars.STORIES_FOLDER_ID }}
       - env:
           GH_TOKEN: ${{ github.token }}
