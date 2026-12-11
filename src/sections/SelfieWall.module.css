@@ -9,9 +9,9 @@
   content: ''; position: absolute; inset: 0; transform: translateX(-110%);
   background: linear-gradient(105deg, transparent 25%, color-mix(in srgb, var(--card) 80%, transparent) 50%, transparent 75%);
 }
-/* Each photo waits its turn of 1.6 seconds; a full round, then again. */
+/* Each photo waits its turn of 1.2 seconds; a full round, then again. */
 @media (prefers-reduced-motion: no-preference) {
-  .photo, .photo::after { animation: calc(var(--photos) * 1.6s) var(--ease-out) calc(var(--turn) * 1.6s) infinite backwards; }
+  .photo, .photo::after { animation: calc(var(--photos) * 1.2s) var(--ease-out) calc(var(--turn) * 1.2s) infinite backwards; }
   .photo { animation-name: step-forward; }
   .photo::after { animation-name: shine; animation-timing-function: ease-in-out; }
   .wall:hover .photo, .wall:hover .photo::after { animation-play-state: paused; }
