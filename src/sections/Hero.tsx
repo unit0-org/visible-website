@@ -13,17 +13,21 @@ interface Props {
   lede: string;
   actions?: { href: string; label: string }[];
   note?: string;
+  hasWideSide?: boolean;
   children?: ComponentChildren;
 }
 
 /**
  * The first fold: the promise, one line of proof or detail, and at most two
- * actions ([{ href, label }]). `children` sits beside it (a form, a photo).
+ * actions ([{ href, label }]). `children` sits beside it (a form, a photo);
+ * `hasWideSide` gives it more than half, for a wall of photos.
  */
-export function Hero({ eyebrow, title, accent, lede, actions = [], note, children }: Props) {
+export function Hero({ eyebrow, title, accent, lede, actions = [], note, hasWideSide, children }: Props) {
+  const split = `${styles.split} ${hasWideSide ? styles.wide : ''}`;
+
   return (
     <section className={styles.hero}>
-      <Container className={children ? styles.split : undefined}>
+      <Container className={children ? split : undefined}>
         <div className={styles.copy}>
           {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
           <PageTitle>{title} {accent && <span>{accent}</span>}</PageTitle>

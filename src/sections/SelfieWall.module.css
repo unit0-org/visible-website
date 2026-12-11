@@ -1,0 +1,4 @@
+/* Fifteen photos fill five columns or three, with no gap in the last row. */
+.wall { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.wall img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-card); }
+@media (max-width: 700px) { .wall { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } }

@@ -4,12 +4,17 @@ import { NextList } from '@unit0-org/ui-web/molecules/NextList';
 import { FaqSection } from '@unit0-org/ui-web/organisms/FaqSection';
 import Base from '@/layouts/Base.astro';
 import { Hero } from '@/sections/Hero';
+import HeroWall from '@/sections/HeroWall.astro';
+import PhotoPair from '@/sections/PhotoPair.astro';
+import PhotoSplit from '@/sections/PhotoSplit.astro';
 import { Points } from '@/sections/Points';
 import { Section } from '@/sections/Section';
+import SelfieWall from '@/sections/SelfieWall.astro';
 import { StoryCards } from '@/sections/StoryCards';
 import { site } from '@/config';
 import { faq } from '@/data/faq';
-import { hero, problem, room, steps } from '@/data/home';
+import { hero, met, problem, room, steps, you } from '@/data/home';
+import { heroes, selfies, talks } from '@/data/photos';
 import { storiesPage } from '@/data/stories';
 import { faqSchema } from '@/lib/schema';
 import { listStories, toCard } from '@/lib/stories';
@@ -17,12 +22,19 @@ import { listStories, toCard } from '@/lib/stories';
 const cards = (await listStories()).slice(0, 3).map(toCard);
 ---
 <Base title="LinkedIn presence for busy business owners | Visible" description={site.description} schema={[faqSchema(faq)]}>
-  <Hero {...hero} />
+  <Hero {...hero} hasWideSide><HeroWall photos={heroes} you={you} /></Hero>
+  <Section tone="alt" eyebrow={met.eyebrow} title={met.title} intro={met.intro}><SelfieWall photos={selfies} label={met.photosLabel} /></Section>
   <Section eyebrow={problem.eyebrow} title={problem.title} intro={problem.intro}><Points items={problem.items} /></Section>
-  <Section tone="alt" eyebrow={steps.eyebrow} title={steps.title}><NextList items={steps.items} /></Section>
+  <Section tone="alt" eyebrow={steps.eyebrow} title={steps.title}>
+    <PhotoSplit photo={talks.jason}><NextList items={steps.items} /></PhotoSplit>
+    <PhotoPair photos={[talks.sanjay, talks.dianeris]} />
+  </Section>
   {cards.length > 0 && <Section eyebrow="Stories" title={storiesPage.title} intro={storiesPage.description}><StoryCards stories={cards} /></Section>}
-  <Section tone="dark" eyebrow={room.eyebrow} title={room.title} intro={room.intro}>
-    <LinkButton href={room.action.href} size="lg">{room.action.label}</LinkButton>
+  <Section tone="dark" eyebrow={room.eyebrow} title={room.title}>
+    <PhotoSplit photo={talks.andrew}>
+      <p class="onDarkIntro">{room.intro}</p>
+      <LinkButton href={room.action.href} size="lg">{room.action.label}</LinkButton>
+    </PhotoSplit>
   </Section>
   <Section size="narrow"><FaqSection items={faq} title="Questions owners ask me" /></Section>
 </Base>

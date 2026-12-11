@@ -1,13 +1,23 @@
 // From the Offer Doc (December 7, 2026).
 export const hero = {
   eyebrow: 'Done-for-you LinkedIn presence for busy owners',
-  title: 'Be found',
-  accent: 'beyond your network',
-  lede: 'I help business owners build an authentic LinkedIn presence, so people beyond their network can find them. I interview you, write your story and publish it with you.',
+  title: 'Your business has a hero.',
+  accent: 'It’s you.',
+  lede: 'I interview you, write your story and publish it with you on LinkedIn, so people beyond your network can find you.',
   actions: [
     { href: '/story-room/', label: 'Join The Story Room, free' },
     { href: '/beyond-your-network/', label: 'See how I can help' },
   ],
+};
+
+// The last tile of the wall on the fold: the reader's.
+export const you = { name: 'You', text: 'Your story goes here. Start it in The Story Room.', href: '/story-room/' };
+
+export const met = {
+  eyebrow: 'The heroes so far',
+  title: 'Everyone I sit down with is the hero of a story',
+  intro: 'These are business owners like you. They built something, and there’s a person behind it worth meeting. My job is to make that person visible.',
+  photosLabel: 'Fifteen selfies of Enosh, each with a business owner',
 };
 
 export const problem = {
