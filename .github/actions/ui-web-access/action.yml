@@ -1,0 +1,20 @@
+name: Read access to ui-web
+description: >-
+  @unit0-org/ui-web is a private repo that pnpm installs from GitHub. This
+  loads its read-only deploy key. Run it after checkout, before installing.
+inputs:
+  key:
+    description: The private half of a ui-web deploy key (secrets.UI_WEB_DEPLOY_KEY).
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        KEY: ${{ inputs.key }}
+      run: |
+        mkdir -p ~/.ssh && chmod 700 ~/.ssh
+        printf '%s\n' "$KEY" > ~/.ssh/id_ed25519
+        chmod 600 ~/.ssh/id_ed25519
+        ssh-keyscan -t ed25519 github.com >> ~/.ssh/known_hosts 2>/dev/null
+        git config --global url.ssh://git@github.com/.insteadOf https://github.com/

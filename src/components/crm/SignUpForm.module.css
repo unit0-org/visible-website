@@ -1,0 +1,7 @@
+.form, .done { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); box-shadow: var(--shadow-hover); padding: 32px; }
+.form { display: grid; gap: 16px; }
+.done { font-size: 18px; line-height: 1.6; }
+.problem { color: var(--bad); font-size: 15px; line-height: 1.5; }
+.problem:empty { display: none; }
+.fine { color: var(--muted); font-size: 13px; line-height: 1.5; }
+@media (max-width: 720px) { .form, .done { padding: 24px 20px; } }

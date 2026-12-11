@@ -1,0 +1,19 @@
+---
+import { gtmId } from '@/config';
+// Loads once the page is drawn and the browser is idle, so tags never
+// compete with the first paint. Events pushed before then wait in dataLayer.
+---
+{gtmId && (
+  <script is:inline define:vars={{ gtmId }}>
+    window.dataLayer = window.dataLayer || [];
+    const load = () => {
+      dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+      const tag = document.createElement('script');
+      tag.async = true;
+      tag.src = `https://www.googletagmanager.com/gtm.js?id=${gtmId}`;
+      document.head.append(tag);
+    };
+    const whenIdle = () => ('requestIdleCallback' in window ? requestIdleCallback(load, { timeout: 2000 }) : setTimeout(load, 200));
+    document.readyState === 'complete' ? whenIdle() : addEventListener('load', whenIdle);
+  </script>
+)}

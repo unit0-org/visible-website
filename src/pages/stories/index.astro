@@ -1,0 +1,24 @@
+---
+import Base from '@/layouts/Base.astro';
+import { Hero } from '@/sections/Hero';
+import { Section } from '@/sections/Section';
+import { StoryCards } from '@/sections/StoryCards';
+import { storiesPage } from '@/data/stories';
+import { breadcrumbSchema } from '@/lib/schema';
+import { listStories, storyPath } from '@/lib/stories';
+import { storyListSchema } from '@/lib/storySchema';
+
+const stories = await listStories();
+const cards = stories.map((story) => ({
+  href: storyPath(story), title: story.data.title, summary: story.data.summary,
+  person: story.data.person.name, role: story.data.person.role,
+}));
+const schema = [storyListSchema(stories), breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Stories', path: '/stories/' }])];
+---
+<Base title={storiesPage.metaTitle} description={storiesPage.description} schema={schema} isHidden={!stories.length}>
+  <Hero eyebrow="Stories" title={storiesPage.title} lede={storiesPage.description} />
+  <Section>
+    {cards.length > 0 && <StoryCards stories={cards} />}
+    {cards.length === 0 && <p>{storiesPage.empty}</p>}
+  </Section>
+</Base>

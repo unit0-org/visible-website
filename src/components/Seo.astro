@@ -1,0 +1,25 @@
+---
+import { JsonLd } from '@unit0-org/ui-web/atoms/JsonLd';
+import { site } from '@/config';
+import { graph, url } from '@/lib/schema';
+
+interface Props { title: string; description: string; image: string; type: 'website' | 'article'; isHidden: boolean; schema: object[] }
+const { title, description, image, type, isHidden, schema } = Astro.props;
+const canonical = url(Astro.url.pathname);
+const robots = site.isLaunched && !isHidden ? 'index, follow, max-image-preview:large' : 'noindex';
+---
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="robots" content={robots} />
+<link rel="canonical" href={canonical} />
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={url(image)} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="alternate" type="application/rss+xml" title={`${site.name} stories`} href="/stories/rss.xml" />
+<JsonLd data={graph(...schema)} />

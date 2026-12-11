@@ -1,0 +1,23 @@
+---
+import Base from '@/layouts/Base.astro';
+import { Hero } from '@/sections/Hero';
+import { Section } from '@/sections/Section';
+import { site } from '@/config';
+// Every line is a factual claim about this site. Change it in the same PR as
+// any new form field, tag, cookie or outside service, GTM's own included.
+---
+<Base title={`Privacy policy | ${site.name}`} description={`What ${site.name} collects on this website, why, and how to have it removed.`}>
+  <Hero title="Privacy policy" lede={`What ${site.name} collects on this website, why, and how to have it removed.`} />
+  <Section size="narrow">
+    <div class="prose">
+      <h2>What you give us</h2>
+      <p>When you fill in a form we keep what you typed, the sentence of consent you saw and the page you came from. We use it to reply, to send what you signed up for, and to keep in touch if you agreed to that.</p>
+      <h2>Where it is kept</h2>
+      <p>Sign-ups are stored in the CRM run for us by The Execution Lab (theexecutionlab.ca). The website itself is served by Cloudflare, which processes your IP address to deliver and protect it.</p>
+      <h2>Cookies and measurement</h2>
+      <p>This site remembers, for the open tab only, which link brought you here. It uses Google Tag Manager, which may load measurement and advertising tags such as Meta’s. Those can set cookies and tell us, for example, that an ad led to a sign-up.</p>
+      <h2>Your choices</h2>
+      <p>Every marketing email has an unsubscribe link, and replying STOP ends texts. To see, correct or delete what we hold about you, write to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    </div>
+  </Section>
+</Base>

@@ -1,0 +1,50 @@
+---
+import { render } from 'astro:content';
+import { Picture } from 'astro:assets';
+import { BackLink } from '@unit0-org/ui-web/atoms/BackLink';
+import { PageTitle } from '@unit0-org/ui-web/atoms/PageTitle';
+import { PageWrap } from '@unit0-org/ui-web/layout/PageWrap';
+import Base from '@/layouts/Base.astro';
+import { AboutPerson } from '@/sections/AboutPerson';
+import { Section } from '@/sections/Section';
+import { StoryCards } from '@/sections/StoryCards';
+import { site } from '@/config';
+import { storiesPage } from '@/data/stories';
+import { breadcrumbSchema } from '@/lib/schema';
+import { listStories, readingMinutes, storyPath, type Story } from '@/lib/stories';
+import { storySchema } from '@/lib/storySchema';
+
+export async function getStaticPaths() {
+  const stories = await listStories();
+  return stories.map((story) => ({ params: { slug: story.id }, props: { story, others: stories.filter((other) => other !== story).slice(0, 3) } }));
+}
+
+interface Props { story: Story; others: Story[] }
+const { story, others } = Astro.props;
+const { title, summary, person, photo, photoAlt, published } = story.data;
+const { Content } = await render(story);
+const day = published.toLocaleDateString('en-CA', { dateStyle: 'long', timeZone: 'UTC' });
+const crumbs = breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Stories', path: '/stories/' }, { name: person.name, path: storyPath(story) }]);
+const more = others.map((other) => ({ href: storyPath(other), title: other.data.title, summary: other.data.summary, person: other.data.person.name, role: other.data.person.role }));
+---
+<Base title={`${title} | ${site.name}`} description={summary} type="article" image={`/og/stories/${story.id}.png`} schema={[storySchema(story), crumbs]} isHidden={story.data.status !== 'published'}>
+  <PageWrap>
+    <BackLink href="/stories/">All stories</BackLink>
+    <article>
+      <PageTitle size="small">{title}</PageTitle>
+      <p class="byline">{storiesPage.byline} · <time datetime={published.toISOString().slice(0, 10)}>{day}</time> · {readingMinutes(story.body)} min read</p>
+      {photo && <Picture src={photo} alt={photoAlt ?? person.name} formats={['avif', 'webp']} widths={[400, 800, 1200]} sizes="(max-width: 720px) 100vw, 816px" loading="eager" fetchpriority="high" />}
+      <div class="prose"><Content /></div>
+      <AboutPerson person={person} />
+    </article>
+  </PageWrap>
+  <Section tone="alt" title={storiesPage.callToAction.title} intro={storiesPage.callToAction.intro}>
+    <a class="cta" href={storiesPage.callToAction.href}>{storiesPage.callToAction.label}</a>
+  </Section>
+  {more.length > 0 && <Section title="More stories"><StoryCards stories={more} /></Section>}
+</Base>
+<style>
+  .byline { color: var(--muted); font-size: 15px; line-height: 1.6; margin: 8px 0 40px; }
+  article :global(picture img) { border-radius: var(--radius-card); margin-bottom: 40px; }
+  .cta { font-weight: 700; font-size: 18px; color: var(--accent); text-underline-offset: 4px; }
+</style>

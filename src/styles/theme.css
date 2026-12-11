@@ -1,0 +1,10 @@
+/* The client's look: the only file that names a colour or a typeface.
+   Until their design system exists this is The Execution Lab's theme. To
+   swap it, replace the @import with their tokens (start from ui-web's
+   themes/starter.css) and change the faces in astro.config.mjs. */
+@import '@unit0-org/ui-web/themes/execution-lab.css';
+
+:root {
+  --font-sans: var(--face-sans);
+  --font-mono: var(--face-mono);
+}

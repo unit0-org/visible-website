@@ -1,0 +1,31 @@
+---
+import { CheckList } from '@unit0-org/ui-web/molecules/CheckList';
+import Base from '@/layouts/Base.astro';
+import NextEvent from '@/components/NextEvent.astro';
+import { SignUpForm } from '@/components/crm/SignUpForm';
+import { Hero } from '@/sections/Hero';
+import { Points } from '@/sections/Points';
+import { Section } from '@/sections/Section';
+import { crm, site } from '@/config';
+import { storyRoom } from '@/data/storyRoom';
+import { breadcrumbSchema, eventSchema } from '@/lib/schema';
+import { nextEvent } from '@/lib/nextEvent';
+
+const path = '/story-room/';
+const event = await nextEvent();
+const endpoint = crm.address && crm.series ? `${crm.address}/api/events/${crm.series}/register` : undefined;
+const sms = endpoint && { name: site.name, terms: `${crm.address}/texting/terms`, privacy: `${crm.address}/texting/privacy` };
+const { name, description, eyebrow, title, accent, lede, form } = storyRoom;
+const schema = [
+  breadcrumbSchema([{ name: 'Home', path: '/' }, { name, path }]),
+  ...(event ? [eventSchema({ name, description, path, ...event })] : []),
+];
+---
+<Base title={storyRoom.metaTitle} description={description} schema={schema} logoOnly>
+  <Hero eyebrow={eyebrow} title={title} accent={accent} lede={lede}>
+    <p><strong><NextEvent fallback={storyRoom.noDate} /></strong></p>
+    <SignUpForm client:load endpoint={endpoint} email={site.email} subject="The Story Room: save my spot" name="story-room" copy={form} sms={sms} />
+  </Hero>
+  <Section eyebrow="What happens" title="Two calls, one story: yours"><Points items={storyRoom.calls} /></Section>
+  <Section tone="alt" eyebrow="Who it’s for" title="It’s for you if"><CheckList items={storyRoom.fit} /></Section>
+</Base>

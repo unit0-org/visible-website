@@ -1,0 +1,34 @@
+/* Page rhythm and long-form text. Colours and faces come from tokens. */
+main { display: block; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+a { color: inherit; }
+img { max-width: 100%; height: auto; }
+
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 16px; top: 16px; z-index: 10; padding: 12px 18px; background: var(--card); }
+
+/* ui-web's bar and foot, for a drawn wordmark: never squeezed, never blown up. */
+body :is(nav, footer) img[src] { width: auto; height: 32px; max-width: none; }
+/* On a phone the bar holds the logo, a short action and the menu. */
+@media (max-width: 480px) {
+  body nav img[src] { height: 24px; }
+  nav a[slot='end'] { padding-inline: 14px; }
+}
+
+/* A ui-web block that opens a Section brings no space of its own. */
+main section > div > :first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+
+.prose { font-size: 18px; line-height: 1.75; max-width: 680px; }
+.prose > * + * { margin-top: 1.25em; }
+.prose h2 { font-family: var(--font-display); font-size: clamp(24px, 3vw, 32px); line-height: 1.2; margin-top: 2em; }
+.prose h3 { font-size: 20px; margin-top: 1.6em; }
+.prose a { color: var(--accent); text-underline-offset: 3px; }
+.prose ul, .prose ol { padding-left: 1.3em; }
+.prose blockquote { border-left: 3px solid var(--accent); padding-left: 20px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

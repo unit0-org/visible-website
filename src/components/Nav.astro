@@ -1,0 +1,16 @@
+---
+import { LinkButton } from '@unit0-org/ui-web/atoms/LinkButton';
+import { NavBar } from '@unit0-org/ui-web/organisms/NavBar';
+import { nav, navAction } from '@/config';
+import { logo } from '@/data/logo';
+
+interface Props { logoOnly?: boolean }
+const { logoOnly = false } = Astro.props;
+---
+<!-- Only a phone loads its script, for the menu. -->
+{logoOnly && <NavBar logo={logo} links={[]} logoOnly />}
+{!logoOnly && (
+  <NavBar client:media="(max-width: 900px)" logo={logo} links={nav}>
+    <LinkButton slot="end" href={navAction.href}>{navAction.label}</LinkButton>
+  </NavBar>
+)}

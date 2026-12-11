@@ -1,0 +1,31 @@
+---
+import { LinkButton } from '@unit0-org/ui-web/atoms/LinkButton';
+import { NextList } from '@unit0-org/ui-web/molecules/NextList';
+import { FaqSection } from '@unit0-org/ui-web/organisms/FaqSection';
+import Base from '@/layouts/Base.astro';
+import { Hero } from '@/sections/Hero';
+import { Points } from '@/sections/Points';
+import { Section } from '@/sections/Section';
+import { StoryCards } from '@/sections/StoryCards';
+import { site } from '@/config';
+import { faq } from '@/data/faq';
+import { hero, problem, room, steps } from '@/data/home';
+import { storiesPage } from '@/data/stories';
+import { faqSchema } from '@/lib/schema';
+import { listStories, storyPath } from '@/lib/stories';
+
+const cards = (await listStories()).slice(0, 3).map((story) => ({
+  href: storyPath(story), title: story.data.title, summary: story.data.summary,
+  person: story.data.person.name, role: story.data.person.role,
+}));
+---
+<Base title="LinkedIn presence for busy business owners | Visible" description={site.description} schema={[faqSchema(faq)]}>
+  <Hero {...hero} />
+  <Section eyebrow={problem.eyebrow} title={problem.title} intro={problem.intro}><Points items={problem.items} /></Section>
+  <Section tone="alt" eyebrow={steps.eyebrow} title={steps.title}><NextList items={steps.items} /></Section>
+  {cards.length > 0 && <Section eyebrow="Stories" title={storiesPage.title} intro={storiesPage.description}><StoryCards stories={cards} /></Section>}
+  <Section tone="dark" eyebrow={room.eyebrow} title={room.title} intro={room.intro}>
+    <LinkButton href={room.action.href} size="lg">{room.action.label}</LinkButton>
+  </Section>
+  <Section size="narrow"><FaqSection items={faq} title="Questions owners ask me" /></Section>
+</Base>

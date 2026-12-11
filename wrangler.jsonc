@@ -1,0 +1,26 @@
+{
+  // Cloudflare Workers, static assets (free plan).
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "visible-website",
+  // Abel's Cloudflare account (The Execution Lab), as every client site.
+  "account_id": "a05364eb377780ca52e88f843c0b023b",
+  "compatibility_date": "2026-11-01",
+  // Only redirects http to https and www to the bare domain.
+  "main": "./worker/index.js",
+  // The address to review the site at. Set to false at launch, with the routes below.
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "force-trailing-slash",
+    "not_found_handling": "404-page",
+    // Needed so www requests reach the redirect.
+    "run_worker_first": true
+  }
+  // At launch, once the domain's DNS is in this Cloudflare account and the client agrees:
+  // "routes": [
+  //   { "pattern": "letsgetvisible.ca", "custom_domain": true },
+  //   { "pattern": "www.letsgetvisible.ca", "custom_domain": true }
+  // ]
+}

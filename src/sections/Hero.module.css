@@ -1,0 +1,9 @@
+/* Room above for ui-web's bar, which is laid over the fold. */
+.hero { padding: clamp(128px, 14vw, 184px) 0 clamp(56px, 7vw, 96px); background: var(--gradient-fold, var(--bg)); }
+.copy > p { margin-bottom: 28px; }
+.side > p { margin-bottom: 16px; line-height: 1.5; }
+.actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.actions:empty { display: none; }
+.note { margin-top: 20px; font-size: 15px; line-height: 1.6; color: var(--muted); }
+.split { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 56px; align-items: start; }
+@media (max-width: 900px) { .split { grid-template-columns: minmax(0, 1fr); gap: 32px; } }

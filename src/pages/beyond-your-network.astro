@@ -1,0 +1,29 @@
+---
+import { LinkButton } from '@unit0-org/ui-web/atoms/LinkButton';
+import { CheckList } from '@unit0-org/ui-web/molecules/CheckList';
+import { FaqSection } from '@unit0-org/ui-web/organisms/FaqSection';
+import Base from '@/layouts/Base.astro';
+import { Hero } from '@/sections/Hero';
+import { Offer, Packages } from '@/sections/Packages';
+import { Section } from '@/sections/Section';
+import { site } from '@/config';
+import { faq } from '@/data/faq';
+import { assessment, guarantee, packages, terms } from '@/data/offer';
+import { breadcrumbSchema, serviceSchema } from '@/lib/schema';
+
+const path = '/beyond-your-network/';
+const description = 'Your story, written for you and published on LinkedIn. Start with a $99 Story Arc Assessment, credited toward any package.';
+const book = `mailto:${site.email}?subject=${encodeURIComponent('I’d like a Story Arc Assessment')}`;
+const schema = [
+  serviceSchema({ name: 'Beyond Your Network', description, path, offers: [assessment, ...packages] }),
+  breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Beyond Your Network', path }]),
+];
+---
+<Base title="Beyond Your Network: your LinkedIn story, done for you | Visible" description={description} schema={schema}>
+  <Hero eyebrow="Beyond Your Network" title="A LinkedIn presence that" accent="sounds like you" lede="It shows who you are at a glance and reaches past the people who already know you. You give me one conversation. I write the rest.">
+    <Offer offer={assessment} terms="Credited toward any package"><LinkButton href={book} size="lg" block>Ask for an assessment</LinkButton></Offer>
+  </Hero>
+  <Section eyebrow="Packages" title="After the assessment, pick how far your story goes" intro={terms}><Packages packages={packages} /></Section>
+  <Section tone="alt" eyebrow="Guarantee" title={guarantee.title}><CheckList items={guarantee.items} /></Section>
+  <Section size="narrow"><FaqSection items={faq.slice(0, 5)} title="Before you decide" /></Section>
+</Base>

@@ -1,0 +1,26 @@
+---
+import { crm } from '@/config';
+import { eventLabel, nextEvent } from '@/lib/nextEvent';
+
+// When the series next runs: drawn at build, read again in the browser so a
+// date that has passed is never left up. `fallback` shows while none is set.
+interface Props { fallback: string }
+const { fallback } = Astro.props;
+const event = await nextEvent();
+const feed = crm.address && crm.series ? `${crm.address}/api/events-series` : undefined;
+---
+<span data-next-event={feed} data-series={crm.series} data-fallback={fallback}>{event ? eventLabel(event) : fallback}</span>
+{feed && (
+  <script>
+    import { eventLabel } from '@/lib/eventLabel';
+
+    document.querySelectorAll<HTMLElement>('[data-next-event]').forEach((node) => {
+      const { nextEvent: feed, series: slug, fallback = '' } = node.dataset;
+      const show = ({ series }: any) => {
+        const event = series.find((entry: any) => entry.slug === slug)?.nextEvent;
+        node.textContent = event ? eventLabel(event) : fallback;
+      };
+      fetch(feed!).then((reply) => reply.json()).then(show).catch(() => {});
+    });
+  </script>
+)}

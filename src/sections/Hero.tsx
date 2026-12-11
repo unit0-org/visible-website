@@ -1,0 +1,42 @@
+import type { ComponentChildren } from 'preact';
+import { LinkButton } from '@unit0-org/ui-web/atoms/LinkButton';
+import { Eyebrow } from '@unit0-org/ui-web/atoms/Eyebrow';
+import { Lede } from '@unit0-org/ui-web/atoms/Lede';
+import { PageTitle } from '@unit0-org/ui-web/atoms/PageTitle';
+import { Container } from '@unit0-org/ui-web/layout/Container';
+import styles from './Hero.module.css';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  accent?: string;
+  lede: string;
+  actions?: { href: string; label: string }[];
+  note?: string;
+  children?: ComponentChildren;
+}
+
+/**
+ * The first fold: the promise, one line of proof or detail, and at most two
+ * actions ([{ href, label }]). `children` sits beside it (a form, a photo).
+ */
+export function Hero({ eyebrow, title, accent, lede, actions = [], note, children }: Props) {
+  return (
+    <section className={styles.hero}>
+      <Container className={children ? styles.split : undefined}>
+        <div className={styles.copy}>
+          {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+          <PageTitle>{title} {accent && <span>{accent}</span>}</PageTitle>
+          <Lede>{lede}</Lede>
+          <div className={styles.actions}>
+            {actions.map(({ href, label }, i) => (
+              <LinkButton key={href} href={href} size="lg" tone={i ? 'secondary' : 'primary'}>{label}</LinkButton>
+            ))}
+          </div>
+          {note && <p className={styles.note}>{note}</p>}
+        </div>
+        {children && <div className={styles.side}>{children}</div>}
+      </Container>
+    </section>
+  );
+}

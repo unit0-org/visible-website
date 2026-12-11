@@ -1,0 +1,38 @@
+name: Stories
+
+# Every morning, and by hand: turns the Google Docs in the stories folder
+# into pages. A change opens a pull request, so each story is read once as a
+# page before it is live.
+on:
+  schedule:
+    - cron: '0 14 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: vars.STORIES_FOLDER_ID != ''
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node scripts/stories/pull.mjs
+        env:
+          GOOGLE_SERVICE_ACCOUNT: ${{ secrets.GOOGLE_SERVICE_ACCOUNT }}
+          STORIES_FOLDER_ID: ${{ vars.STORIES_FOLDER_ID }}
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -z "$(git status --porcelain src/content/stories)" ] && exit 0
+          git config user.name 'stories' && git config user.email 'stories@users.noreply.github.com'
+          git checkout -B stories/from-drive
+          git add src/content/stories && git commit -m 'Stories from Google Docs'
+          git push -f origin stories/from-drive
+          gh pr view stories/from-drive --json state -q .state 2>/dev/null | grep -q OPEN \
+            || gh pr create --base main --head stories/from-drive --title 'Stories from Google Docs' --body 'New or changed stories. Merging publishes the ones whose Status is Published.'

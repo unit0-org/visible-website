@@ -1,0 +1,42 @@
+{
+  "name": "visible-website",
+  "type": "module",
+  "version": "0.0.1",
+  "private": true,
+  "packageManager": "pnpm@10.34.5",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check && node scripts/check-source.mjs && node --test \"{src,scripts}/**/*.test.mjs\"",
+    "build": "astro build && node scripts/check-site.mjs",
+    "preview": "wrangler dev",
+    "deploy": "pnpm build && wrangler deploy",
+    "deploy:preview": "pnpm build && wrangler versions upload",
+    "brand": "node scripts/brand.mjs",
+    "stories:pull": "node scripts/stories/pull.mjs",
+    "stories:import": "node scripts/stories/import.mjs"
+  },
+  "dependencies": {
+    "@astrojs/preact": "^6.1.7",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/montserrat": "^5.3.1",
+    "@fontsource/montserrat": "^5.3.1",
+    "@unit0-org/ui-web": "github:unit0-org/ui-web#v0.1.0",
+    "astro": "^7.5.0",
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@resvg/resvg-js": "^2.6.2",
+    "satori": "^0.64.3",
+    "sharp": "^0.35.6",
+    "typescript": "^6.0.3",
+    "wrangler": "^4.173.1"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild", "workerd", "sharp"],
+    "peerDependencyRules": { "ignoreMissing": ["next", "react", "react-dom"] }
+  }
+}
