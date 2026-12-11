@@ -16,8 +16,8 @@ export const you = { name: 'You', text: 'Your story goes here.', action: 'Work w
 export const met = {
   eyebrow: 'The heroes so far',
   title: 'Everyone I sit down with is the hero of a story',
-  intro: 'They’re business owners like you, and there’s a person behind each business.',
-  highlight: 'My job is to make that person visible.',
+  intro: 'They’re business owners like you, and there’s a person behind each business. My job is to make that person visible.',
+  highlight: 'the hero of a story',
   photosLabel: 'Twelve selfies of Enosh, each with a business owner',
 };
 

@@ -6,12 +6,11 @@ import styles from './Packages.module.css';
 const inDollars = (price) => `$${price.toLocaleString('en-CA')}`;
 
 /** One offer: what it holds, then its price. */
-export function Offer({ offer, terms, children }) {
+function Offer({ offer, terms }) {
   return (
     <OfferCard meta={offer.meta} title={offer.name} sub={offer.sub}>
       <CheckList items={offer.includes} gapBelow />
       <Investment label="Price" price={{ amount: inDollars(offer.price), unit: 'CAD + GST' }} terms={terms} />
-      {children}
     </OfferCard>
   );
 }

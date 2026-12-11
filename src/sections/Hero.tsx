@@ -14,16 +14,18 @@ interface Props {
   actions?: { href: string; label: string }[];
   note?: string;
   hasWideSide?: boolean;
+  isOneFold?: boolean;
   children?: ComponentChildren;
 }
 
 /**
  * The first fold: the promise, one line of proof or detail, and at most two
  * actions ([{ href, label }]). `children` sits beside it (a form, a photo);
- * `hasWideSide` gives it more than half, for a wall of photos.
+ * `hasWideSide` gives it more than half, for a wall of photos; `isOneFold`
+ * centres the two and starts right under the bar, so both show at once.
  */
-export function Hero({ eyebrow, title, accent, lede, actions = [], note, hasWideSide, children }: Props) {
-  const split = `${styles.split} ${hasWideSide ? styles.wide : ''}`;
+export function Hero({ eyebrow, title, accent, lede, actions = [], note, hasWideSide, isOneFold, children }: Props) {
+  const split = [styles.split, hasWideSide && styles.wide, isOneFold && styles.oneFold].filter(Boolean).join(' ');
 
   return (
     <section className={styles.hero}>

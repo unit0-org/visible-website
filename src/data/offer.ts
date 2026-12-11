@@ -3,12 +3,12 @@ export const assessment = {
   name: 'Story Arc Assessment',
   price: 99,
   meta: 'Start here · 60 minutes',
-  sub: 'Find out what your story is before you decide on anything else.',
+  sub: 'Find out what your story is first.',
   includes: [
-    { lead: 'A 60-minute conversation', rest: 'with me, about you and your business.' },
+    { lead: 'A 60-minute conversation', rest: 'with me.' },
     { lead: 'A 2-page story arc report', rest: 'within 3 business days.' },
     { lead: 'Credited in full', rest: 'toward any package.' },
-    { lead: 'Your $99 back', rest: 'if you don’t want to continue. Ask within 7 days of the report.' },
+    { lead: 'Your $99 back', rest: 'if you ask within 7 days of the report.' },
   ],
   note: 'You send me 5 photos before we talk.',
 };

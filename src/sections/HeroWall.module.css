@@ -20,4 +20,4 @@
   .you span { font-size: 14px; }
 }
 /* Shorter on a wide screen, so the reader's tile is on the fold. */
-@media (min-width: 901px) { .tile { aspect-ratio: 10 / 11; } }
+@media (min-width: 901px) { .tile { aspect-ratio: 1; } }
