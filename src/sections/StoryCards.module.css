@@ -4,7 +4,6 @@
 .photo { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: top; }
 .text { padding: 24px 28px 28px; }
 .who { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 10px; }
-.sample { width: fit-content; margin-bottom: 12px; padding: 3px 10px; border: 1px dashed var(--muted); border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--muted); }
 .title { font-size: 21px; line-height: 1.25; margin-bottom: 10px; }
 .title a { text-decoration: none; }
 /* The whole card is the link, read out once. */

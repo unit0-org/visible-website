@@ -27,5 +27,5 @@ export const storyPath = (story: Story) => `/stories/${story.id}/`;
 
 export const toCard = (story: Story) => ({
   href: storyPath(story), title: story.data.title, summary: story.data.summary,
-  person: story.data.person.name, role: story.data.person.role, isSample: isSample(story), photo: story.data.photo,
+  person: story.data.person.name, role: story.data.person.role, photo: story.data.photo,
 });

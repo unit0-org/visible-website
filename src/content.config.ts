@@ -10,8 +10,8 @@ const stories = defineCollection({
     title: z.string().max(70),
     summary: z.string().min(70).max(160),
     // `published` needs the person's yes; `review` is never on the live site;
-    // `sample` holds a place and is tagged as such: an invented person, or a
-    // real one with no word of their life made up. Never after launch.
+    // `sample` holds a place, in words that say so ("goes here"): a
+    // real person, with nothing about their life made up. Never after launch.
     status: z.enum(['sample', 'review', 'published']),
     published: z.coerce.date(),
     updated: z.coerce.date().optional(),
