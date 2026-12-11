@@ -1,12 +1,18 @@
 .photo { display: block; width: 100%; height: auto; aspect-ratio: 12 / 5; object-fit: cover; object-position: 50% 22%; border-radius: var(--radius-card); }
 .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin-top: 36px; padding: 0; list-style: none; }
+.steps li { position: relative; }
+/* An arrow from each number to the next: a line, and its head. */
+.steps li:not(:last-child)::before, .steps li:not(:last-child)::after { content: ''; position: absolute; opacity: .55; }
+.steps li:not(:last-child)::before { top: 21px; left: 48px; right: -16px; height: 2px; background: var(--accent); }
+.steps li:not(:last-child)::after { top: 17px; right: -16px; width: 10px; height: 10px; border: solid var(--accent); border-width: 2px 2px 0 0; transform: rotate(45deg); }
 .number { display: block; margin-bottom: 12px; font-family: var(--font-display); font-size: 44px; font-weight: 800; line-height: 1; color: var(--accent); }
 .steps h3 { margin-bottom: 6px; font-size: 20px; font-weight: 700; line-height: 1.3; }
-.steps p { font-size: 16px; line-height: 1.5; color: var(--muted); }
-@media (max-width: 900px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 600px) {
-  .photo { aspect-ratio: 3 / 2; }
-  .steps { grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 28px; }
+.steps p { font-size: 16px; line-height: 1.5; color: var(--muted); text-wrap: balance; }
+@media (max-width: 900px) {
+  .steps { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 28px; }
   .steps li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; }
   .number { margin: 0; font-size: 36px; }
+  .steps li:not(:last-child)::before { top: 44px; bottom: -24px; left: 11px; right: auto; width: 2px; height: auto; }
+  .steps li:not(:last-child)::after { top: auto; bottom: -24px; left: 7px; right: auto; transform: rotate(135deg); }
 }
+@media (max-width: 600px) { .photo { aspect-ratio: 3 / 2; } }

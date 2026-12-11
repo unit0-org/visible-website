@@ -1,23 +1,33 @@
 ---
-// A real LinkedIn post, drawn: its first words, its photo and the counts
-// anyone sees there. The whole card opens it. `isStrong` is the one to look at.
+// A real post, drawn the way LinkedIn draws it: the first three lines, the
+// photo whole (nothing taller than 4:5), the reactions and the action row.
+// The whole card opens the post.
 import { Picture } from 'astro:assets';
 import type { Post } from '@/data/posts';
+import PostIcon from './PostIcon.astro';
 import styles from './PostCard.module.css';
 
-interface Props { post: Post; isStrong?: boolean }
-const { post, isStrong } = Astro.props;
-const { label, author, date, text, href, photo, face, reactions, comments } = post;
+interface Props { post: Post }
+const { label, author, date, text, href, photo, face, kinds, reactions, comments } = Astro.props.post;
+const shape = Math.max(photo.src.width / photo.src.height, 4 / 5);
+const actions = [['like', 'Like'], ['comment', 'Comment'], ['repost', 'Repost'], ['send', 'Send']] as const;
 ---
-<div class:list={[styles.side, isStrong && styles.strong]}>
+<div class={styles.side}>
   <p class={styles.label}>{label}</p>
   <div class={styles.card}>
     <div class={styles.head}>
       <Picture class={styles.avatar} src={face} alt="" formats={['avif', 'webp']} widths={[96, 144]} sizes="48px" />
-      <p><strong>{author}</strong><span>{date}</span></p>
+      <p><strong>{author}</strong><span>{date} • <PostIcon name="globe" /></span></p>
     </div>
-    <p class={styles.text}>{text} <a href={href} target="_blank" rel="noopener" aria-label={`Read the post of ${date} on LinkedIn`}>…more</a></p>
-    <Picture class={styles.photo} src={photo.src} alt={photo.alt} formats={['avif', 'webp']} widths={[400, 640, 1000]} sizes="(max-width: 800px) 92vw, 500px" />
-    <p class={styles.counts}><span><strong>{reactions}</strong> reactions</span><span><strong>{comments}</strong> {comments === 1 ? 'comment' : 'comments'}</span></p>
+    <div class={styles.words}>
+      <p class={styles.text}>{text}</p>
+      <a href={href} target="_blank" rel="noopener" aria-label={`Read the post of ${date} on LinkedIn`}>…more</a>
+    </div>
+    <Picture class={styles.photo} style={`aspect-ratio: ${shape}`} src={photo.src} alt={photo.alt} formats={['avif', 'webp']} widths={[400, 640, 1000]} sizes="(max-width: 800px) 92vw, 500px" />
+    <p class={styles.counts}>
+      <span>{kinds.map((kind) => <PostIcon name={kind} isReaction />)}<b aria-label={`${reactions} reactions`}>{reactions}</b></span>
+      <span>{comments} {comments === 1 ? 'comment' : 'comments'}</span>
+    </p>
+    <p class={styles.actions} aria-hidden="true">{actions.map(([name, word]) => <span><PostIcon name={name} />{word}</span>)}</p>
   </div>
 </div>

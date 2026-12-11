@@ -8,3 +8,16 @@
   --font-sans: var(--face-sans);
   --font-mono: var(--face-mono);
 }
+
+/* LinkedIn's own look, only for the posts drawn in PostCard. */
+:root {
+  --li-font: -apple-system, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --li-card: #fff;
+  --li-text: rgb(0 0 0 / 90%);
+  --li-muted: rgb(0 0 0 / 60%);
+  --li-line: rgb(0 0 0 / 12%);
+  --li-blue: #0a66c2;
+  --li-like: #378fe9;
+  --li-love: #df704d;
+  --li-support: #8f7cb8;
+}
