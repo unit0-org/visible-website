@@ -1,16 +1,20 @@
 ---
 // Square photos that read as one picture, described once. The first is the
 // highlight: four times the size of the others.
+// Light passes over them one at a time, jumping about the wall.
 import { Picture } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import styles from './SelfieWall.module.css';
 
 interface Props { photos: ImageMetadata[]; label: string }
 const { photos, label } = Astro.props;
+
+// Steps of 5 visit all twelve without going along the row.
+const turnOf = (i: number) => (i * 5) % photos.length;
 ---
-<div class={styles.wall} role="img" aria-label={label}>
+<div class={styles.wall} style={`--photos: ${photos.length}`} role="img" aria-label={label}>
   {photos.map((src, i) => (
-    <Picture src={src} alt="" formats={['avif', 'webp']} widths={[180, 260, 400, 560, 900]}
+    <Picture pictureAttributes={{ class: styles.photo, style: `--turn: ${turnOf(i)}` }} src={src} alt="" formats={['avif', 'webp']} widths={[180, 260, 400, 560, 900]}
       sizes={i ? '(max-width: 700px) 31vw, 224px' : '(max-width: 700px) 63vw, 460px'} />
   ))}
 </div>
