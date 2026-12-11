@@ -1,0 +1,23 @@
+---
+// Stories as cards, the person's photo first.
+import { Picture } from 'astro:assets';
+import type { toCard } from '@/lib/stories';
+import styles from './StoryCards.module.css';
+
+// `level={2}` where no section title comes before the cards.
+interface Props { stories: ReturnType<typeof toCard>[]; level?: 2 | 3 }
+const { stories, level = 3 } = Astro.props;
+const Title = `h${level}` as 'h2' | 'h3';
+---
+<ul class={styles.grid}>
+  {stories.map(({ href, title, summary, person, role, photo }) => (
+    <li class={styles.card}>
+      {photo && <Picture class={styles.photo} src={photo.src} alt={photo.alt} formats={['avif', 'webp']} widths={[360, 540, 720]} sizes="(max-width: 760px) 92vw, 352px" />}
+      <div class={styles.text}>
+        <p class={styles.who}>{person} · {role}</p>
+        <Title class={styles.title}><a href={href}>{title}</a></Title>
+        <p class={styles.summary}>{summary}</p>
+      </div>
+    </li>
+  ))}
+</ul>

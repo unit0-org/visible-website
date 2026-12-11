@@ -1,0 +1,14 @@
+---
+// A wide photo beside words: the slot is the words. They stack on a phone,
+// photo first; `isFlipped` puts it on the right on a wide screen.
+import { Picture } from 'astro:assets';
+import type { Photo } from '@/data/photos';
+import styles from './PhotoSplit.module.css';
+
+interface Props { photo: Photo; isFlipped?: boolean }
+const { photo, isFlipped } = Astro.props;
+---
+<div class:list={[styles.split, isFlipped && styles.flipped]}>
+  <Picture class={styles.photo} src={photo.src} alt={photo.alt} formats={['avif', 'webp']} widths={[400, 640, 900, 1200]} sizes="(max-width: 900px) 92vw, 600px" />
+  <div><slot /></div>
+</div>

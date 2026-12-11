@@ -1,0 +1,3 @@
+.circled { position: relative; display: inline-block; }
+.pen { position: absolute; inset: -7px -11px; width: calc(100% + 22px); height: calc(100% + 14px); overflow: visible; pointer-events: none; }
+.pen path { fill: none; stroke: var(--accent); stroke-width: 2.5px; stroke-linecap: round; vector-effect: non-scaling-stroke; }

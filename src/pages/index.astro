@@ -1,15 +1,20 @@
 ---
 import { LinkButton } from '@unit0-org/ui-web/atoms/LinkButton';
-import { NextList } from '@unit0-org/ui-web/molecules/NextList';
-import { FaqSection } from '@unit0-org/ui-web/organisms/FaqSection';
 import Base from '@/layouts/Base.astro';
+import { Faq } from '@/sections/Faq';
 import { Hero } from '@/sections/Hero';
-import { Points } from '@/sections/Points';
+import BeforeAfter from '@/sections/BeforeAfter.astro';
+import HeroWall from '@/sections/HeroWall.astro';
+import PhotoSplit from '@/sections/PhotoSplit.astro';
 import { Section } from '@/sections/Section';
-import { StoryCards } from '@/sections/StoryCards';
+import PhotoSteps from '@/sections/PhotoSteps.astro';
+import SelfieWall from '@/sections/SelfieWall.astro';
+import StoryCards from '@/sections/StoryCards.astro';
 import { site } from '@/config';
 import { faq } from '@/data/faq';
-import { hero, problem, room, steps } from '@/data/home';
+import { hero, met, outcome, room, steps, you } from '@/data/home';
+import { heroes, selfies, talks } from '@/data/photos';
+import { posts } from '@/data/posts';
 import { storiesPage } from '@/data/stories';
 import { faqSchema } from '@/lib/schema';
 import { listStories, toCard } from '@/lib/stories';
@@ -17,12 +22,18 @@ import { listStories, toCard } from '@/lib/stories';
 const cards = (await listStories()).slice(0, 3).map(toCard);
 ---
 <Base title="LinkedIn presence for busy business owners | Visible" description={site.description} schema={[faqSchema(faq)]}>
-  <Hero {...hero} />
-  <Section eyebrow={problem.eyebrow} title={problem.title} intro={problem.intro}><Points items={problem.items} /></Section>
-  <Section tone="alt" eyebrow={steps.eyebrow} title={steps.title}><NextList items={steps.items} /></Section>
-  {cards.length > 0 && <Section eyebrow="Stories" title={storiesPage.title} intro={storiesPage.description}><StoryCards stories={cards} /></Section>}
-  <Section tone="dark" eyebrow={room.eyebrow} title={room.title} intro={room.intro}>
-    <LinkButton href={room.action.href} size="lg">{room.action.label}</LinkButton>
+  <Hero {...hero} hasWideSide isOneFold><HeroWall photos={heroes} you={you} /></Hero>
+  <Section tone="alt" layout="row" eyebrow={met.eyebrow} title={met.title} intro={met.intro} highlight={met.highlight}><SelfieWall photos={selfies} label={met.photosLabel} /></Section>
+  <Section layout="split" eyebrow={outcome.eyebrow} title={outcome.title} intro={outcome.intro}><BeforeAfter {...posts} /></Section>
+  <Section tone="alt" layout="row" eyebrow={steps.eyebrow} title={steps.title} intro={steps.intro}>
+    <PhotoSteps photo={talks.jason} steps={steps.items} />
   </Section>
-  <Section size="narrow"><FaqSection items={faq} title="Questions owners ask me" /></Section>
+  {cards.length > 0 && <Section layout="row" eyebrow="Stories" title={storiesPage.title} highlight={storiesPage.highlight} intro="Each one starts with a long conversation."><StoryCards stories={cards} /></Section>}
+  <Section tone="dark" eyebrow={room.eyebrow} title={room.title} highlight={room.highlight}>
+    <PhotoSplit photo={talks.andrew}>
+      <p>{room.intro}</p>
+      <LinkButton href={room.action.href} size="lg">{room.action.label}</LinkButton>
+    </PhotoSplit>
+  </Section>
+  <Section layout="split" eyebrow="Questions" title="What owners ask me"><Faq items={faq} /></Section>
 </Base>

@@ -1,0 +1,14 @@
+---
+// Two posts by the same person with an arrow between.
+import type { Post } from '@/data/posts';
+import PostCard from './PostCard.astro';
+import styles from './BeforeAfter.module.css';
+
+interface Props { before: Post; after: Post }
+const { before, after } = Astro.props;
+---
+<div class={styles.pair}>
+  <PostCard post={before} />
+  <span class={styles.arrow} aria-hidden="true">→</span>
+  <PostCard post={after} />
+</div>

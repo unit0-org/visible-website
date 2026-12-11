@@ -1,0 +1,7 @@
+.split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; align-items: center; }
+.photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius-card); }
+.split > div > p { font-size: 20px; line-height: 1.6; margin-bottom: 20px; }
+.split > div > p + a { margin-top: 8px; }
+.split > div > p:last-child { margin-bottom: 0; }
+@media (min-width: 901px) { .flipped picture { order: 2; } }
+@media (max-width: 900px) { .split { grid-template-columns: minmax(0, 1fr); gap: 28px; } }

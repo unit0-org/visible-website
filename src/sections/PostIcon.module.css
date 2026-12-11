@@ -1,0 +1,6 @@
+.icon { flex: none; width: 1.4em; height: 1.4em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.reaction { width: 18px; height: 18px; padding: 3px; border-radius: 50%; stroke: var(--li-card); stroke-width: 2.4; box-shadow: 0 0 0 1.5px var(--li-card); }
+.reaction + .reaction { margin-left: -3px; }
+.like { background: var(--li-like); }
+.love { background: var(--li-love); }
+.support { background: var(--li-support); }

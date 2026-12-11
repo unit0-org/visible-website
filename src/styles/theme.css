@@ -1,10 +1,70 @@
-/* The client's look: the only file that names a colour or a typeface.
-   Until their design system exists this is The Execution Lab's theme. To
-   swap it, replace the @import with their tokens (start from ui-web's
-   themes/starter.css) and change the faces in astro.config.mjs. */
-@import '@unit0-org/ui-web/themes/execution-lab.css';
-
+/* Visible's look: the only file that names a colour or a typeface. From
+   their design system, "Visible, option 1" (Marcela, 11 December 2026):
+   cream, ink, and one phrase highlighted in apricot. No gradients. */
 :root {
+  --cream-50: #FBF6EF;
+  --sand-200: #F3ECE2;
+  --line: #E3D9CC;
+  --ink: #1B1F2A;
+  --slate: #5B6170;
+  --mist: #B9BDC7;
+  --apricot: #F8C9A9;
+  --terracotta: #D9734E;
+  --ember: #B04A26;
+
+  --accent: var(--ember);
+  --on-accent: var(--cream-50);
+  --accent-2: var(--apricot);
+  --on-accent-2: var(--ink);
+  --accent-2-ink: var(--ember);
+  --bg: var(--cream-50);
+  --bg-alt: var(--sand-200);
+  --bg-card-elev: var(--cream-50);
+  --card: var(--cream-50);
+  --text: var(--ink);
+  --muted: var(--slate);
+  --ink-subtle: var(--slate);
+  --ink-faint: var(--slate);
+  --border: var(--line);
+  --border-strong: color-mix(in srgb, var(--ink) 25%, transparent);
+  --surface-dark: var(--ink);
+  --on-dark: var(--cream-50);
+
+  /* On ink: terracotta with ink on it, and mist for the quieter words. */
+  --dark-accent: var(--terracotta);
+  --dark-on-accent: var(--ink);
+  --dark-muted: var(--mist);
+
+  /* The highlight: flat, behind one phrase. It also marks a page's title. */
+  --mark: var(--apricot);
+  --on-mark: var(--ink);
+  --headline-mark: var(--apricot);
+  --headline-accent: var(--ink);
+
   --font-sans: var(--face-sans);
-  --font-mono: var(--face-mono);
+  --font-display: var(--face-display);
+  --font-mono: var(--face-sans);
+  --display-weight: 600;
+  --display-leading: 1.08;
+  --button-weight: 600;
+  --label-ink: var(--slate);
+
+  --radius-control: 8px;
+  --radius-card: 16px;
+  --radius-lg: 20px;
+  --radius-button: 999px;
+  --shadow-cta: none;
+}
+
+/* LinkedIn's own look, only for the posts drawn in PostCard. */
+:root {
+  --li-font: -apple-system, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --li-card: #fff;
+  --li-text: rgb(0 0 0 / 90%);
+  --li-muted: rgb(0 0 0 / 60%);
+  --li-line: rgb(0 0 0 / 12%);
+  --li-blue: #0a66c2;
+  --li-like: #378fe9;
+  --li-love: #df704d;
+  --li-support: #8f7cb8;
 }

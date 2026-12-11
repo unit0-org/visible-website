@@ -1,0 +1,19 @@
+---
+// The people on the fold: a wall of portraits, whose last tile is the reader's.
+import { Picture } from 'astro:assets';
+import type { Photo } from '@/data/photos';
+import styles from './HeroWall.module.css';
+
+interface Props { photos: Photo[]; you: { name: string; text: string; action: string; href: string } }
+const { photos, you } = Astro.props;
+---
+<ul class={styles.wall}>
+  {photos.map(({ src, alt, name }, i) => (
+    <li class={styles.tile}>
+      <Picture src={src} alt={alt} formats={['avif', 'webp']} widths={[180, 260, 400, 560]}
+        sizes="(max-width: 900px) 30vw, 200px" loading="eager" fetchpriority={i < 3 ? 'high' : 'auto'} />
+      <span class={styles.name}>{name}</span>
+    </li>
+  ))}
+  <li class={styles.you}><a href={you.href}><strong>{you.name}</strong><span>{you.text}</span><span class={styles.action}>{you.action} <span aria-hidden="true">→</span></span></a></li>
+</ul>

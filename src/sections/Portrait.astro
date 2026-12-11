@@ -1,0 +1,11 @@
+---
+// One person, large, on the first fold.
+import { Picture } from 'astro:assets';
+import type { Photo } from '@/data/photos';
+import styles from './Portrait.module.css';
+
+interface Props { photo: Photo }
+const { photo } = Astro.props;
+---
+<Picture class={styles.portrait} src={photo.src} alt={photo.alt} formats={['avif', 'webp']} widths={[360, 540, 720, 900]}
+  sizes="(max-width: 900px) 92vw, 442px" loading="eager" fetchpriority="high" />

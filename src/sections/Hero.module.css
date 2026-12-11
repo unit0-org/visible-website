@@ -1,9 +1,20 @@
 /* Room above for ui-web's bar, which is laid over the fold. */
 .hero { padding: clamp(128px, 14vw, 184px) 0 clamp(56px, 7vw, 96px); background: var(--gradient-fold, var(--bg)); }
+.copy > :first-child:not(h1) { --caps-tracking: 1; --label-case: uppercase; color: var(--label-ink, var(--accent)); }
+/* The title's last words, on a line of their own: in colour, or under the
+   theme's highlight. */
+.copy h1 .first { color: inherit; }
+.copy h1 .accent {
+  display: inline; line-height: 1.24; padding: 0 0.1em; margin: 0 -0.1em; border-radius: 0.08em; -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  color: var(--headline-accent, var(--accent)); background: var(--headline-mark, none);
+}
 .copy > p { margin-bottom: 28px; }
 .side > p { margin-bottom: 16px; line-height: 1.5; }
 .actions { display: flex; flex-wrap: wrap; gap: 14px; }
 .actions:empty { display: none; }
 .note { margin-top: 20px; font-size: 15px; line-height: 1.6; color: var(--muted); }
 .split { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 56px; align-items: start; }
-@media (max-width: 900px) { .split { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+.wide { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 48px; }
+.oneFold { align-items: center; }
+@media (max-width: 900px) { .split, .wide { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+@media (min-width: 901px) { .hero:has(.oneFold) { padding: 104px 0 40px; } }

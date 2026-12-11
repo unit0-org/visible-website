@@ -6,11 +6,12 @@ import { z } from 'astro/zod';
 // the whole story. `fullStory` is where the rest can be read, if anywhere.
 const stories = defineCollection({
   loader: file('src/content/stories.json'),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string().max(70),
     summary: z.string().min(70).max(160),
     // `published` needs the person's yes; `review` is never on the live site;
-    // `sample` is an invented person, shown as one, and never after launch.
+    // `sample` holds a place, in words that say so ("goes here"): a
+    // real person, with nothing about their life made up. Never after launch.
     status: z.enum(['sample', 'review', 'published']),
     published: z.coerce.date(),
     updated: z.coerce.date().optional(),
@@ -22,6 +23,8 @@ const stories = defineCollection({
       website: z.url().optional(),
       linkedin: z.url().optional(),
     }),
+    // Their photo, as a path from this file: only their own, with their yes.
+    photo: z.object({ src: image(), alt: z.string() }).optional(),
     extract: z.array(z.string()).min(1)
       .refine((parts) => parts.join(' ').split(/\s+/).length <= 200, 'An extract is 200 words at most'),
     fullStory: z.url().optional(),

@@ -15,6 +15,7 @@ export const storyRoom = {
   ],
   fit: [
     { lead: 'You own or founded a business', rest: 'and you want more people to know who is behind it.' },
+    { lead: 'You’re a busy person', rest: 'and you need results that last.' },
     { lead: 'You want to grow on LinkedIn', rest: 'and you don’t know where to start.' },
     { lead: 'You’re ready to do a little homework.', rest: 'This isn’t a lecture, and there are no posting tricks.' },
   ],

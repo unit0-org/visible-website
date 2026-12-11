@@ -1,0 +1,19 @@
+---
+// The small icons of a LinkedIn post, drawn here. Decoration: never read out.
+import styles from './PostIcon.module.css';
+
+const THUMB = 'M8 21H5a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1h3m0 10V11m0 10h8.6a2 2 0 0 0 2-1.6l1.3-6a2 2 0 0 0-2-2.4H14V6a2.5 2.5 0 0 0-2.5-2.5L8 11';
+const HEART = 'M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.6 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z';
+const PATHS = {
+  like: THUMB, love: HEART,
+  support: 'M12 12S8 9.6 8 6.800A2.2 2.2 0 0 1 12 5.500a2.2 2.2 0 0 1 4 1.300C16 9.6 12 12 12 12ZM4 16c3-2 5-1 8 1h4m-12 3c4 1 9 1 16-4',
+  globe: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 0c-5 5-5 13 0 18 5-5 5-13 0-18ZM3.5 9h17M3.5 15h17',
+  comment: 'M5 5h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-6l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM8 9h8M8 12h5',
+  repost: 'M7 20V8m0 0L3.5 11.500M7 8l3.5 3.500M17 4v12m0 0 3.5-3.500M17 16l-3.5-3.5',
+  send: 'M21 3 10 14M21 3l-7 18-4-7-7-4 18-7Z'
+};
+export type IconName = keyof typeof PATHS;
+interface Props { name: IconName; isReaction?: boolean }
+const { name, isReaction } = Astro.props;
+---
+<svg class:list={[styles.icon, isReaction && styles.reaction, isReaction && styles[name]]} viewBox="0 0 24 24" aria-hidden="true"><path d={PATHS[name]} /></svg>

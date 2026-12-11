@@ -1,0 +1,10 @@
+---
+// A circle drawn by hand around its words, to point at them.
+import styles from './PenCircle.module.css';
+---
+<span class={styles.circled}>
+  <slot />
+  <svg class={styles.pen} viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M88 5C56 -3 10 3 4 19c-5 15 28 21 60 20 31-1 54-9 52-21C114 5 74-3 38 6" />
+  </svg>
+</span>

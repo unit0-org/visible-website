@@ -1,9 +1,28 @@
 .section { padding: clamp(64px, 8vw, 112px) 0; }
 .alt { background: var(--bg-alt); }
-.dark { background: var(--gradient-band, var(--surface-dark)); color: var(--on-dark); }
+.dark {
+  --accent: var(--dark-accent); --on-accent: var(--dark-on-accent); --label-ink: var(--dark-muted); --mark-strength: 45%;
+  background: var(--gradient-band, var(--surface-dark)); color: var(--on-dark);
+}
+/* The label over a title. */
+.head > :first-child:not(.title) { --caps-tracking: 1; --label-case: uppercase; color: var(--label-ink, var(--accent)); }
 .title {
   font-family: var(--font-display); font-weight: var(--display-weight); text-transform: var(--display-case);
   font-size: clamp(28px, 3.6vw, 44px); line-height: 1.08; letter-spacing: -0.01em; max-width: 820px; margin-bottom: 20px;
 }
+.title:not(:has(+ .intro)) { margin-bottom: 40px; }
 .intro { font-size: 18px; line-height: 1.7; max-width: 680px; color: var(--muted); margin-bottom: 40px; }
-.dark .intro { color: color-mix(in srgb, var(--on-dark) 80%, transparent); }
+.dark .intro { color: var(--dark-muted); }
+/* A laptop's fold is about 1280x720: each band fits in it. */
+@media (min-width: 1001px) {
+  .section { padding: clamp(40px, 6.5svh, 96px) 0; }
+  .title { font-size: 38px; }
+  .intro { margin-bottom: 28px; }
+  .title:not(:has(+ .intro)) { margin-bottom: 28px; }
+  .row .head { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); column-gap: 48px; align-items: end; }
+  .row .head > :first-child { grid-column: 1 / -1; }
+  .row .title, .row .intro { margin-bottom: 24px; }
+  .row .intro { font-size: 17px; line-height: 1.5; }
+  .split { padding: 32px 0; }
+  .split .body { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 48px; align-items: center; }
+}

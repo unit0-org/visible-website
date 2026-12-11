@@ -22,7 +22,7 @@ const schema = [
 ];
 ---
 <Base title={storyRoom.metaTitle} description={description} schema={schema} logoOnly>
-  <Hero eyebrow={eyebrow} title={title} accent={accent} lede={lede}>
+  <Hero eyebrow={eyebrow} title={title} accent={accent} lede={lede} isOneFold>
     <p><strong><NextEvent fallback={storyRoom.noDate} /></strong></p>
     <SignUpForm client:load endpoint={endpoint} email={site.email} subject="The Story Room: save my spot" name="story-room" copy={form} sms={sms} />
   </Hero>

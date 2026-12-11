@@ -23,17 +23,17 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.local(),
-      name: 'Montserrat',
-      cssVariable: '--face-sans',
+      name: 'Bricolage Grotesque',
+      cssVariable: '--face-display',
       fallbacks: ['Arial', 'sans-serif'],
-      options: { variants: [{ weight: '100 900', style: 'normal', src: [woff2('montserrat/files/montserrat-latin-wght-normal.woff2')] }] },
+      options: { variants: [{ weight: '200 800', style: 'normal', src: [woff2('bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2')] }] },
     },
     {
       provider: fontProviders.local(),
-      name: 'JetBrains Mono',
-      cssVariable: '--face-mono',
-      fallbacks: ['monospace'],
-      options: { variants: [{ weight: '100 800', style: 'normal', src: [woff2('jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2')] }] },
+      name: 'Inter',
+      cssVariable: '--face-sans',
+      fallbacks: ['Arial', 'sans-serif'],
+      options: { variants: [{ weight: '100 900', style: 'normal', src: [woff2('inter/files/inter-latin-wght-normal.woff2')] }] },
     },
   ],
   vite: {

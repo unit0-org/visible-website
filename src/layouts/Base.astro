@@ -30,8 +30,8 @@ const copyright = `© ${new Date().getFullYear()} ${site.name}`;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <Font cssVariable="--face-display" preload />
     <Font cssVariable="--face-sans" preload />
-    <Font cssVariable="--face-mono" />
     <Seo title={title} description={description} image={image} type={type} isHidden={isHidden} schema={[...everywhere, ...schema]} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
