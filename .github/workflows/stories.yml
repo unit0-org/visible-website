@@ -40,10 +40,10 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          [ -z "$(git status --porcelain src/content/stories)" ] && exit 0
+          [ -z "$(git status --porcelain src/content/stories.json)" ] && exit 0
           git config user.name 'stories' && git config user.email 'stories@users.noreply.github.com'
           git checkout -B stories/from-drive
-          git add src/content/stories && git commit -m 'Stories from Google Docs'
+          git add src/content/stories.json && git commit -m 'Stories from Google Docs'
           git push -f origin stories/from-drive
           gh pr view stories/from-drive --json state -q .state 2>/dev/null | grep -q OPEN \
             || gh pr create --base main --head stories/from-drive --title 'Stories from Google Docs' --body 'New or changed stories. Merging publishes the ones whose Status is Published.'

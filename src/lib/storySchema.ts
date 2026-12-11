@@ -27,6 +27,7 @@ export const storySchema = (story: Story) => ({
   dateModified: iso(story.data.updated ?? story.data.published),
   articleSection: 'Stories',
   keywords: story.data.topics.join(', '),
+  ...(story.data.fullStory && { isBasedOn: story.data.fullStory }),
   mainEntityOfPage: url(storyPath(story)),
   author: refs.owner,
   publisher: refs.organization,

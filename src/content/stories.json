@@ -1,0 +1,70 @@
+[
+  {
+    "id": "sample-maya-lindqvist",
+    "title": "She opened the bakery the week her lease ran out",
+    "summary": "Maya left a steady kitchen job with six weeks of savings and one recipe. The neighbours she had never met kept the doors open.",
+    "status": "sample",
+    "published": "2026-12-08",
+    "topics": [
+      "Food",
+      "Starting over"
+    ],
+    "person": {
+      "name": "Maya Lindqvist",
+      "role": "Owner of Sample Bakery",
+      "company": "Sample Bakery",
+      "website": "https://example.com"
+    },
+    "extract": [
+      "The oven arrived on a Tuesday. The keys to the old apartment were due back on the Friday.",
+      "Maya had spent eleven years baking other people's bread. She knew the hours, the burns and the quiet of a kitchen at four in the morning. What she didn't know was whether anyone would walk through a door with her own name above it.",
+      "On the first day, nine people did. On the second, four. On the third it rained, and a man from across the street came in, bought every loaf on the shelf and said only: “Don't close.”"
+    ],
+    "fullStory": "https://example.com"
+  },
+  {
+    "id": "sample-daniel-okoro",
+    "title": "An accountant for 20 years, until a client cried",
+    "summary": "Daniel thought his job was numbers. One meeting in March showed him what his clients had been trying to tell him all along.",
+    "status": "sample",
+    "published": "2026-12-01",
+    "topics": [
+      "Finance",
+      "Career change"
+    ],
+    "person": {
+      "name": "Daniel Okoro",
+      "role": "Founder of Sample Accounting",
+      "company": "Sample Accounting",
+      "website": "https://example.com"
+    },
+    "extract": [
+      "She had brought the receipts in a shoebox. Daniel had seen a hundred shoeboxes.",
+      "He was three lines into explaining her tax bill when she started to cry. It wasn't the amount. Nobody, she said, had ever told her the business was doing well.",
+      "He drove home that night thinking about every client who had nodded politely and left. By summer he had stopped starting meetings with the numbers. He started with one question instead: what were you hoping I'd say?"
+    ],
+    "fullStory": "https://example.com"
+  },
+  {
+    "id": "sample-ines-carvalho",
+    "title": "The contractor who learned to say no to the wrong house",
+    "summary": "Inês built homes for people who wanted them fast. The one she walked away from became the reason clients now wait for her.",
+    "status": "sample",
+    "published": "2026-11-24",
+    "topics": [
+      "Construction",
+      "Leadership"
+    ],
+    "person": {
+      "name": "Inês Carvalho",
+      "role": "Founder of Sample Builders",
+      "company": "Sample Builders",
+      "website": "https://example.com"
+    },
+    "extract": [
+      "The cheque was the largest anyone had ever offered her. It was already signed.",
+      "Inês stood in the mud of an empty lot and looked at the plans again. The foundation was wrong. The owner knew it, and wanted it poured anyway, before the ground froze.",
+      "Her father had laid brick for forty years and owned one good coat. He used to say that a house remembers who built it. She handed the cheque back, and drove to the bank to ask for more time."
+    ]
+  }
+]

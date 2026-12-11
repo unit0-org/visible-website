@@ -12,12 +12,9 @@ import { faq } from '@/data/faq';
 import { hero, problem, room, steps } from '@/data/home';
 import { storiesPage } from '@/data/stories';
 import { faqSchema } from '@/lib/schema';
-import { listStories, storyPath } from '@/lib/stories';
+import { listStories, toCard } from '@/lib/stories';
 
-const cards = (await listStories()).slice(0, 3).map((story) => ({
-  href: storyPath(story), title: story.data.title, summary: story.data.summary,
-  person: story.data.person.name, role: story.data.person.role,
-}));
+const cards = (await listStories()).slice(0, 3).map(toCard);
 ---
 <Base title="LinkedIn presence for busy business owners | Visible" description={site.description} schema={[faqSchema(faq)]}>
   <Hero {...hero} />
