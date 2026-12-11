@@ -2,6 +2,7 @@
 import { LinkButton } from '@unit0-org/ui-web/atoms/LinkButton';
 import Base from '@/layouts/Base.astro';
 import { Hero } from '@/sections/Hero';
+import { MarkedText } from '@/sections/MarkedText';
 import PhotoSplit from '@/sections/PhotoSplit.astro';
 import { Points } from '@/sections/Points';
 import Portrait from '@/sections/Portrait.astro';
@@ -17,7 +18,7 @@ const schema = [aboutSchema(path), breadcrumbSchema([{ name: 'Home', path: '/' }
 <Base title={metaTitle} description={description} schema={schema}>
   <Hero {...hero} isOneFold><Portrait photo={enosh} /></Hero>
   <Section tone="alt" eyebrow={listening.eyebrow} title={listening.title} highlight={listening.highlight}>
-    <PhotoSplit photo={talks.dianeris}>{listening.text.map((line) => <p>{line}</p>)}</PhotoSplit>
+    <PhotoSplit photo={talks.dianeris}>{listening.text.map((line) => <p><MarkedText text={line} mark={listening.textHighlight} /></p>)}</PhotoSplit>
   </Section>
   <Section eyebrow={journey.eyebrow} title={journey.title}><Points items={journey.items} /></Section>
   <Section tone="alt" eyebrow={why.eyebrow} title={why.title}>
