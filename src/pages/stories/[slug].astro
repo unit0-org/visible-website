@@ -1,7 +1,6 @@
 ---
-import { render } from 'astro:content';
-import { Picture } from 'astro:assets';
 import { BackLink } from '@unit0-org/ui-web/atoms/BackLink';
+import { LinkButton } from '@unit0-org/ui-web/atoms/LinkButton';
 import { PageTitle } from '@unit0-org/ui-web/atoms/PageTitle';
 import { PageWrap } from '@unit0-org/ui-web/layout/PageWrap';
 import Base from '@/layouts/Base.astro';
@@ -11,7 +10,7 @@ import { StoryCards } from '@/sections/StoryCards';
 import { site } from '@/config';
 import { storiesPage } from '@/data/stories';
 import { breadcrumbSchema } from '@/lib/schema';
-import { listStories, readingMinutes, storyPath, type Story } from '@/lib/stories';
+import { isSample, listStories, storyPath, toCard, type Story } from '@/lib/stories';
 import { storySchema } from '@/lib/storySchema';
 
 export async function getStaticPaths() {
@@ -21,20 +20,22 @@ export async function getStaticPaths() {
 
 interface Props { story: Story; others: Story[] }
 const { story, others } = Astro.props;
-const { title, summary, person, photo, photoAlt, published } = story.data;
-const { Content } = await render(story);
+const { title, summary, person, published, extract, fullStory } = story.data;
+const sample = isSample(story);
 const day = published.toLocaleDateString('en-CA', { dateStyle: 'long', timeZone: 'UTC' });
 const crumbs = breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Stories', path: '/stories/' }, { name: person.name, path: storyPath(story) }]);
-const more = others.map((other) => ({ href: storyPath(other), title: other.data.title, summary: other.data.summary, person: other.data.person.name, role: other.data.person.role }));
+const schema = sample ? [crumbs] : [storySchema(story), crumbs];
+const more = others.map(toCard);
 ---
-<Base title={`${title} | ${site.name}`} description={summary} type="article" image={`/og/stories/${story.id}.png`} schema={[storySchema(story), crumbs]} isHidden={story.data.status !== 'published'}>
+<Base title={`${title} | ${site.name}`} description={summary} type="article" image={`/og/stories/${story.id}.png`} schema={schema} isHidden={story.data.status !== 'published'}>
   <PageWrap>
     <BackLink href="/stories/">All stories</BackLink>
     <article>
       <PageTitle size="small">{title}</PageTitle>
-      <p class="byline">{storiesPage.byline} · <time datetime={published.toISOString().slice(0, 10)}>{day}</time> · {readingMinutes(story.body)} min read</p>
-      {photo && <Picture src={photo} alt={photoAlt ?? person.name} formats={['avif', 'webp']} widths={[400, 800, 1200]} sizes="(max-width: 720px) 100vw, 816px" loading="eager" fetchpriority="high" />}
-      <div class="prose"><Content /></div>
+      <p class="byline">{storiesPage.byline} · <time datetime={published.toISOString().slice(0, 10)}>{day}</time></p>
+      {sample && <p class="sample">{storiesPage.sampleNote}</p>}
+      <div class="prose">{extract.map((paragraph) => <p>{paragraph}</p>)}</div>
+      {fullStory && <p class="more"><LinkButton href={fullStory}>{storiesPage.fullStoryLabel}</LinkButton></p>}
       <AboutPerson person={person} />
     </article>
   </PageWrap>
@@ -45,6 +46,7 @@ const more = others.map((other) => ({ href: storyPath(other), title: other.data.
 </Base>
 <style>
   .byline { color: var(--muted); font-size: 15px; line-height: 1.6; margin: 8px 0 40px; }
-  article :global(picture img) { border-radius: var(--radius-card); margin-bottom: 40px; }
+  .sample { border: 1px dashed var(--muted); border-radius: var(--radius-card); padding: 14px 18px; margin-bottom: 32px; font-size: 15px; color: var(--muted); }
+  .more { margin-top: 32px; }
   .cta { font-weight: 700; font-size: 18px; color: var(--accent); text-underline-offset: 4px; }
 </style>

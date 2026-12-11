@@ -5,8 +5,9 @@ skill. Pages are drawn at build time; only the phone menu and the sign-up
 form load a script.
 
 - **Content** is in `src/data/` (words), `src/config.ts` (settings, links,
-  CRM, tag manager) and `src/content/stories/` (written from Google Docs by
-  `pnpm stories:pull`: change the doc, not the file).
+  CRM, tag manager) and `src/content/stories.json`: one
+  short extract per story. `sample` ones are invented people, tagged as such;
+  they never show on a launched site or beside a real story.
 - **Every claim, price and promise comes from the client's Deliverables**
   (Offer Doc, Pipeline). Never invent a result, a number or a quote.
 - **Look:** `src/styles/theme.css` is the only file that names a colour or

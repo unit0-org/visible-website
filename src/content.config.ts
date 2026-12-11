@@ -1,15 +1,17 @@
 import { defineCollection } from 'astro:content';
-import { glob } from 'astro/loaders';
+import { file } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-// One file per story, written by `pnpm stories:pull` from Google Docs.
+// Every story is one entry of src/content/stories.json: a short extract, not
+// the whole story. `fullStory` is where the rest can be read, if anywhere.
 const stories = defineCollection({
-  loader: glob({ base: './src/content/stories', pattern: '*.md' }),
-  schema: ({ image }) => z.object({
+  loader: file('src/content/stories.json'),
+  schema: z.object({
     title: z.string().max(70),
     summary: z.string().min(70).max(160),
-    // `published` needs the person's yes; `review` is never on the live site.
-    status: z.enum(['review', 'published']),
+    // `published` needs the person's yes; `review` is never on the live site;
+    // `sample` is an invented person, shown as one, and never after launch.
+    status: z.enum(['sample', 'review', 'published']),
     published: z.coerce.date(),
     updated: z.coerce.date().optional(),
     topics: z.array(z.string()).default([]),
@@ -20,8 +22,9 @@ const stories = defineCollection({
       website: z.url().optional(),
       linkedin: z.url().optional(),
     }),
-    photo: image().optional(),
-    photoAlt: z.string().optional(),
+    extract: z.array(z.string()).min(1)
+      .refine((parts) => parts.join(' ').split(/\s+/).length <= 200, 'An extract is 200 words at most'),
+    fullStory: z.url().optional(),
     source: z.string().optional(),
   }),
 });
