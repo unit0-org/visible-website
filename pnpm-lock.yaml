@@ -27,8 +27,8 @@ importers:
         specifier: ^5.3.1
         version: 5.3.1
       '@unit0-org/ui-web':
-        specifier: github:unit0-org/ui-web#v0.1.0
-        version: git+ssh://git@github.com/unit0-org/ui-web.git#86d23e885ad288ec5172b9a6b51c567d52422edb
+        specifier: file:vendor/ui-web-v0.1.0.tgz
+        version: file:vendor/ui-web-v0.1.0.tgz
       astro:
         specifier: ^7.5.0
         version: 7.5.0(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1)
@@ -1311,8 +1311,8 @@ packages:
   '@ungap/structured-clone@1.4.0':
     resolution: {integrity: sha512-1mEZtMKPM09vDmQt5y7YvmN2+DFTP7Tg0EWXdic8/C6VRnpb33e4ghisCIE3WZjsE2N8mf+QV1Zqh7ZFYLWInQ==}
 
-  '@unit0-org/ui-web@git+ssh://git@github.com/unit0-org/ui-web.git#86d23e885ad288ec5172b9a6b51c567d52422edb':
-    resolution: {commit: 86d23e885ad288ec5172b9a6b51c567d52422edb, repo: git@github.com:unit0-org/ui-web.git, type: git}
+  '@unit0-org/ui-web@file:vendor/ui-web-v0.1.0.tgz':
+    resolution: {integrity: sha512-mFqAj/1a3GKHfgB7KL4MtSp1XU6bUMAmzeEeAO7LVCqq6HAjASm6hXmvoG/Uqwh/brNyPqW/PhJStOaiRgoxRA==, tarball: file:vendor/ui-web-v0.1.0.tgz}
     version: 0.1.0
     peerDependencies:
       next: '>=16.2.4'
@@ -3823,7 +3823,7 @@ snapshots:
 
   '@ungap/structured-clone@1.4.0': {}
 
-  '@unit0-org/ui-web@git+ssh://git@github.com/unit0-org/ui-web.git#86d23e885ad288ec5172b9a6b51c567d52422edb': {}
+  '@unit0-org/ui-web@file:vendor/ui-web-v0.1.0.tgz': {}
 
   '@volar/kit@2.4.33(typescript@6.0.3)':
     dependencies:
