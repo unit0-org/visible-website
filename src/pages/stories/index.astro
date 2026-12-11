@@ -14,7 +14,7 @@ const real = stories.filter((story) => !isSample(story));
 const schema = [storyListSchema(real), breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Stories', path: '/stories/' }])];
 ---
 <Base title={storiesPage.metaTitle} description={storiesPage.description} schema={schema} isHidden={!real.length}>
-  <Hero eyebrow="Stories" title={storiesPage.title} lede={storiesPage.description} />
+  <Hero eyebrow="Stories" title={storiesPage.title} highlight={storiesPage.highlight} lede={storiesPage.description} />
   <Section>
     {stories.length > real.length && <p class="note">{storiesPage.sampleListNote}</p>}
     {cards.length > 0 && <StoryCards stories={cards} level={2} />}

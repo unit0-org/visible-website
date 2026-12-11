@@ -1,7 +1,8 @@
 // The words around the stories. The stories are in src/content/stories.json.
 export const storiesPage = {
   metaTitle: 'Founder stories, written by Enosh Umakanthan | Visible',
-  title: 'The people behind the business',
+  title: 'The person behind the business',
+  highlight: 'person',
   description: 'True stories of business owners: where they came from, what it cost them, and what they built. Each one starts with a long conversation.',
   empty: 'The first stories are on their way.',
   sampleNote: 'This page holds the place of a story. The text is a sample, not their words.',

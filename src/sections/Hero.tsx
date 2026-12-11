@@ -4,12 +4,14 @@ import { Eyebrow } from '@unit0-org/ui-web/atoms/Eyebrow';
 import { Lede } from '@unit0-org/ui-web/atoms/Lede';
 import { PageTitle } from '@unit0-org/ui-web/atoms/PageTitle';
 import { Container } from '@unit0-org/ui-web/layout/Container';
+import { MarkedText } from './MarkedText';
 import styles from './Hero.module.css';
 
 interface Props {
   eyebrow?: string;
   title: string;
   accent?: string;
+  highlight?: string;
   lede: string;
   actions?: { href: string; label: string }[];
   note?: string;
@@ -23,8 +25,9 @@ interface Props {
  * actions ([{ href, label }]). `children` sits beside it (a form, a photo);
  * `hasWideSide` gives it more than half, for a wall of photos; `isOneFold`
  * centres the two and starts right under the bar, so both show at once.
+ * `accent` is the title's last words, `highlight` words inside it to mark.
  */
-export function Hero({ eyebrow, title, accent, lede, actions = [], note, hasWideSide, isOneFold, children }: Props) {
+export function Hero({ eyebrow, title, accent, highlight, lede, actions = [], note, hasWideSide, isOneFold, children }: Props) {
   const split = [styles.split, hasWideSide && styles.wide, isOneFold && styles.oneFold].filter(Boolean).join(' ');
 
   return (
@@ -32,7 +35,7 @@ export function Hero({ eyebrow, title, accent, lede, actions = [], note, hasWide
       <Container className={children ? split : undefined}>
         <div className={styles.copy}>
           {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-          <PageTitle><span className={styles.first}>{title}</span> {accent && <span className={styles.accent}>{accent}</span>}</PageTitle>
+          <PageTitle><span className={styles.first}><MarkedText text={title} mark={highlight} /></span> {accent && <span className={styles.accent}>{accent}</span>}</PageTitle>
           <Lede>{lede}</Lede>
           <div className={styles.actions}>
             {actions.map(({ href, label }, i) => (

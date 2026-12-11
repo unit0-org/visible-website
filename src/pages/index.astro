@@ -28,7 +28,7 @@ const cards = (await listStories()).slice(0, 3).map(toCard);
   <Section tone="alt" layout="row" eyebrow={steps.eyebrow} title={steps.title} intro={steps.intro}>
     <PhotoSteps photo={talks.jason} steps={steps.items} />
   </Section>
-  {cards.length > 0 && <Section layout="row" eyebrow="Stories" title={storiesPage.title} intro="Each one starts with a long conversation."><StoryCards stories={cards} /></Section>}
+  {cards.length > 0 && <Section layout="row" eyebrow="Stories" title={storiesPage.title} highlight={storiesPage.highlight} intro="Each one starts with a long conversation."><StoryCards stories={cards} /></Section>}
   <Section tone="dark" eyebrow={room.eyebrow} title={room.title} highlight={room.highlight}>
     <PhotoSplit photo={talks.andrew}>
       <p>{room.intro}</p>
