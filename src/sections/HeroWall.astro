@@ -4,7 +4,7 @@ import { Picture } from 'astro:assets';
 import type { Photo } from '@/data/photos';
 import styles from './HeroWall.module.css';
 
-interface Props { photos: Photo[]; you: { name: string; text: string; href: string } }
+interface Props { photos: Photo[]; you: { name: string; text: string; action: string; href: string } }
 const { photos, you } = Astro.props;
 ---
 <ul class={styles.wall}>
@@ -15,5 +15,5 @@ const { photos, you } = Astro.props;
       <span class={styles.name}>{name}</span>
     </li>
   ))}
-  <li class={styles.you}><a href={you.href}><strong>{you.name}</strong><span>{you.text}</span></a></li>
+  <li class={styles.you}><a href={you.href}><strong>{you.name}</strong><span>{you.text}</span><span class={styles.action}>{you.action} <span aria-hidden="true">→</span></span></a></li>
 </ul>

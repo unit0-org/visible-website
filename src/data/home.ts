@@ -11,7 +11,7 @@ export const hero = {
 };
 
 // The last tile of the wall on the fold: the reader's.
-export const you = { name: 'You', text: 'Your story goes here. Start it in The Story Room.', href: '/story-room/' };
+export const you = { name: 'You', text: 'Your story goes here.', action: 'Work with me', href: '/beyond-your-network/' };
 
 export const met = {
   eyebrow: 'The heroes so far',
