@@ -19,6 +19,7 @@ export const about = {
       'I had nothing to sell them. I sat down with each one for 15 minutes and asked if they needed anything. Almost all of them told me about the business they were building.',
       'You can drive past someone every day and never know. Then you sit down with them, and wow.',
     ],
+    textHighlight: 'you sit down with them, and wow.',
   },
   path: {
     eyebrow: 'How I got here',
