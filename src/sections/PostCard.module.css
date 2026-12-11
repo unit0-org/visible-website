@@ -1,17 +1,19 @@
 .side { display: flex; flex-direction: column; min-width: 0; }
-.label { margin-bottom: 12px; font-size: 15px; font-weight: 700; color: var(--muted); }
+.label { margin-bottom: 12px; font-size: 18px; font-weight: 700; color: var(--muted); }
 .strong .label { color: var(--accent); }
-.card { flex: 1; display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); overflow: hidden; }
-.strong .card { border-color: var(--accent); box-shadow: var(--shadow-hover); }
+.card { position: relative; flex: 1; display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); overflow: hidden; transition: box-shadow 200ms var(--ease-out); }
+.card:hover, .card:focus-within, .strong .card { box-shadow: var(--shadow-hover); }
+.strong .card { border-color: var(--accent); }
 .head { display: flex; align-items: center; gap: 12px; padding: 20px 24px 0; }
 .head p { display: flex; flex-direction: column; font-size: 14px; line-height: 1.4; }
 .head strong { font-size: 16px; }
 .head span { color: var(--muted); }
-.head .avatar { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 50%; background: var(--bg-alt); color: var(--muted); font-size: 14px; font-weight: 700; }
-.strong .avatar { background: var(--accent); color: var(--card); }
-.body { display: grid; gap: 14px; padding: 16px 24px 24px; font-size: 17px; line-height: 1.55; }
-.weak .body { color: var(--muted); }
-/* The first line is what stops someone scrolling. */
-.strong .body p:first-child { font-size: 21px; font-weight: 700; line-height: 1.35; }
-.banner { flex: 1; display: grid; place-items: center; min-height: 140px; padding: 20px; background: var(--bg-alt); color: var(--muted); font-size: 18px; font-weight: 700; text-align: center; letter-spacing: 0.04em; }
-.actions { display: flex; justify-content: space-between; margin-top: auto; padding: 14px 24px; border-top: 1px solid var(--border); font-size: 13px; font-weight: 600; color: var(--muted); }
+.avatar { display: block; width: 48px; height: 48px; border-radius: 50%; }
+.text { flex: 1; padding: 16px 24px 20px; font-size: 17px; line-height: 1.5; }
+.text a { color: var(--muted); text-decoration: none; }
+/* The whole card is the link, read out once. */
+.text a::after { content: ''; position: absolute; inset: 0; }
+.photo { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; object-position: 50% 14%; }
+.counts { display: flex; gap: 28px; align-items: baseline; padding: 16px 24px; font-size: 15px; color: var(--muted); }
+.counts strong { margin-right: 4px; font-size: 24px; font-weight: 800; color: var(--text); }
+.strong .counts strong { color: var(--accent); }

@@ -27,21 +27,6 @@ export const problem = {
   intro: 'You have years of work behind you. Your LinkedIn doesn’t show it yet.',
 };
 
-// An example, invented: the same owner, before and after. No likes or views
-// are drawn, since they would read as a result.
-export const posts = {
-  before: {
-    label: 'Before', author: 'You', role: 'Business owner',
-    lines: ['🚀 Exciting news! We’re passionate about quality and committed to excellence.', 'Contact us today to learn more!', '#SmallBusiness #Quality #Excellence'],
-    banner: 'QUALITY. SERVICE. EXCELLENCE.',
-  },
-  after: {
-    label: 'After', author: 'You', role: 'Business owner',
-    lines: ['My first winter in business, I had one client and a van that wouldn’t start.', 'So I walked to the job, with my tools in a backpack.', 'She opened the door, looked at the snow on my boots and said: “You came.”', 'I’ve built the whole company on those two words.'],
-  },
-  note: 'An example, to show the difference. Your post comes from your own story.',
-};
-
 export const steps = {
   eyebrow: 'How it works',
   title: 'You talk. I write.',

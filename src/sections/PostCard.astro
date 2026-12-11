@@ -1,0 +1,23 @@
+---
+// A real LinkedIn post, drawn: its first words, its photo and the counts
+// anyone sees there. The whole card opens it. `isStrong` is the one to look at.
+import { Picture } from 'astro:assets';
+import type { Post } from '@/data/posts';
+import styles from './PostCard.module.css';
+
+interface Props { post: Post; isStrong?: boolean }
+const { post, isStrong } = Astro.props;
+const { label, author, date, text, href, photo, face, reactions, comments } = post;
+---
+<div class:list={[styles.side, isStrong && styles.strong]}>
+  <p class={styles.label}>{label}</p>
+  <div class={styles.card}>
+    <div class={styles.head}>
+      <Picture class={styles.avatar} src={face} alt="" formats={['avif', 'webp']} widths={[96, 144]} sizes="48px" />
+      <p><strong>{author}</strong><span>{date}</span></p>
+    </div>
+    <p class={styles.text}>{text} <a href={href} target="_blank" rel="noopener" aria-label={`Read the post of ${date} on LinkedIn`}>…more</a></p>
+    <Picture class={styles.photo} src={photo.src} alt={photo.alt} formats={['avif', 'webp']} widths={[400, 640, 1000]} sizes="(max-width: 800px) 92vw, 500px" />
+    <p class={styles.counts}><span><strong>{reactions}</strong> reactions</span><span><strong>{comments}</strong> {comments === 1 ? 'comment' : 'comments'}</span></p>
+  </div>
+</div>

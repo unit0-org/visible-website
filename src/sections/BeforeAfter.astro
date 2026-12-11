@@ -1,0 +1,18 @@
+---
+// Two posts by the same person with an arrow between. `note` says what the
+// numbers are, and that they are no promise.
+import type { Post } from '@/data/posts';
+import PostCard from './PostCard.astro';
+import styles from './BeforeAfter.module.css';
+
+interface Props { before: Post; after: Post; note: string }
+const { before, after, note } = Astro.props;
+---
+<figure class={styles.figure}>
+  <div class={styles.pair}>
+    <PostCard post={before} />
+    <span class={styles.arrow} aria-hidden="true">→</span>
+    <PostCard post={after} isStrong />
+  </div>
+  <figcaption class={styles.note}>{note}</figcaption>
+</figure>
