@@ -47,16 +47,17 @@ export const steps = {
   title: 'You talk. I write.',
   intro: 'After we talk, it takes you a few minutes a week.',
   items: [
-    { lead: 'We find your story.', rest: '60 minutes together, then a 2-page report.' },
-    { lead: 'I interview you.', rest: '90 to 120 minutes on where you came from and what you’ve built.' },
-    { lead: 'I write it.', rest: 'Your personal story, 7 to 10 pages, yours to use.' },
-    { lead: 'We publish it.', rest: 'A feature article and posts in your voice. You approve them.' },
+    { lead: 'We find your story', rest: '60 minutes together, then a 2-page report.' },
+    { lead: 'I interview you', rest: '90 to 120 minutes on how you got here.' },
+    { lead: 'I write it', rest: 'Your story, 7 to 10 pages, yours to use.' },
+    { lead: 'We publish it', rest: 'An article and posts. You approve them all.' },
   ],
 };
 
 export const room = {
   eyebrow: 'The Story Room',
   title: 'Turn your years in business into a story people remember',
+  highlight: 'a story people remember',
   intro: 'A free workshop for business owners: two Zoom calls, two weeks apart. You leave with the outline of your own story.',
   action: { href: '/story-room/', label: 'Join The Story Room' },
 };

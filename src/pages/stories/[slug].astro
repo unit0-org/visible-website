@@ -1,4 +1,5 @@
 ---
+import { Picture } from 'astro:assets';
 import { BackLink } from '@unit0-org/ui-web/atoms/BackLink';
 import { LinkButton } from '@unit0-org/ui-web/atoms/LinkButton';
 import { PageTitle } from '@unit0-org/ui-web/atoms/PageTitle';
@@ -6,7 +7,7 @@ import { PageWrap } from '@unit0-org/ui-web/layout/PageWrap';
 import Base from '@/layouts/Base.astro';
 import { AboutPerson } from '@/sections/AboutPerson';
 import { Section } from '@/sections/Section';
-import { StoryCards } from '@/sections/StoryCards';
+import StoryCards from '@/sections/StoryCards.astro';
 import { site } from '@/config';
 import { storiesPage } from '@/data/stories';
 import { breadcrumbSchema } from '@/lib/schema';
@@ -20,7 +21,7 @@ export async function getStaticPaths() {
 
 interface Props { story: Story; others: Story[] }
 const { story, others } = Astro.props;
-const { title, summary, person, published, extract, fullStory } = story.data;
+const { title, summary, person, published, photo, extract, fullStory } = story.data;
 const sample = isSample(story);
 const day = published.toLocaleDateString('en-CA', { dateStyle: 'long', timeZone: 'UTC' });
 const crumbs = breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Stories', path: '/stories/' }, { name: person.name, path: storyPath(story) }]);
@@ -34,6 +35,7 @@ const more = others.map(toCard);
       <PageTitle size="small">{title}</PageTitle>
       <p class="byline">{storiesPage.byline} · <time datetime={published.toISOString().slice(0, 10)}>{day}</time></p>
       {sample && <p class="sample">{storiesPage.sampleNote}</p>}
+      {photo && <Picture class="photo" src={photo.src} alt={photo.alt} formats={['avif', 'webp']} widths={[320, 480, 720]} sizes="(max-width: 480px) 92vw, 360px" loading="eager" />}
       <div class="prose">{extract.map((paragraph) => <p>{paragraph}</p>)}</div>
       {fullStory && <p class="more"><LinkButton href={fullStory}>{storiesPage.fullStoryLabel}</LinkButton></p>}
       <AboutPerson person={person} />
@@ -47,6 +49,7 @@ const more = others.map(toCard);
 <style>
   .byline { color: var(--muted); font-size: 15px; line-height: 1.6; margin: 8px 0 40px; }
   .sample { border: 1px dashed var(--muted); border-radius: var(--radius-card); padding: 14px 18px; margin-bottom: 32px; font-size: 15px; color: var(--muted); }
+  .photo { display: block; width: min(100%, 360px); height: auto; margin-bottom: 32px; border-radius: var(--radius-card); }
   .more { margin-top: 32px; }
   .cta { font-weight: 700; font-size: 18px; color: var(--accent); text-underline-offset: 4px; }
 </style>

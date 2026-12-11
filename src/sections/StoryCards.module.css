@@ -1,6 +1,8 @@
 .grid { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 20px; }
-.card { position: relative; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 28px; transition: box-shadow 200ms var(--ease-out); }
+.card { position: relative; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); overflow: hidden; transition: box-shadow 200ms var(--ease-out); }
 .card:hover, .card:focus-within { box-shadow: var(--shadow-hover); }
+.photo { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: top; }
+.text { padding: 24px 28px 28px; }
 .who { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 10px; }
 .sample { width: fit-content; margin-bottom: 12px; padding: 3px 10px; border: 1px dashed var(--muted); border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--muted); }
 .title { font-size: 21px; line-height: 1.25; margin-bottom: 10px; }

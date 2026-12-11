@@ -1,0 +1,18 @@
+---
+// One wide photo, and the steps in a row under it, each a few words.
+import { Picture } from 'astro:assets';
+import type { Photo } from '@/data/photos';
+import styles from './PhotoSteps.module.css';
+
+interface Props { photo: Photo; steps: { lead: string; rest: string }[] }
+const { photo, steps } = Astro.props;
+---
+<Picture class={styles.photo} src={photo.src} alt={photo.alt} formats={['avif', 'webp']} widths={[400, 800, 1200, 1600, 2200]} sizes="(max-width: 1180px) 92vw, 1096px" />
+<ol class={styles.steps}>
+  {steps.map(({ lead, rest }, i) => (
+    <li>
+      <span class={styles.number} aria-hidden="true">{i + 1}</span>
+      <div><h3>{lead}</h3><p>{rest}</p></div>
+    </li>
+  ))}
+</ol>

@@ -24,8 +24,6 @@ export const heroes: Photo[] = [
 
 export const talks = {
   jason: { src: talk('jason'), alt: 'Enosh and Jason laughing over coffee and an open notebook' },
-  sanjay: { src: talk('sanjay'), alt: 'Enosh listening to Sanjay at a café table' },
-  dianeris: { src: talk('dianeris'), alt: 'Enosh interviewing Dianeris in a bright room full of plants' },
   andrew: { src: talk('andrew'), alt: 'Enosh smiling across the table from Andrew, notebook open' },
 } satisfies Record<string, Photo>;
 

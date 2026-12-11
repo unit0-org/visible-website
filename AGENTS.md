@@ -6,7 +6,8 @@ form load a script.
 
 - **Content** is in `src/data/` (words), `src/config.ts` (settings, links,
   CRM, tag manager) and `src/content/stories.json`: one
-  short extract per story. `sample` ones are invented people, tagged as such;
+  short extract per story. `sample` ones hold a place and are tagged: never make up a life for a real
+  person or put a real face on an invented one;
   they never show on a launched site or beside a real story.
 - **Every claim, price and promise comes from the client's Deliverables**
   (Offer Doc, Pipeline). Never invent a result, a number or a quote.

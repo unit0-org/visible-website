@@ -4,8 +4,8 @@ export const storiesPage = {
   title: 'The people behind the business',
   description: 'True stories of business owners: where they came from, what it cost them, and what they built. Each one starts with a long conversation.',
   empty: 'The first stories are on their way.',
-  sampleNote: 'A sample story about an invented person. It shows how a real one will look.',
-  sampleListNote: 'These are samples about invented people, until the first real stories are ready.',
+  sampleNote: 'This page holds the place of a story. The text is a sample, not their words.',
+  sampleListNote: 'The people are real. The text is a sample, until their stories are ready.',
   fullStoryLabel: 'Read the full story',
   byline: 'Written by Enosh Umakanthan',
   callToAction: {
