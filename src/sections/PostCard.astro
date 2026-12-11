@@ -4,11 +4,13 @@
 // The whole card opens the post.
 import { Picture } from 'astro:assets';
 import type { Post } from '@/data/posts';
+import PenCircle from './PenCircle.astro';
 import PostIcon from './PostIcon.astro';
 import styles from './PostCard.module.css';
 
 interface Props { post: Post }
-const { label, author, date, text, href, photo, face, kinds, reactions, comments } = Astro.props.post;
+const { label, author, date, text, href, photo, face, kinds, reactions, comments, isCommentsCircled } = Astro.props.post;
+const Comments = isCommentsCircled ? PenCircle : Fragment;
 const shape = Math.max(photo.src.width / photo.src.height, 4 / 5);
 const actions = [['like', 'Like'], ['comment', 'Comment'], ['repost', 'Repost'], ['send', 'Send']] as const;
 ---
@@ -26,7 +28,7 @@ const actions = [['like', 'Like'], ['comment', 'Comment'], ['repost', 'Repost'],
     <Picture class={styles.photo} style={`aspect-ratio: ${shape}`} src={photo.src} alt={photo.alt} formats={['avif', 'webp']} widths={[400, 640, 1000]} sizes="(max-width: 800px) 92vw, (max-width: 1000px) 46vw, 300px" />
     <p class={styles.counts}>
       <span>{kinds.map((kind) => <PostIcon name={kind} isReaction />)}<b aria-label={`${reactions} reactions`}>{reactions}</b></span>
-      <span>{comments} {comments === 1 ? 'comment' : 'comments'}</span>
+      <span><Comments>{`${comments} ${comments === 1 ? 'comment' : 'comments'}`}</Comments></span>
     </p>
     <p class={styles.actions} aria-hidden="true">{actions.map(([name, word]) => <span><PostIcon name={name} />{word}</span>)}</p>
   </div>

@@ -6,7 +6,7 @@
 .meta { margin-bottom: 4px; font-size: 14px; font-weight: 700; color: var(--accent); }
 .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin-bottom: 8px; }
 .head h3 { font-size: 19px; line-height: 1.2; }
-.price { font-family: var(--font-display); font-size: 28px; font-weight: 800; line-height: 1; }
+.price { font-family: var(--font-display); font-size: 28px; font-weight: var(--display-weight); line-height: 1; }
 .sub { margin-bottom: 12px; padding-bottom: 12px; font-size: 14.5px; line-height: 1.45; color: var(--muted); border-bottom: 1px solid var(--border); }
 .ticks { display: grid; gap: 6px; padding: 0; list-style: none; font-size: 14.5px; line-height: 1.45; }
 .ticks li { display: flex; gap: 10px; color: var(--muted); }

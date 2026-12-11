@@ -23,9 +23,9 @@
     "@astrojs/preact": "^6.1.7",
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.7",
-    "@fontsource-variable/jetbrains-mono": "^5.3.1",
-    "@fontsource-variable/montserrat": "^5.3.1",
-    "@fontsource/montserrat": "^5.3.1",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.1",
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource/bricolage-grotesque": "^5.3.1",
     "@unit0-org/ui-web": "file:vendor/ui-web-v0.1.0.tgz",
     "astro": "^7.5.0",
     "preact": "^11.3.0"

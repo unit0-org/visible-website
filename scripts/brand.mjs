@@ -7,7 +7,7 @@ import sharp from 'sharp';
 import { site } from '../src/config.ts';
 import { card } from '../src/data/socialCard.ts';
 
-const fonts = [{ name: 'Face', weight: 800, data: readFileSync(card.fontFile.replace('{weight}', '800')) }];
+const fonts = [{ name: 'Face', weight: card.weight, data: readFileSync(card.fontFile.replace('{weight}', String(card.weight))) }];
 const text = (style, children) => ({ type: 'div', props: { style: { display: 'flex', ...style }, children } });
 
 const height = 32;

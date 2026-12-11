@@ -17,7 +17,7 @@ const schema = [storyListSchema(real), breadcrumbSchema([{ name: 'Home', path: '
   <Hero eyebrow="Stories" title={storiesPage.title} lede={storiesPage.description} />
   <Section>
     {stories.length > real.length && <p class="note">{storiesPage.sampleListNote}</p>}
-    {cards.length > 0 && <StoryCards stories={cards} />}
+    {cards.length > 0 && <StoryCards stories={cards} level={2} />}
     {cards.length === 0 && <p>{storiesPage.empty}</p>}
   </Section>
 </Base>

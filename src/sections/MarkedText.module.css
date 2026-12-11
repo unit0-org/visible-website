@@ -1,6 +1,7 @@
-/* A marker pen's stroke under the words, on every line they take. */
+/* A marker pen's stroke under the words, on every line they take; a theme
+   may set its own `--mark` (a background) and `--on-mark`. */
 .mark {
-  --ink: var(--mark, color-mix(in srgb, var(--accent-2) 65%, transparent)); /* a dark band sets its own */
-  color: inherit; padding: 0 0.1em; margin: 0 -0.1em; -webkit-box-decoration-break: clone; box-decoration-break: clone;
-  background: linear-gradient(transparent 52%, var(--ink) 52%, var(--ink) 94%, transparent 94%);
+  --pen: color-mix(in srgb, var(--accent-2) var(--mark-strength, 65%), transparent);
+  line-height: 1.24; color: var(--on-mark, inherit); border-radius: 0.08em; padding: 0 0.1em; margin: 0 -0.1em; -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  background: var(--mark, linear-gradient(transparent 52%, var(--pen) 52%, var(--pen) 94%, transparent 94%));
 }

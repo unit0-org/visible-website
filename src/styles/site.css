@@ -2,6 +2,7 @@
 main { display: block; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 h1, h2, h3 { text-wrap: balance; }
+h3 { font-family: var(--font-display); font-weight: var(--display-weight); }
 p { text-wrap: pretty; }
 a { color: inherit; }
 img { max-width: 100%; height: auto; }
@@ -11,6 +12,12 @@ img { max-width: 100%; height: auto; }
 
 /* ui-web's bar and foot, for a drawn wordmark: never squeezed, never blown up. */
 body :is(nav, footer) img[src] { width: auto; height: 32px; max-width: none; }
+/* Sentence case reads at a reading size. */
+body :is(nav, footer) a:not([slot='end']) { font-size: 15px; font-weight: 500; }
+body footer :is(a, span):not([slot]) { color: var(--muted); }
+body footer span:not([slot]) { font-size: 13px; }
+body footer a:not([slot]):hover { color: var(--text); }
+main form label > :first-child { font-size: 14px; }
 /* On a phone the bar holds the logo, a short action and the menu. */
 @media (max-width: 480px) {
   body nav img[src] { height: 24px; }

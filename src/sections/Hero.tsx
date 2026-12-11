@@ -32,7 +32,7 @@ export function Hero({ eyebrow, title, accent, lede, actions = [], note, hasWide
       <Container className={children ? split : undefined}>
         <div className={styles.copy}>
           {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-          <PageTitle>{title} {accent && <span>{accent}</span>}</PageTitle>
+          <PageTitle><span className={styles.first}>{title}</span> {accent && <span className={styles.accent}>{accent}</span>}</PageTitle>
           <Lede>{lede}</Lede>
           <div className={styles.actions}>
             {actions.map(({ href, label }, i) => (

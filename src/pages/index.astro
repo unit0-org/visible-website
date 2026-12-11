@@ -12,7 +12,7 @@ import SelfieWall from '@/sections/SelfieWall.astro';
 import StoryCards from '@/sections/StoryCards.astro';
 import { site } from '@/config';
 import { faq } from '@/data/faq';
-import { hero, met, problem, room, steps, you } from '@/data/home';
+import { hero, met, outcome, room, steps, you } from '@/data/home';
 import { heroes, selfies, talks } from '@/data/photos';
 import { posts } from '@/data/posts';
 import { storiesPage } from '@/data/stories';
@@ -24,7 +24,7 @@ const cards = (await listStories()).slice(0, 3).map(toCard);
 <Base title="LinkedIn presence for busy business owners | Visible" description={site.description} schema={[faqSchema(faq)]}>
   <Hero {...hero} hasWideSide isOneFold><HeroWall photos={heroes} you={you} /></Hero>
   <Section tone="alt" layout="row" eyebrow={met.eyebrow} title={met.title} intro={met.intro} highlight={met.highlight}><SelfieWall photos={selfies} label={met.photosLabel} /></Section>
-  <Section layout="split" eyebrow={problem.eyebrow} title={problem.title} intro={problem.intro}><BeforeAfter {...posts} /></Section>
+  <Section layout="split" eyebrow={outcome.eyebrow} title={outcome.title} intro={outcome.intro}><BeforeAfter {...posts} /></Section>
   <Section tone="alt" layout="row" eyebrow={steps.eyebrow} title={steps.title} intro={steps.intro}>
     <PhotoSteps photo={talks.jason} steps={steps.items} />
   </Section>

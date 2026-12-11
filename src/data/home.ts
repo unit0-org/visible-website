@@ -21,10 +21,11 @@ export const met = {
   photosLabel: 'Twelve selfies of Enosh, each with a business owner',
 };
 
-export const problem = {
-  eyebrow: 'Sound familiar?',
-  title: 'You post, and the same people see it',
-  intro: 'You have years of work behind you. Your LinkedIn doesn’t show it yet.',
+// The outcome in the Offer Doc, beside two posts that show it.
+export const outcome = {
+  eyebrow: 'What changes',
+  title: 'Your story gets people talking',
+  intro: 'Your LinkedIn shows who you are. People beyond your network find you, and real conversations start.',
 };
 
 export const steps = {

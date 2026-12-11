@@ -11,6 +11,7 @@ export interface Post {
   label: string; author: string; date: string; text: string; href: string;
   photo: { src: ImageMetadata; alt: string }; face: ImageMetadata;
   kinds: ('like' | 'love' | 'support')[]; reactions: number; comments: number;
+  isCommentsCircled?: boolean;
 }
 
 const author = 'Dianeris Posada';
@@ -29,6 +30,6 @@ export const posts: { before: Post; after: Post } = {
     text: 'I arrived in Canada at 40 with $2,000 in my pocket and my 9 year old son.\nI didn\'t have any network, nor local credentials that meant anything here. And I worked 4 jobs at once, studied supply chain management on weeknights and weekends, and rebuilt my career from nothing while raising my son on my own.',
     href: `${POSTS}vitalhealing-specializednutrition-healthcoach-activity-7521586932469002240-_ff0`,
     photo: { src: after, alt: 'Dianeris in a white suit on a sofa, surrounded by plants' }, face: afterFace,
-    kinds: ['like', 'love', 'support'], reactions: 53, comments: 21,
+    kinds: ['like', 'love', 'support'], reactions: 53, comments: 21, isCommentsCircled: true,
   },
 };
