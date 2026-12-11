@@ -1,0 +1,17 @@
+.side { display: flex; flex-direction: column; min-width: 0; }
+.label { margin-bottom: 12px; font-size: 15px; font-weight: 700; color: var(--muted); }
+.strong .label { color: var(--accent); }
+.card { flex: 1; display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); overflow: hidden; }
+.strong .card { border-color: var(--accent); box-shadow: var(--shadow-hover); }
+.head { display: flex; align-items: center; gap: 12px; padding: 20px 24px 0; }
+.head p { display: flex; flex-direction: column; font-size: 14px; line-height: 1.4; }
+.head strong { font-size: 16px; }
+.head span { color: var(--muted); }
+.head .avatar { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 50%; background: var(--bg-alt); color: var(--muted); font-size: 14px; font-weight: 700; }
+.strong .avatar { background: var(--accent); color: var(--card); }
+.body { display: grid; gap: 14px; padding: 16px 24px 24px; font-size: 17px; line-height: 1.55; }
+.weak .body { color: var(--muted); }
+/* The first line is what stops someone scrolling. */
+.strong .body p:first-child { font-size: 21px; font-weight: 700; line-height: 1.35; }
+.banner { flex: 1; display: grid; place-items: center; min-height: 140px; padding: 20px; background: var(--bg-alt); color: var(--muted); font-size: 18px; font-weight: 700; text-align: center; letter-spacing: 0.04em; }
+.actions { display: flex; justify-content: space-between; margin-top: auto; padding: 14px 24px; border-top: 1px solid var(--border); font-size: 13px; font-weight: 600; color: var(--muted); }
