@@ -12,13 +12,13 @@
 /* Each photo waits its turn of 1.2 seconds; a full round, then again. */
 @media (prefers-reduced-motion: no-preference) {
   .photo, .photo::after { animation: calc(var(--photos) * 1.2s) var(--ease-out) calc(var(--turn) * 1.2s) infinite backwards; }
-  .photo { animation-name: step-forward; }
+  .photo { animation-name: step-forward; animation-timing-function: ease-in-out; }
   .photo::after { animation-name: shine; animation-timing-function: ease-in-out; }
   .wall:hover .photo, .wall:hover .photo::after { animation-play-state: paused; }
 }
 @keyframes step-forward {
-  0%, 10%, 100% { transform: none; box-shadow: 0 0 0 0 transparent; z-index: 0; }
-  3%, 7% { transform: scale(1.05); box-shadow: 0 0 0 3px var(--accent-2), 0 12px 40px color-mix(in srgb, var(--accent-2) 70%, transparent); z-index: 1; }
+  0%, 12%, 100% { transform: none; box-shadow: 0 0 0 transparent; z-index: 0; }
+  5%, 7% { transform: scale(1.02); box-shadow: 0 10px 30px color-mix(in srgb, var(--text) 18%, transparent); z-index: 1; }
 }
 @keyframes shine {
   0%, 1% { transform: translateX(-110%); }
