@@ -29,4 +29,6 @@ export const talks = {
   andrew: { src: talk('andrew'), alt: 'Enosh smiling across the table from Andrew, notebook open' },
 } satisfies Record<string, Photo>;
 
-export const selfies = Object.values(selfieFiles).map((file) => file.default);
+// The first one is drawn large.
+export const selfies = ['12', '01', '10', '09', '14', '11', '02', '06', '15', '04', '08', '13']
+  .map((name) => selfieFiles[`../assets/photos/selfies/${name}.jpg`].default);

@@ -11,15 +11,16 @@ interface Props {
   eyebrow?: string;
   title?: string;
   intro?: string;
+  highlight?: string;
   size?: 'wide' | 'narrow';
   children?: ComponentChildren;
 }
 
 /**
  * One band of a page: `tone` is plain, alt or dark; `eyebrow` and `title`
- * head it. Links inside that leave the site are UTM-tagged.
+ * head it; `highlight` is the one line to remember, marked under `intro`. Links inside that leave the site are UTM-tagged.
  */
-export function Section({ id, tone = 'plain', eyebrow, title, intro, size, children }: Props) {
+export function Section({ id, tone = 'plain', eyebrow, title, intro, highlight, size, children }: Props) {
   return (
     <section id={id} className={`${styles.section} ${styles[tone]}`}>
       <Container size={size}>
@@ -27,6 +28,7 @@ export function Section({ id, tone = 'plain', eyebrow, title, intro, size, child
           {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
           {title && <h2 className={styles.title}>{title}</h2>}
           {intro && <p className={styles.intro}>{intro}</p>}
+          {highlight && <p className={styles.highlight}><mark>{highlight}</mark></p>}
           {children}
         </OutboundTags>
       </Container>
