@@ -11,9 +11,11 @@ const fonts = [{ name: 'Face', weight: card.weight, data: readFileSync(card.font
 const text = (style, children) => ({ type: 'div', props: { style: { display: 'flex', ...style }, children } });
 
 const height = 32;
-const width = Math.ceil(site.name.length * 20.5);
-const word = text({ width, height, alignItems: 'center', fontSize: 28, color: card.background }, site.name);
-writeFileSync('public/logo.svg', await satori(word, { width, height, fonts }));
+const draw = (width) => satori(text({ width, height, alignItems: 'center', fontSize: 28, color: card.background }, site.name), { width, height, fonts });
+// Drawn once with room to spare, to measure the word and leave no gap after it.
+const { info } = await sharp(Buffer.from(await draw(site.name.length * 40))).trim().toBuffer({ resolveWithObject: true });
+const width = info.width + Math.abs(info.trimOffsetLeft) + 1;
+writeFileSync('public/logo.svg', await draw(width));
 
 const tile = (size, radius) => satori(
   text({ width: size, height: size, borderRadius: radius, alignItems: 'center', justifyContent: 'center',

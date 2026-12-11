@@ -20,6 +20,8 @@ body footer a:not([slot]):hover { color: var(--text); }
 main form label > :first-child { font-size: 14px; }
 /* On a phone the bar holds the logo, a short action and the menu. */
 @media (max-width: 480px) {
+  body footer div:has(> a + a) { flex-wrap: wrap; justify-content: center; gap: 12px 20px; }
+  body footer a { white-space: nowrap; }
   body nav img[src] { height: 24px; }
   nav a[slot='end'] { padding-inline: 14px; }
 }
