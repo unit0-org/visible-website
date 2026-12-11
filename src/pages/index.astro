@@ -24,7 +24,7 @@ const cards = (await listStories()).slice(0, 3).map(toCard);
 <Base title="LinkedIn presence for busy business owners | Visible" description={site.description} schema={[faqSchema(faq)]}>
   <Hero {...hero} hasWideSide isOneFold><HeroWall photos={heroes} you={you} /></Hero>
   <Section tone="alt" eyebrow={met.eyebrow} title={met.title} intro={met.intro} highlight={met.highlight}><SelfieWall photos={selfies} label={met.photosLabel} /></Section>
-  <Section eyebrow={problem.eyebrow} title={problem.title} intro={problem.intro}><BeforeAfter {...posts} /></Section>
+  <Section isSplit eyebrow={problem.eyebrow} title={problem.title} intro={problem.intro}><BeforeAfter {...posts} /></Section>
   <Section tone="alt" eyebrow={steps.eyebrow} title={steps.title} intro={steps.intro}>
     <PhotoSteps photo={talks.jason} steps={steps.items} />
   </Section>

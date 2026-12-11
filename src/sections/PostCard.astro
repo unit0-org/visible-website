@@ -23,7 +23,7 @@ const actions = [['like', 'Like'], ['comment', 'Comment'], ['repost', 'Repost'],
       <p class={styles.text}>{text}</p>
       <a href={href} target="_blank" rel="noopener" aria-label={`Read the post of ${date} on LinkedIn`}>…more</a>
     </div>
-    <Picture class={styles.photo} style={`aspect-ratio: ${shape}`} src={photo.src} alt={photo.alt} formats={['avif', 'webp']} widths={[400, 640, 1000]} sizes="(max-width: 800px) 92vw, 500px" />
+    <Picture class={styles.photo} style={`aspect-ratio: ${shape}`} src={photo.src} alt={photo.alt} formats={['avif', 'webp']} widths={[400, 640, 1000]} sizes="(max-width: 800px) 92vw, (max-width: 1000px) 46vw, 300px" />
     <p class={styles.counts}>
       <span>{kinds.map((kind) => <PostIcon name={kind} isReaction />)}<b aria-label={`${reactions} reactions`}>{reactions}</b></span>
       <span>{comments} {comments === 1 ? 'comment' : 'comments'}</span>

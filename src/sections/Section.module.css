@@ -8,3 +8,8 @@
 .title:not(:has(+ .intro)) { margin-bottom: 40px; }
 .intro { font-size: 18px; line-height: 1.7; max-width: 680px; color: var(--muted); margin-bottom: 40px; }
 .dark .intro { color: color-mix(in srgb, var(--on-dark) 80%, transparent); }
+@media (min-width: 1001px) {
+  .split { padding: 32px 0; }
+  .split .body { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 48px; align-items: center; }
+  .split .title { font-size: 38px; }
+}

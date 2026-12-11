@@ -14,23 +14,29 @@ interface Props {
   intro?: string;
   highlight?: string;
   size?: 'wide' | 'narrow';
+  isSplit?: boolean;
   children?: ComponentChildren;
 }
 
 /**
  * One band of a page: `tone` is plain, alt or dark; `eyebrow` and `title`
  * head it, and `highlight` is the words of the title to mark (one a page).
+ * `isSplit` puts the heading beside the content, so a tall one fits a fold.
  * Links inside that leave the site are UTM-tagged.
  */
-export function Section({ id, tone = 'plain', eyebrow, title, intro, highlight, size, children }: Props) {
+export function Section({ id, tone = 'plain', eyebrow, title, intro, highlight, size, isSplit, children }: Props) {
   return (
-    <section id={id} className={`${styles.section} ${styles[tone]}`}>
+    <section id={id} className={`${styles.section} ${styles[tone]} ${isSplit ? styles.split : ''}`}>
       <Container size={size}>
         <OutboundTags {...outbound}>
-          {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-          {title && <h2 className={styles.title}><MarkedText text={title} mark={highlight} /></h2>}
-          {intro && <p className={styles.intro}>{intro}</p>}
-          {children}
+          <div className={styles.body}>
+            <div>
+              {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+              {title && <h2 className={styles.title}><MarkedText text={title} mark={highlight} /></h2>}
+              {intro && <p className={styles.intro}>{intro}</p>}
+            </div>
+            <div>{children}</div>
+          </div>
         </OutboundTags>
       </Container>
     </section>

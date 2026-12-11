@@ -1,5 +1,7 @@
 .pair { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 28px; align-items: start; }
 .arrow { align-self: center; font-size: 40px; line-height: 1; color: var(--accent); }
+/* Beside a heading: narrow enough that a whole post fits a laptop's fold. */
+@media (min-width: 1001px) { .pair { grid-template-columns: 300px auto 300px; gap: 16px; } }
 @media (max-width: 800px) {
   .pair { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .arrow { justify-self: center; transform: rotate(90deg); }

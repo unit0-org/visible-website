@@ -19,4 +19,4 @@
 .counts b { margin-left: 6px; font-weight: 400; }
 .actions { display: flex; justify-content: space-around; padding: 12px 8px; font-weight: 600; color: var(--li-muted); }
 .actions span { display: flex; align-items: center; gap: 6px; }
-@media (max-width: 420px) { .actions { font-size: 12px; } .actions span { gap: 4px; } }
+@media (max-width: 420px), (min-width: 1001px) { .actions { padding: 10px 4px; font-size: 11.5px; } .actions span { gap: 3px; } }
