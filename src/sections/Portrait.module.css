@@ -1,0 +1,2 @@
+.portrait { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-card); }
+@media (max-width: 900px) { .portrait { aspect-ratio: 1; object-position: top; } }

@@ -22,7 +22,13 @@ export const heroes: Photo[] = [
   { name: 'Kevin', src: hero('kevin'), alt: 'Kevin explaining something with both hands' },
 ];
 
+const enoshFiles: Files = import.meta.glob('../assets/photos/enosh/*.jpg', { eager: true });
+export const enosh: Photo = {
+  src: enoshFiles['../assets/photos/enosh/portrait.jpg'].default, alt: 'Enosh at a café table, smiling and listening',
+};
+
 export const talks = {
+  dianeris: { src: talk('dianeris'), alt: 'Enosh interviewing Dianeris in a bright room full of plants' },
   jason: { src: talk('jason'), alt: 'Enosh and Jason laughing over coffee and an open notebook' },
   andrew: { src: talk('andrew'), alt: 'Enosh smiling across the table from Andrew, notebook open' },
 } satisfies Record<string, Photo>;

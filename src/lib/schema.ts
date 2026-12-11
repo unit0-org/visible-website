@@ -28,6 +28,10 @@ export const ownerSchema = () => ({
   sameAs: present([owner.linkedin]),
 });
 
+export const aboutSchema = (path: string) => ({
+  '@type': 'AboutPage', url: url(path), mainEntity: OWNER, isPartOf: { '@id': url('/#website') },
+});
+
 export const websiteSchema = () => ({
   '@type': 'WebSite',
   '@id': url('/#website'),

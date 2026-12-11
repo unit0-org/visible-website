@@ -10,6 +10,7 @@ export const llms = {
   ],
   pages: [
     { name: 'Home', path: '/', about: 'What Visible does, and for whom.' },
+    { name: 'About', path: '/about/', about: 'Who Enosh is, and why Visible exists.' },
     { name: 'The Story Room', path: '/story-room/', about: 'The free workshop and its sign-up.' },
     { name: 'Beyond Your Network', path: '/beyond-your-network/', about: 'The assessment, the packages, prices and the guarantee.' },
     { name: 'Stories', path: '/stories/', about: 'Stories of business owners, written by Enosh.' },

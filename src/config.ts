@@ -16,6 +16,7 @@ export const site = {
 export const owner = {
   name: 'Enosh Umakanthan',
   jobTitle: 'Founder and story writer, Visible',
+  // Only tells search engines who wrote the stories; every link goes to the page in `social`.
   linkedin: 'https://www.linkedin.com/in/enoshumakanthan/',
 };
 
@@ -30,12 +31,13 @@ export const crm = {
 };
 
 export const nav = [
+  { href: '/about/', label: 'About' },
   { href: '/stories/', label: 'Stories' },
   { href: '/beyond-your-network/', label: 'Work with me' },
 ];
 
 export const social = [
-  { href: owner.linkedin, label: 'Enosh on LinkedIn', icon: 'linkedin' },
+  { href: 'https://www.linkedin.com/company/letsgetvisibleca', label: 'Visible on LinkedIn', icon: 'linkedin' },
 ];
 
 // The one button in the top bar: the site's main call to action.
