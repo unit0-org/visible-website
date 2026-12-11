@@ -8,8 +8,16 @@
 .title:not(:has(+ .intro)) { margin-bottom: 40px; }
 .intro { font-size: 18px; line-height: 1.7; max-width: 680px; color: var(--muted); margin-bottom: 40px; }
 .dark .intro { color: color-mix(in srgb, var(--on-dark) 80%, transparent); }
+/* A laptop's fold is about 1280x720: each band fits in it. */
 @media (min-width: 1001px) {
+  .section { padding: clamp(40px, 6.5svh, 96px) 0; }
+  .title { font-size: 38px; }
+  .intro { margin-bottom: 28px; }
+  .title:not(:has(+ .intro)) { margin-bottom: 28px; }
+  .row .head { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); column-gap: 48px; align-items: end; }
+  .row .head > :first-child { grid-column: 1 / -1; }
+  .row .title, .row .intro { margin-bottom: 24px; }
+  .row .intro { font-size: 17px; line-height: 1.5; }
   .split { padding: 32px 0; }
   .split .body { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 48px; align-items: center; }
-  .split .title { font-size: 38px; }
 }

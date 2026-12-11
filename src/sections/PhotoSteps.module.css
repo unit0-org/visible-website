@@ -16,3 +16,4 @@
   .steps li:not(:last-child)::after { top: auto; bottom: -24px; left: 7px; right: auto; transform: rotate(135deg); }
 }
 @media (max-width: 600px) { .photo { aspect-ratio: 3 / 2; } }
+@media (min-width: 1001px) { .photo { aspect-ratio: auto; height: clamp(280px, calc(100svh - 400px), 457px); } .steps { margin-top: 28px; } }

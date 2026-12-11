@@ -9,4 +9,4 @@
 .wide { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 48px; }
 .oneFold { align-items: center; }
 @media (max-width: 900px) { .split, .wide { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
-@media (min-width: 901px) { .hero:has(.oneFold) { padding: 104px 0 64px; } }
+@media (min-width: 901px) { .hero:has(.oneFold) { padding: 104px 0 40px; } }

@@ -24,3 +24,8 @@
   0%, 1% { transform: translateX(-110%); }
   8%, 100% { transform: translateX(110%); }
 }
+/* Three rows that share what the fold leaves under the heading. */
+@media (min-width: 1001px) {
+  .wall { grid-auto-rows: clamp(120px, calc((100svh - 270px) / 3), 205px); }
+  .wall img { aspect-ratio: auto; object-position: 50% 30%; }
+}

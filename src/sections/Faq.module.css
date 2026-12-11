@@ -1,0 +1,1 @@
+@media (min-width: 1001px) { .list { width: clamp(520px, 52vw, 660px); } }
