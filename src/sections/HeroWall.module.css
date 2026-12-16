@@ -6,8 +6,10 @@
   background: linear-gradient(transparent, color-mix(in srgb, var(--surface-dark) 80%, transparent));
 }
 /* The reader's place on the wall, as wide as the two tiles left. */
-.you { grid-column: span 2; border-radius: var(--radius-card); border: 2px dashed var(--accent); background: var(--card); transition: box-shadow 200ms var(--ease-out); }
-.you:hover { box-shadow: var(--shadow-hover); }
+.you { grid-column: span 2; border-radius: var(--radius-card); border: 2px dashed var(--accent); background: var(--card); transition: box-shadow 200ms var(--ease-out), translate 300ms var(--ease-out); }
+.you:hover, .you:focus-within { box-shadow: var(--shadow-hover); translate: 0 -3px; }
+.you .action span { display: inline-block; transition: translate 300ms var(--ease-out); }
+.you a:hover .action span { translate: 4px 0; }
 .you a { display: flex; flex-direction: column; justify-content: center; gap: 6px; height: 100%; padding: 20px; text-decoration: none; }
 .you strong { font-family: var(--font-display); font-size: clamp(28px, 4vw, 44px); line-height: 1; color: var(--accent); }
 .you span { font-size: 15px; line-height: 1.4; }

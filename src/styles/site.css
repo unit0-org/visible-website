@@ -1,5 +1,7 @@
 /* Page rhythm and long-form text. Colours and faces come from tokens. */
 main { display: block; }
+/* A scroll-linked timeline, for the sections' motion (see Section). */
+:root { --view: view(); }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 h1, h2, h3 { text-wrap: balance; }
 h3 { font-family: var(--font-display); font-weight: var(--display-weight); }
@@ -18,6 +20,9 @@ body footer :is(a, span):not([slot]) { color: var(--muted); }
 body footer span:not([slot]) { font-size: 13px; }
 body footer a:not([slot]):hover { color: var(--text); }
 main form label > :first-child { font-size: 14px; }
+/* ui-web's buttons glow on hover; Visible's stay flat: they lift and deepen. */
+body [class*='_btn_']:is([class*='_primary_'], [class*='_accent2_'], [class*='_dark_']):hover { box-shadow: none; }
+body [class*='_btn_'][class*='_primary_']:hover { background: color-mix(in srgb, var(--accent) 88%, var(--text)); }
 /* On a phone the bar holds the logo, a short action and the menu. */
 @media (max-width: 480px) {
   body footer div:has(> a + a) { flex-wrap: wrap; justify-content: center; gap: 12px 20px; }
@@ -37,6 +42,7 @@ main section > div > :first-child { margin-top: 0; padding-top: 0; border-top: 0
 .prose ul, .prose ol { padding-left: 1.3em; }
 .prose blockquote { border-left: 3px solid var(--accent); padding-left: 20px; }
 
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
