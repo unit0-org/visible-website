@@ -6,13 +6,13 @@
   background: var(--mark, linear-gradient(transparent 52%, var(--pen) 52%, var(--pen) 94%, transparent 94%));
 }
 /* The pen draws across, holds, lifts off to the right, and again: a round
-   every 2.8 seconds. */
+   every 4.5 seconds. */
 @media (prefers-reduced-motion: no-preference) {
-  .mark { background-repeat: no-repeat; animation: draw 2.8s ease-in-out infinite; }
+  .mark { background-repeat: no-repeat; animation: draw 4.5s ease-in-out infinite; }
 }
 @keyframes draw {
   0% { background-size: 0% 100%; background-position: left; }
-  25%, 85% { background-size: 100% 100%; background-position: left; }
-  86% { background-position: right; }
+  15%, 90% { background-size: 100% 100%; background-position: left; }
+  91% { background-position: right; }
   100% { background-size: 0% 100%; background-position: right; }
 }
