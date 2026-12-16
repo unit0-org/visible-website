@@ -26,10 +26,13 @@
   .split { padding: 32px 0; }
   .split .body { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 48px; align-items: center; }
 }
-/* Each band's heading, then its content, rises a little as it comes in. */
+/* Each band's heading, then its content, rises a little as it comes in.
+   Photos stay still, but for the wall of selfies (`role="img"`).
+   The timeline goes through a variable, or the minifier folds view() into
+   the shorthand, which browsers reject. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .head, .body > :last-child { animation: rise linear both; animation-timeline: var(--view); animation-range: entry 0% entry 220px; }
+    .head, .body > :last-child:is(:not(:has(img)), :has([role='img'])) { animation: rise linear both; animation-timeline: var(--view); animation-range: entry 0% entry 220px; }
     .body > :last-child { animation-range: entry 60px entry 300px; }
   }
 }

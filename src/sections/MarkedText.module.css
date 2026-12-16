@@ -5,13 +5,14 @@
   line-height: 1.24; color: var(--on-mark, inherit); border-radius: 0.08em; padding: 0 0.1em; margin: 0 -0.1em; -webkit-box-decoration-break: clone; box-decoration-break: clone;
   background: var(--mark, linear-gradient(transparent 52%, var(--pen) 52%, var(--pen) 94%, transparent 94%));
 }
-/* The pen draws across as the words scroll into view; where a browser can't
-   tie it to scrolling, the mark is simply there. */
+/* The pen draws across, holds, lifts off to the right, and again: a round
+   every 2.8 seconds. */
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    /* Through a variable, or the minifier folds view() into the shorthand,
-       which browsers reject. */
-    .mark { background-repeat: no-repeat; animation: draw linear both; animation-timeline: var(--view); animation-range: cover 12% cover 38%; }
-  }
+  .mark { background-repeat: no-repeat; animation: draw 2.8s ease-in-out infinite; }
 }
-@keyframes draw { from { background-size: 0% 100%; } to { background-size: 100% 100%; } }
+@keyframes draw {
+  0% { background-size: 0% 100%; background-position: left; }
+  25%, 85% { background-size: 100% 100%; background-position: left; }
+  86% { background-position: right; }
+  100% { background-size: 0% 100%; background-position: right; }
+}

@@ -1,6 +1,6 @@
 /* Page rhythm and long-form text. Colours and faces come from tokens. */
 main { display: block; }
-/* A scroll-linked timeline, for the sections' motion (see MarkedText). */
+/* A scroll-linked timeline, for the sections' motion (see Section). */
 :root { --view: view(); }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 h1, h2, h3 { text-wrap: balance; }
