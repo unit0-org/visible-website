@@ -20,6 +20,9 @@ body footer :is(a, span):not([slot]) { color: var(--muted); }
 body footer span:not([slot]) { font-size: 13px; }
 body footer a:not([slot]):hover { color: var(--text); }
 main form label > :first-child { font-size: 14px; }
+/* ui-web's buttons glow on hover; Visible's stay flat: they lift and deepen. */
+body [class*='_btn_']:is([class*='_primary_'], [class*='_accent2_'], [class*='_dark_']):hover { box-shadow: none; }
+body [class*='_btn_'][class*='_primary_']:hover { background: color-mix(in srgb, var(--accent) 88%, var(--text)); }
 /* On a phone the bar holds the logo, a short action and the menu. */
 @media (max-width: 480px) {
   body footer div:has(> a + a) { flex-wrap: wrap; justify-content: center; gap: 12px 20px; }

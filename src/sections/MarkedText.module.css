@@ -6,13 +6,14 @@
   background: var(--mark, linear-gradient(transparent 52%, var(--pen) 52%, var(--pen) 94%, transparent 94%));
 }
 /* The pen draws across, holds, lifts off to the right, and again: a round
-   every 4.5 seconds. */
+   every 4.5 seconds. Off the highlight the words take the band's own ink
+   (`--mark-off`), or on a dark band they would vanish. */
 @media (prefers-reduced-motion: no-preference) {
   .mark { background-repeat: no-repeat; animation: draw 4.5s ease-in-out infinite; }
 }
 @keyframes draw {
-  0% { background-size: 0% 100%; background-position: left; }
-  15%, 90% { background-size: 100% 100%; background-position: left; }
+  0% { background-size: 0% 100%; background-position: left; color: var(--mark-off, var(--text)); }
+  15%, 90% { background-size: 100% 100%; background-position: left; color: var(--on-mark, var(--text)); }
   91% { background-position: right; }
-  100% { background-size: 0% 100%; background-position: right; }
+  100% { background-size: 0% 100%; background-position: right; color: var(--mark-off, var(--text)); }
 }
