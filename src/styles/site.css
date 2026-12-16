@@ -1,5 +1,7 @@
 /* Page rhythm and long-form text. Colours and faces come from tokens. */
 main { display: block; }
+/* A scroll-linked timeline, for the sections' motion (see MarkedText). */
+:root { --view: view(); }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 h1, h2, h3 { text-wrap: balance; }
 h3 { font-family: var(--font-display); font-weight: var(--display-weight); }
@@ -37,6 +39,7 @@ main section > div > :first-child { margin-top: 0; padding-top: 0; border-top: 0
 .prose ul, .prose ol { padding-left: 1.3em; }
 .prose blockquote { border-left: 3px solid var(--accent); padding-left: 20px; }
 
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }

@@ -1,3 +1,13 @@
 .circled { position: relative; display: inline-block; }
 .pen { position: absolute; inset: -7px -11px; width: calc(100% + 22px); height: calc(100% + 14px); overflow: visible; pointer-events: none; }
 .pen path { fill: none; stroke: var(--accent); stroke-width: 2.5px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+/* The pen goes round once as the post comes into view. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .pen path { stroke-dasharray: 600px; }
+    /* On the svg, which has a box to track; the path inherits the offset.
+       Nothing around it may be a scroller (PostCard clips, not hides). */
+    .pen { animation: circle linear both; animation-timeline: var(--view); animation-range: cover 20% cover 45%; }
+  }
+}
+@keyframes circle { from { stroke-dashoffset: 600px; } to { stroke-dashoffset: 0; } }

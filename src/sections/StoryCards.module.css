@@ -1,7 +1,8 @@
 .grid { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 20px; }
-.card { position: relative; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); overflow: hidden; transition: box-shadow 200ms var(--ease-out); }
-.card:hover, .card:focus-within { box-shadow: var(--shadow-hover); }
-.photo { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: top; }
+.card { position: relative; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); overflow: hidden; transition: box-shadow 200ms var(--ease-out), translate 300ms var(--ease-out); }
+.card:hover, .card:focus-within { box-shadow: var(--shadow-hover); translate: 0 -3px; }
+.card:hover .photo, .card:focus-within .photo { scale: 1.03; }
+.photo { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: top; transition: scale 600ms var(--ease-out); }
 .text { padding: 24px 28px 28px; }
 .who { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 10px; }
 .title { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 21px; line-height: 1.25; margin-bottom: 10px; }
