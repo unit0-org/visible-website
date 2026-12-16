@@ -2,12 +2,19 @@
 .shared h3 { margin-bottom: 6px; font-size: 16px; }
 .row { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); column-gap: 20px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px; }
-.card { padding: 18px 24px; background: var(--card); border: 1px solid var(--border); border-top: 3px solid var(--accent); border-radius: var(--radius-card); }
+.card { padding: 14px 24px 16px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); }
+/* The tier to look at first: framed in ember, on a wash of apricot. */
+.featured { background: color-mix(in srgb, var(--accent-2) 22%, var(--card)); border: 2px solid var(--accent); }
+/* Bars beside the length, filled up to the tier. */
+.level { display: inline-flex; gap: 3px; margin-right: 10px; vertical-align: 1px; }
+.level i { width: 14px; height: 6px; border-radius: 3px; background: var(--border); }
+.level .on { background: var(--accent); }
+.builds { margin-bottom: 6px; font-size: 14px; font-weight: 600; color: var(--muted); }
 .meta { margin-bottom: 4px; font-size: 14px; font-weight: 700; color: var(--accent); }
 .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin-bottom: 8px; }
 .head h3 { font-size: 19px; line-height: 1.2; }
 .price { font-family: var(--font-display); font-size: 28px; font-weight: var(--display-weight); line-height: 1; }
-.sub { margin-bottom: 12px; padding-bottom: 12px; font-size: 14.5px; line-height: 1.45; color: var(--muted); border-bottom: 1px solid var(--border); }
+.sub { margin-bottom: 10px; padding-bottom: 10px; font-size: 14.5px; line-height: 1.45; color: var(--muted); border-bottom: 1px solid var(--border); }
 .ticks { display: grid; gap: 6px; padding: 0; list-style: none; font-size: 14.5px; line-height: 1.45; }
 .ticks li { display: flex; gap: 10px; color: var(--muted); }
 .ticks li::before { content: '✓'; font-weight: 700; color: var(--accent); }

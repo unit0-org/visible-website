@@ -9,7 +9,7 @@ import { Packages } from '@/sections/Packages';
 import { Section } from '@/sections/Section';
 import { site } from '@/config';
 import { faq } from '@/data/faq';
-import { assessment, everyPackage, guarantee, packages, terms } from '@/data/offer';
+import { assessment, everyPackage, guarantee, packages, terms, tierBuilds } from '@/data/offer';
 import { breadcrumbSchema, serviceSchema } from '@/lib/schema';
 
 const path = '/beyond-your-network/';
@@ -24,7 +24,7 @@ const schema = [
   <Hero eyebrow="Beyond Your Network" title="A LinkedIn presence that" accent="sounds like you" lede="It shows who you are at a glance and reaches past the people who already know you. You give me one conversation. I write the rest." isOneFold>
     <FoldOffer offer={assessment} unit="CAD + GST"><LinkButton href={book} size="lg" block>Ask for an assessment</LinkButton></FoldOffer>
   </Hero>
-  <Section layout="row" eyebrow="Packages" title="After the assessment, pick how far your story goes" intro={terms}><Packages shared={everyPackage} packages={packages} /></Section>
+  <Section layout="row" eyebrow="Packages" title="After the assessment, pick how far your story goes" intro={terms}><Packages shared={everyPackage} packages={packages} tierBuilds={tierBuilds} /></Section>
   <Section tone="alt" eyebrow="Guarantee" title={guarantee.title}><CheckList items={guarantee.items} /></Section>
   <Section layout="split" eyebrow="Questions" title="Before you decide"><Faq items={faq.slice(0, 5)} /></Section>
 </Base>

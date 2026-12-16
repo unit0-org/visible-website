@@ -20,13 +20,17 @@ export const everyPackage = [
   { lead: 'Content guidelines', rest: 'for using your story after we finish.' },
 ];
 
+// Offer Doc, section 05: each tier includes everything in the one before;
+// its posts, photos and support replace those of the lower tier.
+export const tierBuilds = (lower: string) => `Everything in ${lower}, upgraded:`;
+
 export const packages = [
   {
     name: 'Authentic Story', price: 399, meta: '3 weeks', sub: 'Your story, written and introduced to the world.',
     includes: [{ lead: '5 posts', rest: 'written for you, with 5 of your own photos, edited.' }],
   },
   {
-    name: 'Topic Authority', price: 1499, meta: '3 months', sub: 'Your story, and a profile and posts that keep telling it.',
+    name: 'Topic Authority', price: 1499, isFeatured: true, meta: '3 months', sub: 'Your story, and a profile and posts that keep telling it.',
     includes: [{ lead: '24 posts', rest: 'written for you, and 1 collaboration post.' }, { lead: '15 photos', rest: 'from a professional shoot in Vancouver.' }, { lead: 'LinkedIn profile', rest: 'optimized, with email and WhatsApp support.' }],
   },
   {
