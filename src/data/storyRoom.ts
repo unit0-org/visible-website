@@ -10,8 +10,8 @@ export const storyRoom = {
   noDate: 'The first one is planned for January 2027. Sign up and I’ll send you the dates.',
   calls: [
     { name: 'Call 1: find your story', desc: 'Why most posts sound the same, and how to find the scene, the tension and the turn in your own story. You leave with your story homework.' },
-    { name: 'Two weeks: live with it', desc: 'A little homework, at your own pace.' },
-    { name: 'Call 2: tell it', desc: 'Owners share what they found and get my feedback. Sharing is optional. Your story is never published without your permission.' },
+    { name: '2 weeks to live with it', desc: 'A little homework, at your own pace.' },
+    { name: 'Call 2: tell it', desc: 'Owners share what they found and get live feedback. Sharing is optional. Your story is never published without your permission.' },
   ],
   fit: [
     { lead: 'You own or founded a business', rest: 'and you want more people to know who is behind it.' },

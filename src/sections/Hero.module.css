@@ -8,6 +8,8 @@
   display: inline; line-height: 1.24; padding: 0 0.1em; margin: 0 -0.1em; border-radius: 0.08em; -webkit-box-decoration-break: clone; box-decoration-break: clone;
   color: var(--headline-accent, var(--accent)); background: var(--headline-mark, none);
 }
+/* Typed out, the highlight is one box that grows with the letters. */
+.copy h1 .typing { display: inline-block; }
 .copy > p { margin-bottom: 28px; }
 .side > p { margin-bottom: 16px; line-height: 1.5; }
 .actions { display: flex; flex-wrap: wrap; gap: 14px; }

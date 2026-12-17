@@ -6,8 +6,8 @@ export const about = {
   hero: {
     eyebrow: 'About me',
     title: 'Hi, I’m Enosh.',
-    accent: 'I listen for a living.',
-    lede: 'I’ve spent most of my working life sitting across from business owners, asking where it all began. Then I write it down.',
+    accent: 'I am a storyteller.',
+    lede: 'I’ve spent most of my working life sitting across from founders and owners, asking where it all began. Now I help them craft their story and publish it.',
     actions: [{ href: '/beyond-your-network/', label: 'Work with me' }],
   },
   listening: {
@@ -15,8 +15,8 @@ export const about = {
     title: 'You never know there’s a story there',
     highlight: 'a story there',
     text: [
-      'Early on, I worked for a big telecom company in Sri Lanka. I looked after its top clients: business people, athletes, celebrities.',
-      'I had nothing to sell them. I sat down with each one for 15 minutes and asked if they needed anything. Almost all of them told me about the business they were building.',
+      'Early on, I worked for a big telecom company. I looked after its top clients: business people, athletes, celebrities.',
+      'I sat down with each one and asked if they needed anything. Almost all of them told me about the business they were building.',
       'You can drive past someone every day and never know. Then you sit down with them, and wow.',
     ],
     textHighlight: 'you sit down with them, and wow.',
@@ -25,24 +25,24 @@ export const about = {
     eyebrow: 'How I got here',
     title: 'Same work, three lives',
     items: [
-      { name: 'Sri Lanka', desc: 'For 10 years I ran my own media business. I interviewed entrepreneurs and told their stories in newspapers, on TV and on my own platforms. It grew into Singapore and Malaysia.' },
-      { name: 'Starting over', desc: 'Then the economy at home fell apart, and I moved to Vancouver. I became a career coach at University Canada West. I asked about 2,000 students the same thing: what’s your story?' },
-      { name: 'Visible', desc: 'Two years later I went back to what I love. Even my photographer is from those days: we worked together in Sri Lanka, and both ended up here.' },
+      { name: 'From comics to radio', desc: 'As a young kid, I drew comics and handed them out to my class. Later, I ran my own media business for 10 years. I interviewed entrepreneurs and told their stories on radio, in newspapers and magazines, and on my own platforms.' },
+      { name: '100+ founders in Singapore', desc: 'Then the economy at home in Sri Lanka fell apart, so I expanded my company into Singapore. I worked with over 100 startup founders to share the story of what they were building with their audiences.' },
+      { name: 'Making the human visible', desc: 'Now I run Visible, where I help founders tell their stories. In all my years of work, what drew me to a small business was never the lavish marketing campaign. It was the human behind the scenes, why they started and why they keep going.' },
     ],
   },
   why: {
     eyebrow: 'Why I do this',
-    title: 'Nobody told me why they started',
+    title: 'Every business owner has a story',
     text: [
-      'I thought founders here would have it all figured out. They didn’t. They were as lost and as short of time as the ones back home.',
-      'And they all told me about their product. Nobody told me why they started.',
-      'You can ask AI a million questions. It can’t tell you which memory is your story. So we sit down, and we go back to where it began.',
+      'After speaking with countless business owners, I’m sure of one thing. Every one of them has a story. Some know it but don’t know how to tell it. Others don’t know it exists, because they play down their own story around their peers.',
+      'Wherever you are in the world, everyone has a story. It takes someone to listen, acknowledge and validate it before they start telling it. That someone who needs clarity could be you, and a well-crafted story is all it takes to start sharing it.',
+      'Can AI write your story? It can help with the words, but only your own reflection can tell which memory matters. So we sit down, and we go back to where it all began.',
     ],
   },
   you: {
-    eyebrow: 'Your turn',
+    eyebrow: 'Now it’s your turn',
     title: 'I’ve told you mine. What’s yours?',
-    intro: 'I want to sit down with 100 founders in this city. I’d like you to be one of them.',
+    intro: 'I’m on a mission to sit down with 500 founders to tell their stories. I’d like you to be one of them.',
     action: { href: '/beyond-your-network/', label: 'Work with me' },
   },
 };

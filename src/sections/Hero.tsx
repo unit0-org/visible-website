@@ -5,6 +5,7 @@ import { Lede } from '@unit0-org/ui-web/atoms/Lede';
 import { PageTitle } from '@unit0-org/ui-web/atoms/PageTitle';
 import { Container } from '@unit0-org/ui-web/layout/Container';
 import { MarkedText } from './MarkedText';
+import { TypedAccent } from './TypedAccent';
 import styles from './Hero.module.css';
 
 interface Props {
@@ -17,6 +18,7 @@ interface Props {
   note?: string;
   hasWideSide?: boolean;
   isOneFold?: boolean;
+  isTyped?: boolean;
   children?: ComponentChildren;
 }
 
@@ -25,9 +27,10 @@ interface Props {
  * actions ([{ href, label }]). `children` sits beside it (a form, a photo);
  * `hasWideSide` gives it more than half, for a wall of photos; `isOneFold`
  * centres the two and starts right under the bar, so both show at once.
- * `accent` is the title's last words, `highlight` words inside it to mark.
+ * `accent` is the title's last words, `highlight` words inside it to mark;
+ * `isTyped` types the accent out and leaves a cursor after it.
  */
-export function Hero({ eyebrow, title, accent, highlight, lede, actions = [], note, hasWideSide, isOneFold, children }: Props) {
+export function Hero({ eyebrow, title, accent, highlight, lede, actions = [], note, hasWideSide, isOneFold, isTyped, children }: Props) {
   const split = [styles.split, hasWideSide && styles.wide, isOneFold && styles.oneFold].filter(Boolean).join(' ');
 
   return (
@@ -35,7 +38,9 @@ export function Hero({ eyebrow, title, accent, highlight, lede, actions = [], no
       <Container className={children ? split : undefined}>
         <div className={styles.copy}>
           {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-          <PageTitle><span className={styles.first}><MarkedText text={title} mark={highlight} /></span> {accent && <span className={styles.accent}>{accent}</span>}</PageTitle>
+          <PageTitle><span className={styles.first}><MarkedText text={title} mark={highlight} /></span> {accent && (isTyped
+            ? <TypedAccent text={accent} className={`${styles.accent} ${styles.typing}`} />
+            : <span className={styles.accent}>{accent}</span>)}</PageTitle>
           <Lede>{lede}</Lede>
           <div className={styles.actions}>
             {actions.map(({ href, label }, i) => (

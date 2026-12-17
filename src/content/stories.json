@@ -38,22 +38,26 @@
     ]
   },
   {
-    "id": "sample-andrew",
-    "title": "The headline of Andrew’s story goes here",
-    "summary": "Two lines from Andrew’s own story go here, in the words we choose together from the interview.",
-    "status": "sample",
-    "published": "2026-11-24",
+    "id": "andrew",
+    "title": "Soft skills were his bread and butter long before AI",
+    "summary": "What connects every chapter is a refusal to wait for permission and an old habit of asking the person in front of him whether they are happy, and meaning it.",
+    "status": "published",
+    "published": "2026-11-02",
     "person": {
-      "name": "Andrew",
-      "role": "Business owner"
+      "name": "Andrew Woods",
+      "role": "Founder, Ask Us Consulting",
+      "company": "Ask Us Consulting",
+      "linkedin": "https://www.linkedin.com/in/entrepreneur-andrew-woods/"
     },
     "photo": {
       "src": "../assets/photos/heroes/andrew.jpg",
       "alt": "Andrew laughing outside a café"
     },
     "extract": [
-      "The opening of Andrew’s story goes here: a short extract, 200 words at most.",
-      "It ends where the reader wants to know what happened next. A button then leads to the full story."
-    ]
+      "Andrew Woods wanted an Atari at 8 years old, and his parents told him he would have to earn it himself.",
+      "So he took a paper route in Ottawa, and since marbles were the currency of the schoolyard that year, he offered other kids marbles for their routes, bought several of them out and hired the same kids to deliver for him. He kept the invoicing and the collections, and now and then he knocked on a customer’s door to ask whether the paper was arriving on time and whether they were happy. He was not yet 10, and it was the first sign of a habit that would shape his career, which was to run the whole operation while still checking in on the relationship.",
+      "He lost his mother at an early age, and one night an old man in a bar told him he might be entitled to Irish citizenship through her, so he fed quarters into a payphone, called a village in Ireland and booked a 2-week trip to Dublin."
+    ],
+    "fullStory": "https://www.linkedin.com/pulse/soft-skills-were-his-bread-butter-long-before-ai-made-yfqqc/"
   }
 ]

@@ -1,0 +1,27 @@
+/* Every rule starts at .line, to outrank ui-web's `.title span { display: block }`. */
+
+/* The timing is on .line, so the cursor beside the highlight shares it. */
+.line { --start: 0.5s; --per-letter: 90ms; }
+/* The highlight grows with the letters, so it is one box, not one per letter.
+   One line: each letter is its own box, and a line may break between boxes. */
+.line .typed { white-space: nowrap; }
+.line .letter { display: inline-block; white-space: pre; color: inherit; }
+.line .letter::before { content: attr(data-letter); }
+.line .spoken { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Outside the highlight, in the accent: a thin bar the height of a capital. */
+.line .cursor {
+  display: inline-block; width: 0.06em; height: 0.82em; margin-left: 0.14em;
+  vertical-align: -0.04em; background: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Before its turn a letter takes no room, so the highlight and cursor move with the typing. */
+  .line .letter { animation: type 1ms linear calc(var(--start) + var(--i) * var(--per-letter)) backwards; }
+  /* Solid while typing, then three slow blinks, and gone. */
+  .line .cursor { animation: blink 1s step-end calc(var(--start) + var(--letters) * var(--per-letter) + 0.4s) 3 forwards; }
+}
+/* With motion off there is nothing to type, so no cursor. */
+@media (prefers-reduced-motion: reduce) { .line .cursor { display: none; } }
+@keyframes type { from { width: 0; visibility: hidden; } }
+@keyframes blink { 50%, 100% { opacity: 0; } }

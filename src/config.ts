@@ -6,7 +6,9 @@ export const site = {
   description: 'Enosh Umakanthan helps business owners build an authentic LinkedIn presence, so people beyond their network can find them.',
   url: 'https://letsgetvisible.ca',
   locale: 'en-CA',
-  email: 'enosh@letsgetvisible.ca',
+  email: 'stories@letsgetvisible.ca',
+  // Where "Book your assessment" goes: Enosh's Google Calendar booking page.
+  booking: 'https://calendar.app.google/MvLkBTYW1kjfZfDf7',
   // False keeps every page out of search engines. True only at launch.
   isLaunched: false,
   // Pages that work but are kept out of the sitemap.

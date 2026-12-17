@@ -33,6 +33,6 @@ export const talks = {
   andrew: { src: talk('andrew'), alt: 'Enosh smiling across the table from Andrew, notebook open' },
 } satisfies Record<string, Photo>;
 
-// The first one is drawn large.
-export const selfies = ['12', '01', '10', '09', '14', '11', '02', '06', '15', '04', '08', '13']
+// The first one is drawn large, and links to its post (met.photoLink in home.ts).
+export const selfies = ['06', '01', '10', '09', '14', '11', '02', '12', '15', '04', '08', '13']
   .map((name) => selfieFiles[`../assets/photos/selfies/${name}.jpg`].default);
