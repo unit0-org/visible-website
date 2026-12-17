@@ -19,10 +19,6 @@ export const storyRoom = {
     { lead: 'You want to grow on LinkedIn', rest: 'and you don’t know where to start.' },
     { lead: 'You’re ready to do a little homework.', rest: 'This isn’t a lecture, and there are no posting tricks.' },
   ],
-  form: {
-    submit: 'Save my spot',
-    busy: 'Saving your spot…',
-    done: 'You’re in. Check your email for the details of both calls.',
-    consent: 'By signing up, you agree to get emails from Visible about The Story Room and related offers. You can unsubscribe at any time.',
-  },
+  // The button to its sign-up page in the CRM's store.
+  action: 'Save my spot',
 };
