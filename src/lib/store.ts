@@ -2,9 +2,11 @@ import { crm, site } from '@/config';
 import { withProduct, type StoreProduct } from './storeProduct';
 
 // The CRM answers its store feed only to its organization's own sites, by
-// Origin. The build asks as the site; `STORE_ORIGIN=http://localhost`
-// lets a machine that isn't the site read it while working on it.
-const origin = process.env.STORE_ORIGIN ?? site.url;
+// Origin, and to 127.0.0.1 while a site is worked on. Until launch the site
+// is only run here, so it asks as 127.0.0.1; once launched, as its own
+// address, which then has to be one of the organization's sites in the
+// CRM. `STORE_ORIGIN` overrides either.
+const origin = process.env.STORE_ORIGIN ?? (site.isLaunched ? site.url : 'http://127.0.0.1');
 
 async function read(): Promise<StoreProduct[]> {
   if (!crm.address) throw new Error('store: set crm.address in src/config.ts.');
