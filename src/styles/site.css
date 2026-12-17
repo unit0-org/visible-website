@@ -31,6 +31,9 @@ body [class*='_btn_'][class*='_primary_']:hover { background: color-mix(in srgb,
   nav a[slot='end'] { padding-inline: 14px; }
 }
 
+/* The client asked for no dash before a section's small label (ui-web's Eyebrow). */
+[class*='_eyebrow_']::before { display: none; }
+
 /* A ui-web block that opens a Section brings no space of its own. */
 main section > div > :first-child { margin-top: 0; padding-top: 0; border-top: 0; }
 

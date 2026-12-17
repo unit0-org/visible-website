@@ -5,8 +5,8 @@ export const llms = {
     'Visible is a done-for-you LinkedIn presence service for business owners and founders, run by Enosh Umakanthan.',
     'Enosh interviews the owner, writes their personal story and the posts that come from it, and publishes them with the owner. Visible is not a LinkedIn coach and not a lead generation service.',
     'The Story Room is a free workshop: two Zoom calls, two weeks apart.',
-    'The Story Arc Assessment costs $99 CAD plus GST, credited toward any package and refundable within 7 days of the report.',
-    'Packages cost $399 (Authentic Story), $1,499 (Topic Authority) and $2,999 (Industry Influence), CAD plus GST, paid once.',
+    'The Story Arc Assessment costs $99 CAD including GST, credited toward any package and refundable within 7 days of the report.',
+    'Packages cost $399 (Authentic Story), $1,499 (Topic Authority) and $2,999 (Industry Influence), CAD including GST. Industry Influence can also be paid in 2 payments.',
   ],
   pages: [
     { name: 'Home', path: '/', about: 'What Visible does, and for whom.' },

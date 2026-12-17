@@ -26,6 +26,6 @@ const schema = [
     <p><strong><NextEvent fallback={storyRoom.noDate} /></strong></p>
     <SignUpForm client:load endpoint={endpoint} email={site.email} subject="The Story Room: save my spot" name="story-room" copy={form} sms={sms} />
   </Hero>
-  <Section eyebrow="What happens" title="Two calls, one story: yours"><Points items={storyRoom.calls} /></Section>
+  <Section eyebrow="What happens" title="Two calls to craft your own story"><Points items={storyRoom.calls} /></Section>
   <Section tone="alt" eyebrow="Who it’s for" title="It’s for you if"><CheckList items={storyRoom.fit} /></Section>
 </Base>

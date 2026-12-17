@@ -1,41 +1,44 @@
-// Prices and terms from the Offer Doc, section 05 and 06. CAD, plus GST.
+// Prices and terms from the Offer Doc, section 05 and 06. CAD, GST included
+// (Enosh, December 2026): the page never says "plus GST".
+export const priceUnit = 'CAD including GST';
 export const assessment = {
   name: 'Story Arc Assessment',
   price: 99,
   meta: 'Start here · 60 minutes',
-  sub: 'Find out what your story is first.',
+  sub: 'Find the story worth sharing.',
   includes: [
     { lead: 'A 60-minute conversation', rest: 'with me.' },
     { lead: 'A 2-page story arc report', rest: 'within 3 business days.' },
-    { lead: 'Credited in full', rest: 'toward any package.' },
-    { lead: 'Your $99 back', rest: 'if you ask within 7 days of the report.' },
+    { lead: 'Credited in full', rest: 'toward any package you choose.' },
+    { lead: 'Your $99 back', rest: 'if you do not wish to go further. Request it within 7 days of receiving the report.' },
   ],
   note: 'You send me 5 photos before we talk.',
 };
 
-// In every package, so the page says it once.
+// In every package: said in full once, in a box above the packages.
 export const everyPackage = [
-  { lead: 'Your personal story,', rest: '7 to 10 pages, from a 90 to 120 minute interview.' },
-  { lead: 'A feature article', rest: 'on the Visible LinkedIn page.' },
+  { lead: 'Your personal story,', rest: '7-10 pages, from a 90-120 minute interview.' },
+  { lead: 'A feature article', rest: 'on Visible’s website and official LinkedIn page.' },
   { lead: 'Content guidelines', rest: 'for using your story after we finish.' },
 ];
-
-// Offer Doc, section 05: each tier includes everything in the one before;
-// its posts, photos and support replace those of the lower tier.
-export const tierBuilds = (lower: string) => `Everything in ${lower}, upgraded:`;
+// Said again at the top of each package, so a card read alone shows it all.
+export const everyPackageNote = 'Includes your personal story, feature article and content guidelines, plus:';
 
 export const packages = [
   {
-    name: 'Authentic Story', price: 399, meta: '3 weeks', sub: 'Your story, written and introduced to the world.',
+    // Lists what every package holds too, so $399 is not read as the price of 5 posts.
+    name: 'Authentic Story', price: 399, meta: '3 weeks', sub: 'Your story, written and introduced to the world.', listsShared: true,
     includes: [{ lead: '5 posts', rest: 'written for you, with 5 of your own photos, edited.' }],
+    // Enosh, December 2026: the shoot is in the other packages' price, an add-on here.
+    addOn: { lead: 'Add a professional photoshoot in Vancouver:', rest: '5 photos, $350 including GST.' },
   },
   {
     name: 'Topic Authority', price: 1499, isFeatured: true, meta: '3 months', sub: 'Your story, and a profile and posts that keep telling it.',
-    includes: [{ lead: '24 posts', rest: 'written for you, and 1 collaboration post.' }, { lead: '15 photos', rest: 'from a professional shoot in Vancouver.' }, { lead: 'LinkedIn profile', rest: 'optimized, with email and WhatsApp support.' }],
+    includes: [{ lead: '24 posts', rest: 'written for you, and 1 collaboration post.' }, { lead: '15 photos', rest: 'from a professional shoot in Vancouver, included.' }, { lead: 'LinkedIn profile', rest: 'optimized, with email and WhatsApp support.' }],
   },
   {
     name: 'Industry Influence', price: 2999, terms: 'Paid once, or in 2 payments', meta: '6 months', sub: 'The full presence, on LinkedIn and Instagram.',
-    includes: [{ lead: '48 posts', rest: 'written for you, and 3 collaboration posts.' }, { lead: '30 photos', rest: 'from a professional shoot in Vancouver.' }, { lead: 'LinkedIn and Instagram profiles', rest: 'optimized, with email and WhatsApp support.' }, { lead: 'A playbook', rest: 'for keeping your story current.' }],
+    includes: [{ lead: '48 posts', rest: 'written for you, and 3 collaboration posts.' }, { lead: '30 photos', rest: 'from a professional shoot in Vancouver, included.' }, { lead: 'LinkedIn and Instagram profiles', rest: 'optimized, with email and WhatsApp support.' }, { lead: 'A playbook', rest: 'for keeping your story current.' }],
   },
 ];
 
@@ -47,4 +50,3 @@ export const guarantee = {
   ],
 };
 
-export const terms = 'Introductory prices in Canadian dollars, plus GST. Outside Vancouver, my photo guide and a 15-minute call with the photographer replace the shoot.';

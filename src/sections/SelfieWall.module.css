@@ -1,28 +1,37 @@
 /* Twelve photos, the first over four places, fill five columns or three. */
-.wall { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.wall { --lift: scale(1.02); --lift-shadow: 0 10px 30px color-mix(in srgb, var(--text) 18%, transparent); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
 .wall img { display: block; width: 100%; height: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-card); }
 .wall > :first-child { grid-area: span 2 / span 2; }
+/* A photo that opens a post fills its place, as the others do. */
+.link { display: block; border-radius: var(--radius-card); }
+.link .photo { display: block; height: 100%; }
 @media (max-width: 700px) { .wall { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } }
 
 .photo { position: relative; overflow: hidden; border-radius: var(--radius-card); }
 .photo::after {
   content: ''; position: absolute; inset: 0; transform: translateX(-110%);
-  background: linear-gradient(105deg, transparent 25%, color-mix(in srgb, var(--card) 80%, transparent) 50%, transparent 75%);
+  background: linear-gradient(105deg, transparent 25%, color-mix(in srgb, var(--card) 25%, transparent) 50%, transparent 75%);
 }
-/* Each photo waits its turn of 1.2 seconds; a full round, then again. */
+/* Under the pointer a photo steps forward as it does in its turn (client's request). */
+.wall .photo:hover { transform: var(--lift); box-shadow: var(--lift-shadow); z-index: 1; }
+/* Each photo's turn is 3.7 seconds: about 1.7 of shine and step forward,
+   then 2 still before the next (client's request). A full round, then again.
+   The keyframes below are percentages of a round of twelve: 44.4 seconds. */
 @media (prefers-reduced-motion: no-preference) {
-  .photo, .photo::after { animation: calc(var(--photos) * 1.2s) var(--ease-out) calc(var(--turn) * 1.2s) infinite backwards; }
+  .photo, .photo::after { animation: calc(var(--photos) * 3.7s) var(--ease-out) calc(var(--turn) * 3.7s) infinite backwards; }
   .photo { animation-name: step-forward; animation-timing-function: ease-in-out; }
   .photo::after { animation-name: shine; animation-timing-function: ease-in-out; }
-  .wall:hover .photo, .wall:hover .photo::after { animation-play-state: paused; }
+  /* Pointing stops the round, so only the photo under the pointer moves. */
+  .wall:hover .photo, .wall:hover .photo::after { animation: none; }
+  .photo { transition: transform 0.3s ease-out, box-shadow 0.3s ease-out; }
 }
 @keyframes step-forward {
-  0%, 12%, 100% { transform: none; box-shadow: 0 0 0 transparent; z-index: 0; }
-  5%, 7% { transform: scale(1.02); box-shadow: 0 10px 30px color-mix(in srgb, var(--text) 18%, transparent); z-index: 1; }
+  0%, 3.9%, 100% { transform: none; box-shadow: 0 0 0 transparent; z-index: 0; }
+  1.6%, 2.3% { transform: var(--lift); box-shadow: var(--lift-shadow); z-index: 1; }
 }
 @keyframes shine {
-  0%, 1% { transform: translateX(-110%); }
-  8%, 100% { transform: translateX(110%); }
+  0%, 0.3% { transform: translateX(-110%); }
+  2.6%, 100% { transform: translateX(110%); }
 }
 /* Three rows that share what the fold leaves under the heading. */
 @media (min-width: 1001px) {
