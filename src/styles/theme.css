@@ -35,10 +35,11 @@
   --dark-on-accent: var(--ink);
   --dark-muted: var(--mist);
 
-  /* The highlight: flat, behind one phrase. It also marks a page's title. */
-  --mark: var(--apricot);
+  /* The highlight: flat, behind one phrase. It also marks a page's title.
+     A gradient of one colour, so it can be drawn across as it shows. */
+  --mark: linear-gradient(var(--apricot), var(--apricot));
   --on-mark: var(--ink);
-  --headline-mark: var(--apricot);
+  --headline-mark: linear-gradient(var(--apricot), var(--apricot));
   --headline-accent: var(--ink);
 
   --font-sans: var(--face-sans);

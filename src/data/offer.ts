@@ -33,7 +33,7 @@ export const packages = [
     addOn: { lead: 'Add a professional photoshoot in Vancouver:', rest: '5 photos, $350 including GST.' },
   },
   {
-    name: 'Topic Authority', price: 1499, meta: '3 months', sub: 'Your story, and a profile and posts that keep telling it.',
+    name: 'Topic Authority', price: 1499, isFeatured: true, meta: '3 months', sub: 'Your story, and a profile and posts that keep telling it.',
     includes: [{ lead: '24 posts', rest: 'written for you, and 1 collaboration post.' }, { lead: '15 photos', rest: 'from a professional shoot in Vancouver, included.' }, { lead: 'LinkedIn profile', rest: 'optimized, with email and WhatsApp support.' }],
   },
   {

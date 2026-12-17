@@ -7,8 +7,13 @@
 .shared h3 { font-size: 16px; line-height: 1.45; }
 @media (max-width: 700px) { .shared { grid-template-columns: minmax(0, 1fr); } }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px; }
-/* The packages stand out on apricot, with ink words (client's request). */
-.card { padding: 24px 28px; background: var(--accent-2); color: var(--on-accent-2); border: 1px solid var(--accent-2); border-top: 3px solid var(--accent); border-radius: var(--radius-card); }
+.card { padding: 24px 28px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); }
+/* The tier to look at first: framed in ember, on a wash of apricot. */
+.featured { background: color-mix(in srgb, var(--accent-2) 22%, var(--card)); border: 2px solid var(--accent); }
+/* Bars beside the length, filled up to the tier. */
+.level { display: inline-flex; gap: 3px; margin-right: 10px; vertical-align: 1px; }
+.level i { width: 14px; height: 6px; border-radius: 3px; background: var(--border); }
+.level .on { background: var(--accent); }
 .meta { margin-bottom: 4px; font-size: 14px; font-weight: 700; color: var(--accent); }
 /* The price under the name in every card, so a long name never pushes it down in just one. */
 .head { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-bottom: 10px; }
@@ -16,8 +21,6 @@
 .unit { font-size: 13px; font-weight: 600; }
 .price { font-family: var(--font-display); font-size: 28px; font-weight: var(--display-weight); line-height: 1; }
 .sub { margin-bottom: 14px; padding-bottom: 14px; font-size: 14.5px; line-height: 1.45; color: var(--muted); border-bottom: 1px solid var(--border); }
-.card .sub { color: var(--on-accent-2); border-bottom-color: var(--border-strong); }
-.card .ticks li { color: var(--on-accent-2); }
 .note { margin-bottom: 12px; font-size: 14.5px; line-height: 1.45; font-weight: 600; }
 .ticks { display: grid; gap: 10px; padding: 0; list-style: none; font-size: 14.5px; line-height: 1.45; }
 .ticks li { display: flex; gap: 10px; color: var(--muted); }
