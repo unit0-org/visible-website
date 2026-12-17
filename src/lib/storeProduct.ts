@@ -9,7 +9,7 @@ export interface StoreProduct {
   byApplication?: boolean;
   price?: Price;
   // A by-application package's price, there to show and never to sell.
-  shownPrice?: Price;
+  displayPrice?: Price;
 }
 
 // "Beyond Your Network: Topic Authority" is shown as "Topic Authority": the
@@ -19,7 +19,7 @@ const shortName = (name: string) => name.replace(/^[^:]*:\s*/, '');
 // Its price in whole dollars, from the CRM. None is a broken listing, not
 // a free one, so the build stops rather than invent a number.
 function dollars(product: StoreProduct) {
-  const price = product.price ?? product.shownPrice;
+  const price = product.price ?? product.displayPrice;
 
   if (!price) throw new Error(`store: "${product.id}" has no price in the CRM to show.`);
   return price.amount / 100;

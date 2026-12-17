@@ -12,8 +12,8 @@ test('name, price and store page come from the CRM, the words from the site', ()
   });
 });
 
-test('a package by application shows its shown price and links to its Apply page', () => {
-  const product = { id: 'byn-topic-authority', name: 'Beyond Your Network: Topic Authority', byApplication: true, shownPrice: { amount: 149900, currency: 'CAD' } };
+test('a package by application shows its display price and links to its Apply page', () => {
+  const product = { id: 'byn-topic-authority', name: 'Beyond Your Network: Topic Authority', byApplication: true, displayPrice: { amount: 149900, currency: 'CAD' } };
   const offer = withProduct(crm, product, {});
   assert.equal(offer.name, 'Topic Authority');
   assert.equal(offer.price, 1499);
