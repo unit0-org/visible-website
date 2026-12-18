@@ -7,8 +7,6 @@ export const site = {
   url: 'https://letsgetvisible.ca',
   locale: 'en-CA',
   email: 'stories@letsgetvisible.ca',
-  // Where "Book your assessment" goes: Enosh's Google Calendar booking page.
-  booking: 'https://calendar.app.google/MvLkBTYW1kjfZfDf7',
   // False keeps every page out of search engines. True only at launch.
   isLaunched: false,
   // Pages that work but are kept out of the sitemap.
@@ -28,7 +26,8 @@ export const gtmId = '';
 // The client's organization in The Execution Lab CRM. Blank `address` or
 // `series` makes the form open an email instead, so no sign-up is lost.
 export const crm = {
-  address: '', // https://{short name}.theexecutionlab.ca
+  // Its store also gives each offer's name, price and page (src/lib/store.ts).
+  address: 'https://visible.theexecutionlab.ca',
   series: '', // the slug of the series the sign-up is for
 };
 
