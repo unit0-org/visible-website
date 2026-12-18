@@ -5,17 +5,24 @@ import { fromStore } from '@/lib/store';
 // the Offer Doc, section 05 and 06. CAD, GST included (Enosh, December
 // 2026): the page never says "plus GST".
 export const priceUnit = 'CAD including GST';
-export const assessment = await fromStore('story-arc-assessment', {
+const assessmentOffer = await fromStore('story-arc-assessment', {
   meta: 'Start here · 60 minutes',
   sub: 'Find the story worth sharing.',
   includes: [
     { lead: 'A 60-minute conversation', rest: 'with me.' },
     { lead: 'A 2-page story arc report', rest: 'within 3 business days you can use to build your own story.' },
     { lead: 'Credited in full', rest: 'toward any package you choose.' },
-    { lead: 'Your $99 back', rest: 'if you do not wish to go further. Request it within 7 days of receiving the report.' },
   ],
   note: 'You send me 5 photos before we talk.',
 });
+// The refund is what was paid: the CRM's price, on sale or not.
+export const assessment = {
+  ...assessmentOffer,
+  includes: [
+    ...assessmentOffer.includes,
+    { lead: `Your $${assessmentOffer.price} back`, rest: 'if you do not wish to go further. Request it within 7 days of receiving the report.' },
+  ],
+};
 
 // In every package: said in full once, in a box above the packages.
 export const everyPackage = [

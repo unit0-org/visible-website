@@ -7,7 +7,7 @@ export const llms = {
     'Visible is a done-for-you LinkedIn presence service for business owners and founders, run by Enosh Umakanthan.',
     'Enosh interviews the owner, writes their personal story and the posts that come from it, and publishes them with the owner. Visible is not a LinkedIn coach and not a lead generation service.',
     'The Story Room is a free workshop: two Zoom calls, two weeks apart.',
-    `The Story Arc Assessment costs $${assessment.price} CAD including GST, credited toward any package and refundable within 7 days of the report.`,
+    `The Story Arc Assessment costs $${assessment.price} CAD including GST${assessment.listPrice ? ` (usually $${assessment.listPrice})` : ''}, credited toward any package and refundable within 7 days of the report.`,
     `Packages cost ${packages.map(({ name, price }) => `$${price.toLocaleString('en-CA')} (${name})`).join(', ')}, CAD including GST. Industry Influence can also be paid in 2 payments.`,
   ],
   pages: [

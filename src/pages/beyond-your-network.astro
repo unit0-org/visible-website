@@ -12,7 +12,7 @@ import { assessment, everyPackage, everyPackageNote, guarantee, packages, packag
 import { breadcrumbSchema, serviceSchema } from '@/lib/schema';
 
 const path = '/beyond-your-network/';
-const description = 'Your story, written for you and published on LinkedIn. Start with a $99 Story Arc Assessment, credited toward any package.';
+const description = `Your story, written for you and published on LinkedIn. Start with a $${assessment.price} Story Arc Assessment, credited toward any package.`;
 const schema = [
   serviceSchema({ name: 'Beyond Your Network', description, path, offers: [assessment, ...packages] }),
   breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Beyond Your Network', path }]),

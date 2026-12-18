@@ -23,3 +23,16 @@ test('a package by application shows its display price and links to its Apply pa
 test('a product with no price stops the build rather than show none', () => {
   assert.throws(() => withProduct(crm, { id: 'x', name: 'X', byApplication: true }, {}), /no price/);
 });
+
+test('on sale, it keeps its usual price to strike through and when the sale ends', () => {
+  const product = { id: 'story-arc-assessment', name: 'Story Arc Assessment', price: { amount: 4900, currency: 'CAD' }, listPrice: { amount: 9900, currency: 'CAD' }, priceUntil: '2027-01-01T06:59:59.999Z' };
+  const offer = withProduct(crm, product, {});
+  assert.equal(offer.price, 49);
+  assert.equal(offer.listPrice, 99);
+  assert.equal(offer.priceUntil, '2027-01-01T06:59:59.999Z');
+});
+
+test('a usual price no higher than the price is not a sale', () => {
+  const product = { id: 'x', name: 'X', price: { amount: 9900, currency: 'CAD' }, listPrice: { amount: 9900, currency: 'CAD' } };
+  assert.equal('listPrice' in withProduct(crm, product, {}), false);
+});

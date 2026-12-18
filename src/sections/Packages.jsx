@@ -1,5 +1,6 @@
 import { LinkButton } from '@unit0-org/ui-web/atoms/LinkButton';
 import styles from './Packages.module.css';
+import { WasPrice } from './WasPrice';
 
 const inDollars = (price) => `$${price.toLocaleString('en-CA')}`;
 
@@ -28,7 +29,7 @@ function Package({ offer, shared, note, unit, level, of, action }) {
   return (
     <div className={`${styles.card} ${offer.isFeatured ? styles.featured : ''}`}>
       <p className={styles.meta}><Level level={level} of={of} />{offer.meta}</p>
-      <div className={styles.head}><h3>{offer.name}</h3><p><strong className={styles.price}>{inDollars(offer.price)}</strong> <span className={styles.unit}>{unit}</span></p></div>
+      <div className={styles.head}><h3>{offer.name}</h3><p><WasPrice offer={offer} className={styles.was} /><strong className={styles.price}>{inDollars(offer.price)}</strong> <span className={styles.unit}>{unit}</span></p></div>
       <p className={styles.sub}>{offer.sub} {offer.terms ?? 'Paid once'}.</p>
       {note && !offer.listsShared && <p className={styles.note}>{note}</p>}
       <Ticks items={items} />

@@ -60,13 +60,15 @@ export const faqSchema = (items: Faq[]) => ({
   })),
 });
 
-type Offer = { name: string; price: number; currency?: string };
+// `priceUntil`: when a sale price ends, from the CRM.
+type Offer = { name: string; price: number; currency?: string; priceUntil?: string };
 type Service = { name: string; description: string; path: string; offers: Offer[] };
 export const serviceSchema = ({ name, description, path, offers }: Service) => ({
   '@type': 'Service', name, description, url: url(path), provider: ORGANIZATION,
   offers: offers.map((offer) => ({
     '@type': 'Offer', name: offer.name, price: offer.price,
     priceCurrency: offer.currency ?? 'CAD', url: url(path),
+    ...(offer.priceUntil && { priceValidUntil: offer.priceUntil }),
   })),
 });
 
