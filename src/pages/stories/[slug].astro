@@ -21,23 +21,27 @@ export async function getStaticPaths() {
 
 interface Props { story: Story; others: Story[] }
 const { story, others } = Astro.props;
-const { title, summary, person, published, photo, extract, fullStory } = story.data;
+const { title, summary, person, published, photo, wide, extract, fullStory } = story.data;
 const sample = isSample(story);
 const day = published.toLocaleDateString('en-CA', { dateStyle: 'long', timeZone: 'UTC' });
 const crumbs = breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Stories', path: '/stories/' }, { name: person.name, path: storyPath(story) }]);
 const schema = sample ? [crumbs] : [storySchema(story), crumbs];
 const more = others.map(toCard);
+// The tab's title: the headline and the site's name, or the headline alone when both won't fit in 70 characters.
+const pageTitle = `${title} | ${site.name}`.length <= 70 ? `${title} | ${site.name}` : title;
 ---
-<Base title={`${title} | ${site.name}`} description={summary} type="article" image={`/og/stories/${story.id}.png`} schema={schema} isHidden={story.data.status !== 'published'}>
+<Base title={pageTitle} description={summary} type="article" image={`/og/stories/${story.id}.png`} schema={schema} isHidden={story.data.status !== 'published'}>
   <PageWrap>
     <BackLink href="/stories/">All stories</BackLink>
     <article>
       <PageTitle size="small">{title}</PageTitle>
       <p class="byline">{storiesPage.byline} · <time datetime={published.toISOString().slice(0, 10)}>{day}</time></p>
       {sample && <p class="sample">{storiesPage.sampleNote}</p>}
-      {photo && <Picture class="photo" src={photo.src} alt={photo.alt} formats={['avif', 'webp']} widths={[320, 480, 720]} sizes="(max-width: 480px) 92vw, 360px" loading="eager" />}
+      {wide
+        ? <Picture class="wide" src={wide.src} alt={wide.alt} formats={['avif', 'webp']} widths={[480, 720, 1080, 1440]} sizes="(max-width: 760px) 92vw, 720px" loading="eager" />
+        : photo && <Picture class="photo" src={photo.src} alt={photo.alt} formats={['avif', 'webp']} widths={[320, 480, 720]} sizes="(max-width: 480px) 92vw, 360px" loading="eager" />}
       <div class="prose">{extract.map((paragraph) => <p>{paragraph}</p>)}</div>
-      {fullStory && <p class="more"><LinkButton href={fullStory}>{storiesPage.fullStoryLabel}</LinkButton></p>}
+      {fullStory && <p class="more"><LinkButton href={fullStory} external>{storiesPage.fullStoryLabel}</LinkButton></p>}
       <AboutPerson person={person} />
     </article>
   </PageWrap>
@@ -47,9 +51,11 @@ const more = others.map(toCard);
   {more.length > 0 && <Section title="More stories"><StoryCards stories={more} /></Section>}
 </Base>
 <style>
+  article :global(h1) { color: var(--story-title); }
   .byline { color: var(--muted); font-size: 15px; line-height: 1.6; margin: 8px 0 40px; }
   .sample { border: 1px dashed var(--muted); border-radius: var(--radius-card); padding: 14px 18px; margin-bottom: 32px; font-size: 15px; color: var(--muted); }
   .photo { display: block; width: min(100%, 360px); height: auto; margin-bottom: 32px; border-radius: var(--radius-card); }
+  .wide { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; margin-bottom: 32px; border-radius: var(--radius-card); }
   .more { margin-top: 32px; }
   .cta { font-weight: 700; font-size: 18px; color: var(--accent); text-underline-offset: 4px; }
 </style>

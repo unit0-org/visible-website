@@ -15,6 +15,8 @@ interface Props {
   highlight?: string;
   size?: 'wide' | 'narrow';
   layout?: 'stacked' | 'row' | 'split';
+  isTight?: boolean;
+  isStill?: boolean;
   children?: ComponentChildren;
 }
 
@@ -24,17 +26,19 @@ interface Props {
  * On a wide screen every band fits one fold:
  * `layout` row puts the intro beside the title, split the heading beside the
  * content.
+ * `isTight` drops the space above, right under a page's first fold; `isStill`
+ * keeps the title's highlight from being drawn again and again.
  * Links inside that leave the site are UTM-tagged.
  */
-export function Section({ id, tone = 'plain', eyebrow, title, intro, highlight, size, layout = 'stacked', children }: Props) {
+export function Section({ id, tone = 'plain', eyebrow, title, intro, highlight, size, layout = 'stacked', isTight, isStill, children }: Props) {
   return (
-    <section id={id} className={`${styles.section} ${styles[tone]} ${styles[layout] ?? ''}`}>
+    <section id={id} className={`${styles.section} ${styles[tone]} ${styles[layout] ?? ''} ${isTight ? styles.tight : ''}`}>
       <Container size={size}>
         <OutboundTags {...outbound}>
           <div className={styles.body}>
             <div className={styles.head}>
               {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-              {title && <h2 className={styles.title}><MarkedText text={title} mark={highlight} /></h2>}
+              {title && <h2 className={styles.title}><MarkedText text={title} mark={highlight} isStill={isStill} /></h2>}
               {intro && <p className={styles.intro}>{intro}</p>}
             </div>
             <div>{children}</div>

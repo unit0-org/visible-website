@@ -1,0 +1,10 @@
+---
+// One photo across the band, under its content (the Story Room's webinar).
+import { Picture } from 'astro:assets';
+import type { Photo } from '@/data/photos';
+import styles from './WidePhoto.module.css';
+
+interface Props { photo: Photo }
+const { photo } = Astro.props;
+---
+<Picture class={styles.photo} src={photo.src} alt={photo.alt} formats={['avif', 'webp']} widths={[600, 900, 1200, 1600]} sizes="(max-width: 1100px) 92vw, 1040px" />

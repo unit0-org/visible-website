@@ -29,7 +29,7 @@
   .copy > :nth-child(3) { animation-delay: 120ms; }
   .copy > :nth-child(4) { animation-delay: 200ms; }
   .copy > :nth-child(5) { animation-delay: 280ms; }
-  .copy h1 :is(.accent, mark) { background-repeat: no-repeat; animation: draw 4.5s ease-in-out 350ms infinite backwards; }
+  .copy h1 :is(.accent, mark) { background-repeat: no-repeat; animation: draw 7.5s ease-in-out 350ms infinite backwards; }
   /* A typed accent is drawn by its letters, once (see TypedAccent). */
   .copy h1 .typing { animation: none; }
 }
@@ -37,7 +37,13 @@
 @keyframes settle { from { translate: 0 10px; } to { translate: none; } }
 @keyframes draw {
   0% { background-size: 0% 100%; background-position: left; }
-  15%, 90% { background-size: 100% 100%; background-position: left; }
-  91% { background-position: right; }
+  9%, 94% { background-size: 100% 100%; background-position: left; }
+  94.6% { background-position: right; }
   100% { background-size: 0% 100%; background-position: right; }
 }
+/* Enosh's own line breaks (\n) hold on a laptop or wider; smaller screens wrap freely. */
+@media (min-width: 1200px) { .copy > p { white-space: pre-line; } }
+/* A page whose content follows at once (Stories): little space below. */
+.hero.tight { padding-bottom: 24px; }
+/* A highlight that stays put, where the drawing distracts (Enosh's request). */
+.still .copy h1 :is(.accent, mark) { animation: none; }

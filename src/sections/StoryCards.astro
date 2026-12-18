@@ -15,7 +15,7 @@ const Title = `h${level}` as 'h2' | 'h3';
       {photo && <Picture class={styles.photo} src={photo.src} alt={photo.alt} formats={['avif', 'webp']} widths={[360, 540, 720]} sizes="(max-width: 760px) 92vw, 352px" />}
       <div class={styles.text}>
         <p class={styles.who}>{person} · {role}</p>
-        <Title class={styles.title}><a href={href}>{title}</a></Title>
+        <Title class={styles.title}><a href={href} target="_blank" rel="noopener">{title}</a></Title>
         <p class={styles.summary}>{summary}</p>
       </div>
     </li>
