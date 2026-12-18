@@ -19,10 +19,10 @@ const schema = [
 ];
 ---
 <Base title="Beyond Your Network: your LinkedIn story, done for you | Visible" description={description} schema={schema}>
-  <Hero eyebrow="Beyond Your Network" title="A LinkedIn presence that" accent="sounds like you" lede="We start with one conversation. I turn it into a story and posts that introduce you to people who haven’t met you yet." isOneFold>
+  <Hero eyebrow="Beyond Your Network" title="A LinkedIn presence that" accent="sounds like you" lede={'We start with one conversation. I turn it into a story and posts\nthat introduce you to people who haven’t met you yet.'} isOneFold>
     <FoldOffer offer={assessment} unit={priceUnit}><LinkButton href={assessment.href} size="lg" block>Book your assessment</LinkButton></FoldOffer>
   </Hero>
-  <Section layout="row" eyebrow="Packages" title="After the assessment, pick how far your story goes"><Packages shared={everyPackage} note={everyPackageNote} unit={priceUnit} packages={packages} action={packagesAction} /></Section>
+  <Section layout="row" eyebrow="Packages" title={'After the assessment,\npick how far your story goes'}><Packages shared={everyPackage} note={everyPackageNote} unit={priceUnit} packages={packages} action={packagesAction} /></Section>
   <Section tone="alt" eyebrow="Guarantee" title={guarantee.title}><CheckList items={guarantee.items} /></Section>
   <Section layout="split" eyebrow="Questions" title="Before you decide"><Faq items={faq} /></Section>
 </Base>

@@ -32,6 +32,7 @@ export const crm = {
 };
 
 export const nav = [
+  { href: '/', label: 'Home' },
   { href: '/about/', label: 'About' },
   { href: '/stories/', label: 'Stories' },
   { href: '/beyond-your-network/', label: 'Work with me' },

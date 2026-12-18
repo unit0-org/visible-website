@@ -29,8 +29,8 @@ const cards = (await listStories()).slice(0, 3).map(toCard);
     <PhotoSteps photo={talks.jason} steps={steps.items} />
   </Section>
   {cards.length > 0 && <Section layout="row" eyebrow="Stories" title={storiesPage.title} highlight={storiesPage.highlight}><StoryCards stories={cards} /></Section>}
-  <Section tone="dark" eyebrow={room.eyebrow} title={room.title} highlight={room.highlight}>
-    <PhotoSplit photo={talks.andrew}>
+  <Section tone="dark" eyebrow={room.eyebrow} title={room.title} highlight={room.highlight} isStill>
+    <PhotoSplit photo={talks.workshop}>
       <p>{room.intro}</p>
       <LinkButton href={room.action.href} size="lg">{room.action.label}</LinkButton>
     </PhotoSplit>

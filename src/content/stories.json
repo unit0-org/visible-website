@@ -19,25 +19,6 @@
     ]
   },
   {
-    "id": "sample-dianeris",
-    "title": "The headline of Dianeris’s story goes here",
-    "summary": "Two lines from Dianeris’s own story go here, in the words we choose together from the interview.",
-    "status": "sample",
-    "published": "2026-12-01",
-    "person": {
-      "name": "Dianeris",
-      "role": "Business owner"
-    },
-    "photo": {
-      "src": "../assets/photos/heroes/dianeris.jpg",
-      "alt": "Dianeris in a white suit on a sofa, with plants behind"
-    },
-    "extract": [
-      "The opening of Dianeris’s story goes here: a short extract, 200 words at most.",
-      "It ends where the reader wants to know what happened next. A button then leads to the full story."
-    ]
-  },
-  {
     "id": "andrew",
     "title": "Soft skills were his bread and butter long before AI",
     "summary": "What connects every chapter is a refusal to wait for permission and an old habit of asking the person in front of him whether they are happy, and meaning it.",
@@ -51,13 +32,72 @@
     },
     "photo": {
       "src": "../assets/photos/heroes/andrew.jpg",
-      "alt": "Andrew laughing outside a café"
+      "alt": "Andrew laughing, leaning against a brick wall"
     },
     "extract": [
       "Andrew Woods wanted an Atari at 8 years old, and his parents told him he would have to earn it himself.",
       "So he took a paper route in Ottawa, and since marbles were the currency of the schoolyard that year, he offered other kids marbles for their routes, bought several of them out and hired the same kids to deliver for him. He kept the invoicing and the collections, and now and then he knocked on a customer’s door to ask whether the paper was arriving on time and whether they were happy. He was not yet 10, and it was the first sign of a habit that would shape his career, which was to run the whole operation while still checking in on the relationship.",
       "He lost his mother at an early age, and one night an old man in a bar told him he might be entitled to Irish citizenship through her, so he fed quarters into a payphone, called a village in Ireland and booked a 2-week trip to Dublin."
     ],
-    "fullStory": "https://www.linkedin.com/pulse/soft-skills-were-his-bread-butter-long-before-ai-made-yfqqc/"
+    "fullStory": "https://www.linkedin.com/pulse/soft-skills-were-his-bread-butter-long-before-ai-made-yfqqc/",
+    "wide": {
+      "src": "../assets/photos/heroes/wide/andrew.jpg",
+      "alt": "Andrew laughing at a café table on a sunny street, hands clasped"
+    },
+    "position": 1
+  },
+  {
+    "id": "dianeris",
+    "title": "The letter to Santa that brought her to Canada",
+    "summary": "It is a fitting description of a woman who went looking for a way to save her mother and found her way back to herself.",
+    "status": "published",
+    "published": "2026-11-10",
+    "person": {
+      "name": "Dianeris Posada",
+      "role": "Founder, Vital Healing Coaching",
+      "company": "Vital Healing Coaching",
+      "linkedin": "https://www.linkedin.com/in/dianeris-posada/"
+    },
+    "photo": {
+      "src": "../assets/photos/heroes/dianeris.jpg",
+      "alt": "Dianeris smiling, arms crossed, in a houndstooth top"
+    },
+    "wide": {
+      "src": "../assets/photos/heroes/wide/dianeris.jpg",
+      "alt": "Dianeris smiling, arms crossed, in a warm-lit room with plants and a piano"
+    },
+    "extract": [
+      "One Christmas, Dianeris Posada asked her young son to write his letter to Santa. She expected a list of toys. He wrote two things: a Game Boy, and a wish to live in Canada.",
+      "That wish set her path in motion. She was 40 when she arrived in Canada with her 9 year old son and 2,000 dollars, with no professional network and credentials that did not translate into anything.",
+      "In Canada she worked 4 jobs at once and studied supply chain management on Tuesday and Thursday evenings and all weekend. She built a career in logistics and planning, and she says she quietly lost her sense of herself along the way and kept the struggle private."
+    ],
+    "fullStory": "https://www.linkedin.com/pulse/letter-santa-brought-her-canada-letsgetvisibleca-g0mec/",
+    "position": 3
+  },
+  {
+    "id": "alicja",
+    "title": "Why AI still needs a technical writer who understands the subject",
+    "summary": "That is the difference between a document that is fine and one that is right, and it is where the trust a reader places in a page is earned.",
+    "status": "published",
+    "published": "2026-11-07",
+    "person": {
+      "name": "Alicja Kielbik",
+      "role": "Technical writer",
+      "linkedin": "https://www.linkedin.com/in/alicjakielbik/"
+    },
+    "photo": {
+      "src": "../assets/photos/heroes/alicja.jpg",
+      "alt": "Alicja smiling at a café table, hands clasped"
+    },
+    "wide": {
+      "src": "../assets/photos/heroes/wide/alicja.jpg",
+      "alt": "Alicja smiling at a café table, hands clasped, in front of a bar"
+    },
+    "extract": [
+      "Alicja Kielbik was on the rooftop patio of her family’s building in 1996 when she pointed a pair of ordinary binoculars at the sky and found Jupiter. Its moons showed up as tiny points of light beside it, and for a moment the planet from her picture books felt like a real place that was looking back at her. She has been looking closer ever since, with the belief that even the most abstract idea becomes clear when you pay attention.",
+      "Years later, as a technical writer at an engineering firm, Alicja was cleaning up the formatting of a 250-page manual when she noticed a voltage in a specifications table listed as 450 instead of 4.5. Most readers would have passed over it. She had worked with instrumentation, so the figure looked wrong on sight, and she pulled the original data sheet to confirm."
+    ],
+    "fullStory": "https://www.linkedin.com/pulse/why-ai-still-needs-technical-writer-who-understands-subject-deiqc/",
+    "position": 2
   }
 ]

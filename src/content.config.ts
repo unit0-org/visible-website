@@ -14,6 +14,8 @@ const stories = defineCollection({
     // real person, with nothing about their life made up. Never after launch.
     status: z.enum(['sample', 'review', 'published']),
     published: z.coerce.date(),
+    // Where it stands on the pages, first to last (Enosh's order); without one, newest first.
+    position: z.number().int().positive().optional(),
     updated: z.coerce.date().optional(),
     topics: z.array(z.string()).default([]),
     person: z.object({
@@ -25,6 +27,8 @@ const stories = defineCollection({
     }),
     // Their photo, as a path from this file: only their own, with their yes.
     photo: z.object({ src: image(), alt: z.string() }).optional(),
+    // The same person in a landscape frame, across the top of their story's page.
+    wide: z.object({ src: image(), alt: z.string() }).optional(),
     extract: z.array(z.string()).min(1)
       .refine((parts) => parts.join(' ').split(/\s+/).length <= 200, 'An extract is 200 words at most'),
     fullStory: z.url().optional(),

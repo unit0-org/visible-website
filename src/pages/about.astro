@@ -18,7 +18,7 @@ const schema = [aboutSchema(path), breadcrumbSchema([{ name: 'Home', path: '/' }
 <Base title={metaTitle} description={description} schema={schema}>
   <Hero {...hero} isOneFold><Portrait photo={enosh} /></Hero>
   <Section tone="alt" eyebrow={listening.eyebrow} title={listening.title} highlight={listening.highlight}>
-    <PhotoSplit photo={talks.dianeris}>{listening.text.map((line) => <p><MarkedText text={line} mark={listening.textHighlight} /></p>)}</PhotoSplit>
+    <PhotoSplit photo={talks.listening}>{listening.text.map((line) => <p><MarkedText text={line} mark={listening.textHighlight} /></p>)}</PhotoSplit>
   </Section>
   <Section eyebrow={journey.eyebrow} title={journey.title}><Points items={journey.items} /></Section>
   <Section tone="alt" eyebrow={why.eyebrow} title={why.title}>

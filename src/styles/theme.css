@@ -37,6 +37,9 @@
 
   /* The highlight: flat, behind one phrase. It also marks a page's title.
      A gradient of one colour, so it can be drawn across as it shows. */
+  /* A story's headline, on its own page: the colour of the Join free button (Enosh's request). */
+  --story-title: var(--accent);
+
   --mark: linear-gradient(var(--apricot), var(--apricot));
   --on-mark: var(--ink);
   --headline-mark: linear-gradient(var(--apricot), var(--apricot));
