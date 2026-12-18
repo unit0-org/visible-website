@@ -6,6 +6,8 @@ import { SignUpForm } from '@/components/crm/SignUpForm';
 import { Hero } from '@/sections/Hero';
 import { Points } from '@/sections/Points';
 import { Section } from '@/sections/Section';
+import WidePhoto from '@/sections/WidePhoto.astro';
+import { webinar } from '@/data/photos';
 import { crm, site } from '@/config';
 import { storyRoom } from '@/data/storyRoom';
 import { breadcrumbSchema, eventSchema } from '@/lib/schema';
@@ -22,10 +24,10 @@ const schema = [
 ];
 ---
 <Base title={storyRoom.metaTitle} description={description} schema={schema} logoOnly>
-  <Hero eyebrow={eyebrow} title={title} accent={accent} lede={lede} isOneFold>
+  <Hero eyebrow={eyebrow} title={title} accent={accent} lede={lede} isOneFold isStill>
     <p><strong><NextEvent fallback={storyRoom.noDate} /></strong></p>
     <SignUpForm client:load endpoint={endpoint} email={site.email} subject="The Story Room: save my spot" name="story-room" copy={form} sms={sms} />
   </Hero>
-  <Section eyebrow="What happens" title="Two calls to craft your own story"><Points items={storyRoom.calls} /></Section>
+  <Section eyebrow="What happens" title="Two calls to craft your own story"><Points items={storyRoom.calls} /><WidePhoto photo={webinar} /></Section>
   <Section tone="alt" eyebrow="Who it’s for" title="It’s for you if"><CheckList items={storyRoom.fit} /></Section>
 </Base>

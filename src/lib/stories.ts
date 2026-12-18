@@ -8,6 +8,8 @@ export type Story = CollectionEntry<'stories'>;
 const showsReview = process.env.STORIES === 'review';
 const isReal = ({ data }: Story) => data.status === 'published' || (showsReview && data.status === 'review');
 const newestFirst = (a: Story, b: Story) => +b.data.published - +a.data.published;
+// On the pages: Enosh's own order first, then the newest.
+const inOrder = (a: Story, b: Story) => (a.data.position ?? Infinity) - (b.data.position ?? Infinity) || newestFirst(a, b);
 
 export const isSample = (story: Story) => story.data.status === 'sample';
 
@@ -17,7 +19,7 @@ export const listRealStories = async () => (await getCollection('stories', isRea
 // What the pages draw. Samples hold the place until the first real story, and
 // never appear on a launched site.
 export const listStories = async () => {
-  const real = await listRealStories();
+  const real = (await listRealStories()).sort(inOrder);
   if (real.length || site.isLaunched) return real;
 
   return (await getCollection('stories', isSample)).sort(newestFirst);

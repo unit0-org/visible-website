@@ -23,7 +23,7 @@ export const posts: { before: Post; after: Post } = {
     text: 'The day my mother was diagnosed with cancer was the day I began questioning everything I thought I knew about health.\n\nIn 2020, my life took a turn I never expected.',
     href: `${POSTS}specializednutrition-healthcoach-iin-activity-7302500544844025856-aGit`,
     photo: { src: before, alt: 'Dianeris in a black top, leaning on a marble wall' }, face: beforeFace,
-    kinds: ['like', 'love'], reactions: 16, comments: 1,
+    kinds: ['like', 'love'], reactions: 12, comments: 1,
   },
   after: {
     label: 'After', author, date: 'October 2026',

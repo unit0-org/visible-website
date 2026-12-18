@@ -16,7 +16,7 @@ const personOf = ({ person }: Story['data']) => ({
 
 const iso = (date: Date) => date.toISOString().slice(0, 10);
 
-// A story as an Article: written by the owner, about the person.
+// A story as an Article: published by Visible, about the person.
 export const storySchema = (story: Story) => ({
   '@type': 'Article',
   '@id': url(`${storyPath(story)}#article`),
@@ -29,7 +29,7 @@ export const storySchema = (story: Story) => ({
   keywords: story.data.topics.join(', '),
   ...(story.data.fullStory && { isBasedOn: story.data.fullStory }),
   mainEntityOfPage: url(storyPath(story)),
-  author: refs.owner,
+  author: refs.organization,
   publisher: refs.organization,
   about: personOf(story.data),
 });

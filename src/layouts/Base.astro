@@ -7,7 +7,7 @@ import { Footer } from '@unit0-org/ui-web/organisms/Footer';
 import Gtm from '@/components/Gtm.astro';
 import Nav from '@/components/Nav.astro';
 import Seo from '@/components/Seo.astro';
-import { footerLinks, site, social } from '@/config';
+import { footerLinks, site } from '@/config';
 import { logo } from '@/data/logo';
 import { organizationSchema, ownerSchema, websiteSchema } from '@/lib/schema';
 
@@ -41,7 +41,7 @@ const copyright = `© ${new Date().getFullYear()} ${site.name}`;
     <a class="skip" href="#main">Skip to content</a>
     <Nav logoOnly={logoOnly} />
     <main id="main"><slot /></main>
-    <Footer logo={logo} copyright={copyright} links={footerLinks} social={social} spaced={false} />
+    <Footer logo={logo} copyright={copyright} links={footerLinks} spaced={false} />
     <script>
       import { currentVisit } from '@/lib/visit';
       currentVisit();

@@ -3,9 +3,9 @@ export const hero = {
   eyebrow: 'Done-for-you LinkedIn presence for busy owners',
   title: 'Your business has a hero.',
   accent: 'It’s you.',
-  lede: 'I interview you, craft your story and publish it on Visible and LinkedIn, so people beyond your network can find you.',
+  lede: 'I interview you, craft your story and publish it on\nVisible Stories and LinkedIn pages, so people\nbeyond your network can find you.',
   actions: [
-    { href: '/story-room/', label: 'Join The Story Room, FREE' },
+    { href: '/story-room/', label: 'Join The Story Room, free' },
     { href: '/beyond-your-network/', label: 'See how I can help' },
   ],
 };
@@ -33,7 +33,7 @@ export const outcome = {
 export const steps = {
   eyebrow: 'How it works',
   title: 'You just talk. I turn it into a story.',
-  intro: 'After we talk, it only takes you a few minutes a week to grow your presence.',
+  intro: 'After we talk, it only takes you a few minutes\na week to grow your presence.',
   items: [
     { lead: 'We find your story', rest: '60 minutes together, then a 2-page report.' },
     { lead: 'I interview you', rest: '90-120 minutes on how you got here, then your photos.' },
