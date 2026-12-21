@@ -36,7 +36,7 @@ const more = others.map(toCard);
 // The tab's title: the headline and the site's name, or the headline alone when both won't fit in 70 characters.
 const pageTitle = `${title} | ${site.name}`.length <= 70 ? `${title} | ${site.name}` : title;
 ---
-<Base title={pageTitle} description={summary} type="article" image={`/og/stories/${story.id}.jpg`} imageAlt={photo?.alt ?? `${title}: ${person.name}’s story`} article={article} schema={schema} isHidden={story.data.status !== 'published'}>
+<Base title={pageTitle} description={summary} type="article" image={`/og/stories/${story.id}.jpg`} imageAlt={(wide ?? photo)?.alt ?? `${title}: ${person.name}’s story`} article={article} schema={schema} isHidden={story.data.status !== 'published'}>
   <PageWrap>
     <BackLink href="/stories/">All stories</BackLink>
     <article>
