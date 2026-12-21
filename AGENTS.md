@@ -34,7 +34,9 @@ form load a script.
   and structured data that matches what the page shows.
 - **Privacy:** a new form field, tag or outside service changes
   `src/pages/privacy.astro` in the same PR, tags added inside Tag Manager too.
-- **Ship by pull request.** A merge to `main` publishes.
+- **Ship by pull request, every change, without asking.** Once checks pass,
+  branch from the latest `origin/main`, commit, push and open the PR. Never
+  merge it: a merge to `main` publishes.
 
 Commands: `pnpm dev`, `pnpm check`, `pnpm build` (also checks every page),
 `pnpm preview`, `pnpm deploy:preview`. `STORIES=review pnpm build` also draws
