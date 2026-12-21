@@ -11,7 +11,7 @@
     "dev": "astro dev",
     "check": "astro check && node scripts/check-source.mjs && node --test \"{src,scripts}/**/*.test.mjs\"",
     "build": "astro build && node scripts/check-site.mjs",
-    "preview": "wrangler dev",
+    "preview": "wrangler dev --port 8788 --local-upstream localhost:8788",
     "deploy": "pnpm build && wrangler deploy",
     "deploy:preview": "pnpm build && wrangler versions upload",
     "brand": "node scripts/brand.mjs",
