@@ -8,7 +8,9 @@ export const storiesPage = {
   sampleNote: 'This page holds the place of a story. The text is a sample, not their words.',
   sampleListNote: 'The people are real. The text is a sample, until their stories are ready.',
   fullStoryLabel: 'Read the full story',
-  byline: 'Published by Visible',
+  feedLinkLabel: 'Read it on Visible',
+  // Before the writer's name, which links to the About page.
+  byline: 'Written by',
   callToAction: {
     title: 'You have a story too',
     intro: 'Find it in The Story Room, a free workshop for business owners: two Zoom calls, two weeks apart.',
