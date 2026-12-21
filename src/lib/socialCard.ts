@@ -8,9 +8,12 @@ import { card } from '@/data/socialCard';
 const face = (weight: number) => readFileSync(join(process.cwd(), card.fontFile.replace('{weight}', String(weight))));
 const box = (style: object, children: unknown) => ({ type: 'div', props: { style: { display: 'flex', ...style }, children } });
 
-// A story's preview: the whole photo on its card, uncropped and full height,
-// over a blurred, darkened copy of itself that fills the 1200×630 frame.
+// A story's preview: the photo at the top of the story. A landscape one fills
+// the 1200×630 frame; a portrait one shows whole and uncropped, full height,
+// over a blurred, darkened copy of itself.
 export async function drawPhoto(path: string) {
+  const { width = 0, height = 0 } = await sharp(path).metadata();
+  if (width > height) return new Uint8Array(await sharp(path).resize(1200, 630, { fit: 'cover', position: 'north' }).jpeg({ quality: 85, mozjpeg: true }).toBuffer());
   const backdrop = await sharp(path).resize(1200, 630, { fit: 'cover' }).blur(40).modulate({ brightness: 0.8 }).toBuffer();
   const photo = await sharp(path).resize({ height: 630 }).toBuffer();
   return new Uint8Array(await sharp(backdrop).composite([{ input: photo, gravity: 'center' }]).jpeg({ quality: 85, mozjpeg: true }).toBuffer());
