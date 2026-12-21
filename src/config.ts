@@ -8,7 +8,7 @@ export const site = {
   locale: 'en-CA',
   email: 'stories@letsgetvisible.ca',
   // False keeps every page out of search engines. True only at launch.
-  isLaunched: false,
+  isLaunched: true,
   // Pages that work but are kept out of the sitemap.
   unlisted: ['/404/'],
 };

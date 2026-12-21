@@ -8,7 +8,7 @@
   // Only redirects http to https and www to the bare domain.
   "main": "./worker/index.js",
   // The address to review the site at. Set to false at launch, with the routes below.
-  "workers_dev": true,
+  "workers_dev": false,
   "preview_urls": true,
   "assets": {
     "directory": "./dist",
@@ -17,10 +17,10 @@
     "not_found_handling": "404-page",
     // Needed so www requests reach the redirect.
     "run_worker_first": true
-  }
-  // At launch, once the domain's DNS is in this Cloudflare account and the client agrees:
-  // "routes": [
-  //   { "pattern": "letsgetvisible.ca", "custom_domain": true },
-  //   { "pattern": "www.letsgetvisible.ca", "custom_domain": true }
-  // ]
+  },
+  // Launched 2026-12-21: the site answers on the client's domain.
+  "routes": [
+    { "pattern": "letsgetvisible.ca", "custom_domain": true },
+    { "pattern": "www.letsgetvisible.ca", "custom_domain": true }
+  ]
 }
