@@ -7,13 +7,12 @@ import { FoldOffer } from '@/sections/FoldOffer';
 import { Hero } from '@/sections/Hero';
 import { Packages } from '@/sections/Packages';
 import { Section } from '@/sections/Section';
-import { site } from '@/config';
 import { faq } from '@/data/faq';
-import { assessment, everyPackage, everyPackageNote, guarantee, packages, priceUnit } from '@/data/offer';
+import { assessment, everyPackage, everyPackageNote, guarantee, packages, packagesAction, priceUnit } from '@/data/offer';
 import { breadcrumbSchema, serviceSchema } from '@/lib/schema';
 
 const path = '/beyond-your-network/';
-const description = 'Your story, written for you and published on LinkedIn. Start with a $99 Story Arc Assessment, credited toward any package.';
+const description = `Your story, written for you and published on LinkedIn. Start with a $${assessment.price} Story Arc Assessment, credited toward any package.`;
 const schema = [
   serviceSchema({ name: 'Beyond Your Network', description, path, offers: [assessment, ...packages] }),
   breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Beyond Your Network', path }]),
@@ -21,9 +20,9 @@ const schema = [
 ---
 <Base title="Beyond Your Network: your LinkedIn story, done for you | Visible" description={description} schema={schema}>
   <Hero eyebrow="Beyond Your Network" title="A LinkedIn presence that" accent="sounds like you" lede={'We start with one conversation. I turn it into a story and posts\nthat introduce you to people who haven’t met you yet.'} isOneFold>
-    <FoldOffer offer={assessment} unit={priceUnit}><LinkButton href={site.booking} external size="lg" block>Book your assessment</LinkButton></FoldOffer>
+    <FoldOffer offer={assessment} unit={priceUnit}><LinkButton href={assessment.href} size="lg" block>Book your assessment</LinkButton></FoldOffer>
   </Hero>
-  <Section layout="row" eyebrow="Packages" title={'After the assessment,\npick how far your story goes'}><Packages shared={everyPackage} note={everyPackageNote} unit={priceUnit} packages={packages} /></Section>
+  <Section layout="row" eyebrow="Packages" title={'After the assessment,\npick how far your story goes'}><Packages shared={everyPackage} note={everyPackageNote} unit={priceUnit} packages={packages} action={packagesAction} /></Section>
   <Section tone="alt" eyebrow="Guarantee" title={guarantee.title}><CheckList items={guarantee.items} /></Section>
   <Section layout="split" eyebrow="Questions" title="Before you decide"><Faq items={faq} /></Section>
 </Base>

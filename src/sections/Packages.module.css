@@ -7,7 +7,7 @@
 .shared h3 { font-size: 16px; line-height: 1.45; }
 @media (max-width: 700px) { .shared { grid-template-columns: minmax(0, 1fr); } }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px; }
-.card { padding: 24px 28px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); }
+.card { display: flex; flex-direction: column; padding: 24px 28px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); }
 /* The tier to look at first: framed in ember, on a wash of apricot. */
 .featured { background: color-mix(in srgb, var(--accent-2) 22%, var(--card)); border: 2px solid var(--accent); }
 /* Bars beside the length, filled up to the tier. */
@@ -18,6 +18,7 @@
 /* The price under the name in every card, so a long name never pushes it down in just one. */
 .head { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-bottom: 10px; }
 .head h3 { font-size: 23px; line-height: 1.2; }
+.was { font-size: 20px; }
 .unit { font-size: 13px; font-weight: 600; }
 .price { font-family: var(--font-display); font-size: 28px; font-weight: var(--display-weight); line-height: 1; }
 .sub { margin-bottom: 14px; padding-bottom: 14px; font-size: 14.5px; line-height: 1.45; color: var(--muted); border-bottom: 1px solid var(--border); }
@@ -29,4 +30,7 @@
 /* Not included: a plus, set apart under a dashed line. */
 .addOn { display: flex; gap: 10px; margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--border-strong); font-size: 14.5px; line-height: 1.45; }
 .addOn::before { content: '+'; font-weight: 700; color: var(--accent); }
+/* The button sits at the foot of every card, level across the row. */
+.action { margin-top: auto; }
+.card > ul, .card > .addOn { margin-bottom: 20px; }
 @media (min-width: 1001px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
