@@ -22,6 +22,8 @@ form load a script.
   it there, never for one story; `pnpm build` fails a story page without it.
 - **Every claim, price and promise comes from the client's Deliverables**
   (Offer Doc, Pipeline). Never invent a result, a number or a quote.
+- **Design system:** "Visible · Official", https://claude.ai/artifact/CZSCTJLFoeqc7DyzUraFNV (option 1, Marcela, 11 December 2026). Read it before changing how
+  anything looks or sounds.
 - **Look:** `src/styles/theme.css` is the only file that names a colour or
   typeface. Build with `@unit0-org/ui-web`
   (`node_modules/@unit0-org/ui-web/COMPONENTS.md`) first, then
