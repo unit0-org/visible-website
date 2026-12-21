@@ -1,8 +1,9 @@
 import { site } from '@/config';
-import { drawCard } from '@/lib/socialCard';
+import { drawCard, drawPhoto } from '@/lib/socialCard';
 import { listStories } from '@/lib/stories';
 
-// The picture a shared link shows: one for the site, one per story.
+// The picture a shared link shows: a card for the site, and for a story the
+// photo on its card (the card again for a story without one).
 export async function getStaticPaths() {
   const stories = await listStories();
 
@@ -17,4 +18,4 @@ export async function getStaticPaths() {
 }
 
 export const GET = async ({ props }: { props: { title: string; label: string; photo?: string } }) =>
-  new Response(await drawCard(props), { headers: { 'Content-Type': 'image/jpeg' } });
+  new Response(props.photo ? await drawPhoto(props.photo) : await drawCard(props), { headers: { 'Content-Type': 'image/jpeg' } });
