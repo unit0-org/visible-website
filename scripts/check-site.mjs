@@ -47,11 +47,20 @@ function checkBody(page, html) {
     if (!/\bwidth=/.test(tag) || !/\bheight=/.test(tag)) say(page, `image without its size (layout shift): ${tag.slice(0, 90)}`);
   }
   for (const [, href] of html.matchAll(/<a\b[^>]*\shref="(\/[^"]*)"/g)) if (!isThere(href)) say(page, `broken link: ${href}`);
+  for (const [tag] of html.matchAll(/<a\b[^>]*\shref="\/[^"]*"[^>]*>/g))
+    if (/target="_blank"|rel="[^"]*nofollow/.test(tag)) say(page, `a link within the site opens a new tab or is nofollow: ${tag.slice(0, 90)}`);
+}
+
+// A story's page is what search engines and link previews come for.
+function checkStory(page, html) {
+  if (!/"@type":"Article"/.test(html)) say(page, 'a story without Article structured data');
+  if (!html.includes('property="article:published_time"')) say(page, 'a story without its publication date in the head');
 }
 
 for (const page of files.filter((name) => name.endsWith('.html'))) {
   const html = readFileSync(join(DIST, page), 'utf8');
   checkHead(page, html); checkSchema(page, html); checkBody(page, html);
+  if (/^stories\/(?!sample-)[^/]+\/index\.html$/.test(page) && !html.includes('name="robots" content="noindex')) checkStory(page, html);
   if (gzipped(join(DIST, page)) > BUDGET.html) say(page, `${Math.round(gzipped(join(DIST, page)) / KB)} KB of HTML, at most 40`);
 }
 

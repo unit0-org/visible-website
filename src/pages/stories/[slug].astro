@@ -1,14 +1,15 @@
 ---
-import { Picture } from 'astro:assets';
+import { getImage, Picture } from 'astro:assets';
 import { BackLink } from '@unit0-org/ui-web/atoms/BackLink';
 import { LinkButton } from '@unit0-org/ui-web/atoms/LinkButton';
 import { PageTitle } from '@unit0-org/ui-web/atoms/PageTitle';
 import { PageWrap } from '@unit0-org/ui-web/layout/PageWrap';
 import Base from '@/layouts/Base.astro';
 import { AboutPerson } from '@/sections/AboutPerson';
+import { StoryProse } from '@/sections/StoryProse';
 import { Section } from '@/sections/Section';
 import StoryCards from '@/sections/StoryCards.astro';
-import { site } from '@/config';
+import { owner, site } from '@/config';
 import { storiesPage } from '@/data/stories';
 import { breadcrumbSchema } from '@/lib/schema';
 import { isSample, listStories, storyPath, toCard, type Story } from '@/lib/stories';
@@ -16,7 +17,9 @@ import { storySchema } from '@/lib/storySchema';
 
 export async function getStaticPaths() {
   const stories = await listStories();
-  return stories.map((story) => ({ params: { slug: story.id }, props: { story, others: stories.filter((other) => other !== story).slice(0, 3) } }));
+  // Each story points to the next three in order, wrapping round, so every story gets as many links as the others.
+  const nextThree = (i: number) => [1, 2, 3].map((step) => stories[(i + step) % stories.length]).filter((other, j, all) => other !== stories[i] && all.indexOf(other) === j);
+  return stories.map((story, i) => ({ params: { slug: story.id }, props: { story, others: nextThree(i) } }));
 }
 
 interface Props { story: Story; others: Story[] }
@@ -25,22 +28,25 @@ const { title, summary, person, published, photo, wide, extract, fullStory } = s
 const sample = isSample(story);
 const day = published.toLocaleDateString('en-CA', { dateStyle: 'long', timeZone: 'UTC' });
 const crumbs = breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Stories', path: '/stories/' }, { name: person.name, path: storyPath(story) }]);
-const schema = sample ? [crumbs] : [storySchema(story), crumbs];
+const served = await Promise.all([wide && getImage({ src: wide.src, width: 1200, format: 'jpg' }), photo && getImage({ src: photo.src, width: 720, format: 'jpg' })]);
+const schema = sample ? [crumbs] : [storySchema(story, served.filter(Boolean).map((image) => image!.src)), crumbs];
+const isoDay = (date: Date) => date.toISOString().slice(0, 10);
+const article = { published: isoDay(published), modified: isoDay(story.data.updated ?? published), author: owner.linkedin, section: 'Stories' };
 const more = others.map(toCard);
 // The tab's title: the headline and the site's name, or the headline alone when both won't fit in 70 characters.
 const pageTitle = `${title} | ${site.name}`.length <= 70 ? `${title} | ${site.name}` : title;
 ---
-<Base title={pageTitle} description={summary} type="article" image={`/og/stories/${story.id}.png`} schema={schema} isHidden={story.data.status !== 'published'}>
+<Base title={pageTitle} description={summary} type="article" image={`/og/stories/${story.id}.jpg`} imageAlt={`${title}: ${person.name}’s story`} article={article} schema={schema} isHidden={story.data.status !== 'published'}>
   <PageWrap>
     <BackLink href="/stories/">All stories</BackLink>
     <article>
       <PageTitle size="small">{title}</PageTitle>
-      <p class="byline">{storiesPage.byline} · <time datetime={published.toISOString().slice(0, 10)}>{day}</time></p>
+      <p class="byline">{storiesPage.byline} <a href="/about/">{owner.name}</a> · <time datetime={isoDay(published)}>{day}</time></p>
       {sample && <p class="sample">{storiesPage.sampleNote}</p>}
       {wide
         ? <Picture class="wide" src={wide.src} alt={wide.alt} formats={['avif', 'webp']} widths={[480, 720, 1080, 1440]} sizes="(max-width: 760px) 92vw, 720px" loading="eager" />
         : photo && <Picture class="photo" src={photo.src} alt={photo.alt} formats={['avif', 'webp']} widths={[320, 480, 720]} sizes="(max-width: 480px) 92vw, 360px" loading="eager" />}
-      <div class="prose">{extract.map((paragraph) => <p>{paragraph}</p>)}</div>
+      <StoryProse paragraphs={extract} />
       {fullStory && <p class="more"><LinkButton href={fullStory} external>{storiesPage.fullStoryLabel}</LinkButton></p>}
       <AboutPerson person={person} />
     </article>
@@ -53,6 +59,7 @@ const pageTitle = `${title} | ${site.name}`.length <= 70 ? `${title} | ${site.na
 <style>
   article :global(h1) { color: var(--story-title); }
   .byline { color: var(--muted); font-size: 15px; line-height: 1.6; margin: 8px 0 40px; }
+  .byline a { color: inherit; text-underline-offset: 3px; }
   .sample { border: 1px dashed var(--muted); border-radius: var(--radius-card); padding: 14px 18px; margin-bottom: 32px; font-size: 15px; color: var(--muted); }
   .photo { display: block; width: min(100%, 360px); height: auto; margin-bottom: 32px; border-radius: var(--radius-card); }
   .wide { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; margin-bottom: 32px; border-radius: var(--radius-card); }

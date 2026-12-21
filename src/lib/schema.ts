@@ -23,6 +23,7 @@ export const ownerSchema = () => ({
   '@type': 'Person',
   ...OWNER,
   name: owner.name,
+  url: url('/about/'),
   jobTitle: owner.jobTitle,
   worksFor: ORGANIZATION,
   sameAs: present([owner.linkedin]),

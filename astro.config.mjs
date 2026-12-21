@@ -1,4 +1,5 @@
 // @ts-check
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, fontProviders } from 'astro/config';
 import preact from '@astrojs/preact';
@@ -6,6 +7,15 @@ import sitemap from '@astrojs/sitemap';
 import { site } from './src/config.ts';
 
 const src = (/** @type {string} */ path) => fileURLToPath(new URL(`./src/${path}`, import.meta.url));
+// When each story last changed, so search engines come back for the new words.
+/** @type {{ id: string; published: string; updated?: string }[]} */
+const stories = JSON.parse(readFileSync(new URL('./src/content/stories.json', import.meta.url), 'utf8'));
+const changed = new Map(stories.map((story) => [`/stories/${story.id}/`, story.updated ?? story.published]));
+/** @param {{ url: string }} item */
+const withLastmod = (item) => {
+  const day = changed.get(new URL(item.url).pathname);
+  return day ? { ...item, lastmod: new Date(day).toISOString() } : item;
+};
 const woff2 = (/** @type {string} */ path) => `./node_modules/@fontsource-variable/${path}`;
 
 export default defineConfig({
@@ -17,7 +27,7 @@ export default defineConfig({
   // Preact stands in for React, so ui-web's few interactive parts cost about 10 KB, not 60.
   integrations: [
     preact({ compat: true }),
-    sitemap({ filter: (page) => !site.unlisted.some((path) => page.endsWith(path)) }),
+    sitemap({ filter: (page) => !site.unlisted.some((path) => page.endsWith(path)), serialize: withLastmod }),
   ],
   // The faces theme.css names. Self-hosted, preloaded, with metric-matched fallbacks (no layout shift).
   fonts: [

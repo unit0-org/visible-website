@@ -6,7 +6,7 @@ import { Font } from 'astro:assets';
 import { Footer } from '@unit0-org/ui-web/organisms/Footer';
 import Gtm from '@/components/Gtm.astro';
 import Nav from '@/components/Nav.astro';
-import Seo from '@/components/Seo.astro';
+import Seo, { type ArticleMeta } from '@/components/Seo.astro';
 import { footerLinks, site } from '@/config';
 import { logo } from '@/data/logo';
 import { organizationSchema, ownerSchema, websiteSchema } from '@/lib/schema';
@@ -17,11 +17,14 @@ interface Props {
   schema?: object[];
   image?: string;
   type?: 'website' | 'article';
+  // What the share picture shows, in words; and a story's dates and author.
+  imageAlt?: string;
+  article?: ArticleMeta;
   isHidden?: boolean;
   // A page with one job (a sign-up) keeps only the logo.
   logoOnly?: boolean;
 }
-const { title, description, schema = [], image = '/og/site.png', type = 'website', isHidden = false, logoOnly = false } = Astro.props;
+const { title, description, schema = [], image = '/og/site.jpg', imageAlt = title, type = 'website', isHidden = false, logoOnly = false, article } = Astro.props;
 const everywhere = [organizationSchema(), ownerSchema(), websiteSchema()];
 const copyright = `© ${new Date().getFullYear()} ${site.name}`;
 ---
@@ -32,7 +35,7 @@ const copyright = `© ${new Date().getFullYear()} ${site.name}`;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <Font cssVariable="--face-display" preload />
     <Font cssVariable="--face-sans" preload />
-    <Seo title={title} description={description} image={image} type={type} isHidden={isHidden} schema={[...everywhere, ...schema]} />
+    <Seo title={title} description={description} image={image} imageAlt={imageAlt} type={type} isHidden={isHidden} schema={[...everywhere, ...schema]} article={article} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <Gtm />

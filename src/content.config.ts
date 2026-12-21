@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { file } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { plainText } from './lib/storyText';
 
 // Every story is one entry of src/content/stories.json: a short extract, not
 // the whole story. `fullStory` is where the rest can be read, if anywhere.
@@ -29,8 +30,9 @@ const stories = defineCollection({
     photo: z.object({ src: image(), alt: z.string() }).optional(),
     // The same person in a landscape frame, across the top of their story's page.
     wide: z.object({ src: image(), alt: z.string() }).optional(),
+    // Links are written in the text as [the words](address): see src/lib/storyText.ts.
     extract: z.array(z.string()).min(1)
-      .refine((parts) => parts.join(' ').split(/\s+/).length <= 200, 'An extract is 200 words at most'),
+      .refine((parts) => parts.map(plainText).join(' ').split(/\s+/).length <= 200, 'An extract is 200 words at most'),
     fullStory: z.url().optional(),
     source: z.string().optional(),
   }),
