@@ -1,4 +1,4 @@
-// The social cards and drawn logo can't read CSS, so the theme's colours and
+// The social cards can't read CSS, so the theme's colours and
 // face are repeated here. Change them together with theme.css.
 export const card = {
   background: '#1B1F2A',
