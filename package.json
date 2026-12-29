@@ -14,7 +14,6 @@
     "preview": "wrangler dev",
     "deploy": "pnpm build && wrangler deploy",
     "deploy:preview": "pnpm build && wrangler versions upload",
-    "brand": "node scripts/brand.mjs",
     "stories:pull": "node scripts/stories/pull.mjs",
     "stories:import": "node scripts/stories/import.mjs",
     "ui-web": "bash scripts/ui-web.sh",
